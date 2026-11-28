@@ -1,0 +1,23 @@
+﻿check,n,matches,mismatches
+amount_sold vs dépôt original,121302,121302,0
+offering_amount vs dépôt original,121302,121302,0
+amount_remaining vs dépôt original,121302,121302,0
+sales_commission vs dépôt original,121302,121302,0
+finders_fee vs dépôt original,121302,121302,0
+funding_completion_rate,121302,121302,0
+average_investment,121302,121302,0
+nonaccredited_investor_share,121302,121302,0
+commission_share,121302,121302,0
+commission_share avec finders_fee,121302,119248,2054
+offering_amount_unavailable,121302,121302,0
+log_amount_sold,121302,121302,0
+log_offering_amount,121302,121302,0
+previous_round_count,121302,121302,0
+previous_reported_funding,121302,121302,0
+previous_average_round_amount,121302,121302,0
+previous_single_round_amount,121302,121302,0
+days_since_last_round,121302,121302,0
+days_since_first_observed_round,121302,121302,0
+funding_growth_rate,121302,121302,0
+calendar_target,70746,70746,0
+730_day_target,70746,70742,4

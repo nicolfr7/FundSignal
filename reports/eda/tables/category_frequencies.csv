@@ -1,0 +1,359 @@
+﻿category,count,feature,fraction,rare
+Other Technology,28758,industry,0.2370777068803482,False
+Other,26863,industry,0.22145554071655868,False
+Commercial,9973,industry,0.08221628662346869,False
+Other Health Care,7515,industry,0.061952811989909484,False
+Other Real Estate,6675,industry,0.05502794677746451,False
+Residential,6673,industry,0.05501145900314917,False
+Biotechnology,5636,industry,0.046462548020642695,False
+REITS and Finance,5039,industry,0.04154094738751216,False
+Investing,3639,industry,0.02999950536677054,False
+Manufacturing,2526,industry,0.02082405896028095,False
+Retailing,2086,industry,0.017196748610905015,False
+Pharmaceuticals,1793,industry,0.014781289673706946,False
+Oil and Gas,1763,industry,0.014533973058976768,False
+Other Banking and Financial Services,1732,industry,0.01427841255708892,False
+Other Energy,1574,industry,0.01297587838617665,False
+Restaurants,1547,industry,0.01275329343291949,False
+Business Services,1338,industry,0.01103032101696592,False
+Computers,1103,industry,0.009093007534912862,True
+Agriculture,912,industry,0.007518425087797398,True
+Insurance,756,industry,0.006232378691200475,True
+Commercial Banking,700,industry,0.0057707210103708105,True
+Telecommunications,696,industry,0.00573774546174012,True
+Construction,415,industry,0.003421213170434123,True
+Hospitals and Physicians,365,industry,0.003009018812550494,True
+Lodging and Conventions,293,industry,0.0024154589371980675,True
+Energy Conservation,201,industry,0.0016570213186921897,True
+Environmental Services,184,industry,0.0015168752370117557,True
+Other Travel,149,industry,0.0012283391864932154,True
+Tourism and Travel Services,114,industry,0.0009398031359746748,True
+Investment Banking,103,industry,0.0008491203772402763,True
+Health Insurance,71,industry,0.0005853159881947536,True
+Electric Utilities,49,industry,0.00040395047072595673,True
+Airlines and Airports,34,industry,0.00028029216336086793,True
+Coal Mining,27,industry,0.00022258495325715982,True
+Corporation,65961,entity_type,0.5437750408072415,False
+Limited Liability Company,47576,entity_type,0.3922111754134309,False
+Limited Partnership,5897,entity_type,0.048614202568795235,False
+Other,1587,entity_type,0.013083048919226393,False
+Business Trust,193,entity_type,0.001591070221430809,True
+General Partnership,88,entity_type,0.0007254620698751875,True
+CA,23365,state_or_country,0.19261842343901997,False
+NY,11260,state_or_country,0.09282616939539332,False
+TX,11034,state_or_country,0.09096305089775931,False
+MA,6495,state_or_country,0.053544047089083446,False
+FL,5126,state_or_country,0.042258165570229676,False
+CO,5028,state_or_country,0.04145026462877776,False
+IL,3947,state_or_country,0.032538622611333695,False
+WA,3796,state_or_country,0.03129379565052513,False
+A1,3738,state_or_country,0.030815650195380125,False
+PA,2943,state_or_country,0.02426175990503042,False
+GA,2757,state_or_country,0.022728396893703318,False
+NC,2671,state_or_country,0.022019422598143476,False
+VA,2367,state_or_country,0.01951328090221101,False
+OH,2279,state_or_country,0.018787818832335823,False
+AZ,2078,state_or_country,0.017130797513643634,False
+MD,1946,state_or_country,0.016042604408830853,False
+NJ,1910,state_or_country,0.015745824471154638,False
+UT,1697,state_or_country,0.013989876506570378,False
+MN,1648,state_or_country,0.013585926035844421,False
+CT,1499,state_or_country,0.012357586849351206,False
+TN,1498,state_or_country,0.012349342962193534,False
+OR,1436,state_or_country,0.011838221958417832,False
+A6,1371,state_or_country,0.011302369293169115,False
+MI,1342,state_or_country,0.01106329656559661,False
+IN,1222,state_or_country,0.0100740301066759,False
+NV,1013,state_or_country,0.008351057690722329,True
+DE,1011,state_or_country,0.008334569916406985,True
+MO,1007,state_or_country,0.008301594367776294,True
+WI,952,state_or_country,0.007848180574104302,True
+AL,880,state_or_country,0.007254620698751876,True
+VT,811,state_or_country,0.006685792484872467,True
+SC,731,state_or_country,0.0060262815122586605,True
+DC,717,state_or_country,0.0059108670920512444,True
+AR,625,state_or_country,0.005152429473545366,True
+IA,572,state_or_country,0.004715503454188719,True
+KS,541,state_or_country,0.004459942952300869,True
+KY,530,state_or_country,0.004369260193566471,True
+X0,515,state_or_country,0.004245601886201381,True
+OK,464,state_or_country,0.00382516364116008,True
+A0,433,state_or_country,0.00356960313927223,True
+ID,427,state_or_country,0.003520139816326194,True
+NE,367,state_or_country,0.0030255065868658388,True
+ME,341,state_or_country,0.002811165520766352,True
+NH,329,state_or_country,0.0027122388748742807,True
+WY,321,state_or_country,0.0026462877776129,True
+LA,295,state_or_country,0.002431946711513413,True
+MT,275,state_or_country,0.002267068968359961,True
+E9,260,state_or_country,0.0021434106609948722,True
+NM,252,state_or_country,0.0020774595637334916,True
+RI,201,state_or_country,0.0016570213186921897,True
+L3,191,state_or_country,0.001574582447115464,True
+A8,189,state_or_country,0.0015580946728001187,True
+X1,170,state_or_country,0.0014014608168043396,True
+HI,165,state_or_country,0.0013602413810159767,True
+ND,164,state_or_country,0.001351997493858304,True
+SD,157,state_or_country,0.001294290283754596,True
+MS,140,state_or_country,0.001154144202074162,True
+C3,117,state_or_country,0.0009645347974476926,True
+A5,100,state_or_country,0.0008243887157672586,True
+D5,91,state_or_country,0.0007501937313482053,True
+PR,86,state_or_country,0.0007089742955598424,True
+U0,82,state_or_country,0.000675998746929152,True
+WV,75,state_or_country,0.0006182915368254439,True
+AK,70,state_or_country,0.000577072101037081,True
+2Q,67,state_or_country,0.0005523404395640632,True
+O5,64,state_or_country,0.0005276087780910455,True
+D0,57,state_or_country,0.0004699015679873374,True
+L2,46,state_or_country,0.0003792188092529389,True
+F4,46,state_or_country,0.0003792188092529389,True
+Z4,45,state_or_country,0.00037097492209526634,True
+I0,43,state_or_country,0.0003544871477799212,True
+M5,43,state_or_country,0.0003544871477799212,True
+V8,41,state_or_country,0.000337999373464576,True
+A2,40,state_or_country,0.00032975548630690343,True
+K7,38,state_or_country,0.00031326771199155826,True
+K3,34,state_or_country,0.00028029216336086793,True
+N4,34,state_or_country,0.00028029216336086793,True
+D8,32,state_or_country,0.00026380438904552276,True
+F3,32,state_or_country,0.00026380438904552276,True
+P7,29,state_or_country,0.000239072727572505,True
+2M,27,state_or_country,0.00022258495325715982,True
+A4,26,state_or_country,0.00021434106609948724,True
+V7,25,state_or_country,0.00020609717894181466,True
+U3,25,state_or_country,0.00020609717894181466,True
+Y9,24,state_or_country,0.00019785329178414205,True
+F8,23,state_or_country,0.00018960940462646946,True
+M0,20,state_or_country,0.00016487774315345171,True
+A9,19,state_or_country,0.00015663385599577913,True
+A3,18,state_or_country,0.00014838996883810655,True
+C1,17,state_or_country,0.00014014608168043396,True
+O4,17,state_or_country,0.00014014608168043396,True
+G7,14,state_or_country,0.0001154144202074162,True
+Q2,14,state_or_country,0.0001154144202074162,True
+M3,12,state_or_country,9.892664589207102e-05,True
+Y7,12,state_or_country,9.892664589207102e-05,True
+T3,9,state_or_country,7.419498441905327e-05,True
+C0,9,state_or_country,7.419498441905327e-05,True
+H9,8,state_or_country,6.595109726138069e-05,True
+Q8,8,state_or_country,6.595109726138069e-05,True
+Q5,8,state_or_country,6.595109726138069e-05,True
+F5,7,state_or_country,5.77072101037081e-05,True
+J8,7,state_or_country,5.77072101037081e-05,True
+K8,7,state_or_country,5.77072101037081e-05,True
+R9,6,state_or_country,4.946332294603551e-05,True
+R1,6,state_or_country,4.946332294603551e-05,True
+J1,6,state_or_country,4.946332294603551e-05,True
+K6,6,state_or_country,4.946332294603551e-05,True
+Y8,6,state_or_country,4.946332294603551e-05,True
+GU,5,state_or_country,4.121943578836293e-05,True
+VI,5,state_or_country,4.121943578836293e-05,True
+L6,5,state_or_country,4.121943578836293e-05,True
+K5,4,state_or_country,3.2975548630690345e-05,True
+1H,4,state_or_country,3.2975548630690345e-05,True
+S1,4,state_or_country,3.2975548630690345e-05,True
+G2,4,state_or_country,3.2975548630690345e-05,True
+R5,3,state_or_country,2.4731661473017756e-05,True
+C9,3,state_or_country,2.4731661473017756e-05,True
+H5,3,state_or_country,2.4731661473017756e-05,True
+U7,3,state_or_country,2.4731661473017756e-05,True
+T2,3,state_or_country,2.4731661473017756e-05,True
+J3,3,state_or_country,2.4731661473017756e-05,True
+1A,3,state_or_country,2.4731661473017756e-05,True
+J0,3,state_or_country,2.4731661473017756e-05,True
+H2,3,state_or_country,2.4731661473017756e-05,True
+P8,3,state_or_country,2.4731661473017756e-05,True
+N8,3,state_or_country,2.4731661473017756e-05,True
+1Z,2,state_or_country,1.6487774315345173e-05,True
+M4,2,state_or_country,1.6487774315345173e-05,True
+C5,2,state_or_country,1.6487774315345173e-05,True
+Z2,2,state_or_country,1.6487774315345173e-05,True
+O9,2,state_or_country,1.6487774315345173e-05,True
+H1,2,state_or_country,1.6487774315345173e-05,True
+C8,2,state_or_country,1.6487774315345173e-05,True
+W8,2,state_or_country,1.6487774315345173e-05,True
+A7,2,state_or_country,1.6487774315345173e-05,True
+B9,2,state_or_country,1.6487774315345173e-05,True
+C4,2,state_or_country,1.6487774315345173e-05,True
+X3,2,state_or_country,1.6487774315345173e-05,True
+Q1,1,state_or_country,8.243887157672586e-06,True
+O1,1,state_or_country,8.243887157672586e-06,True
+D1,1,state_or_country,8.243887157672586e-06,True
+1K,1,state_or_country,8.243887157672586e-06,True
+L8,1,state_or_country,8.243887157672586e-06,True
+W0,1,state_or_country,8.243887157672586e-06,True
+U9,1,state_or_country,8.243887157672586e-06,True
+G8,1,state_or_country,8.243887157672586e-06,True
+B5,1,state_or_country,8.243887157672586e-06,True
+2N,1,state_or_country,8.243887157672586e-06,True
+V6,1,state_or_country,8.243887157672586e-06,True
+G4,1,state_or_country,8.243887157672586e-06,True
+R0,1,state_or_country,8.243887157672586e-06,True
+2A,1,state_or_country,8.243887157672586e-06,True
+1M,1,state_or_country,8.243887157672586e-06,True
+2H,1,state_or_country,8.243887157672586e-06,True
+S6,1,state_or_country,8.243887157672586e-06,True
+DELAWARE,70406,incorporation_jurisdiction,0.5804191192230961,False
+TEXAS,6323,incorporation_jurisdiction,0.05212609849796376,False
+CALIFORNIA,4351,incorporation_jurisdiction,0.03586915302303342,False
+"BRITISH COLUMBIA, CANADA",3778,incorporation_jurisdiction,0.03114540568168703,False
+NEVADA,2847,incorporation_jurisdiction,0.023470346737893853,False
+COLORADO,2416,incorporation_jurisdiction,0.019917231372936967,False
+FLORIDA,2129,incorporation_jurisdiction,0.017551235758684936,False
+WASHINGTON,1805,incorporation_jurisdiction,0.014880216319599017,False
+GEORGIA,1467,incorporation_jurisdiction,0.012093782460305683,False
+NORTH CAROLINA,1385,incorporation_jurisdiction,0.01141778371337653,False
+OHIO,1321,incorporation_jurisdiction,0.010890174935285485,False
+MARYLAND,1306,incorporation_jurisdiction,0.010766516627920397,False
+NEW YORK,1260,incorporation_jurisdiction,0.010387297818667459,False
+VIRGINIA,1141,incorporation_jurisdiction,0.009406275246904421,True
+PENNSYLVANIA,946,incorporation_jurisdiction,0.007798717251158266,True
+"ONTARIO, CANADA",905,incorporation_jurisdiction,0.00746071787769369,True
+ILLINOIS,900,incorporation_jurisdiction,0.0074194984419053275,True
+ARIZONA,822,incorporation_jurisdiction,0.006776475243606865,True
+INDIANA,802,incorporation_jurisdiction,0.006611597500453413,True
+OREGON,792,incorporation_jurisdiction,0.006529158628876688,True
+MICHIGAN,741,incorporation_jurisdiction,0.006108720383835386,True
+UTAH,723,incorporation_jurisdiction,0.005960330414997279,True
+WYOMING,693,incorporation_jurisdiction,0.005713013800267102,True
+VERMONT,683,incorporation_jurisdiction,0.0056305749286903765,True
+TENNESSEE,664,incorporation_jurisdiction,0.005473941072694597,True
+CANADA (FEDERAL LEVEL),658,incorporation_jurisdiction,0.0054244777497485614,True
+MISSOURI,626,incorporation_jurisdiction,0.005160673360703039,True
+MINNESOTA,613,incorporation_jurisdiction,0.005053502827653295,True
+WISCONSIN,591,incorporation_jurisdiction,0.004872137310184498,True
+MASSACHUSETTS,584,incorporation_jurisdiction,0.00481443010008079,True
+CAYMAN ISLANDS,536,incorporation_jurisdiction,0.004418723516512506,True
+"ALBERTA, CANADA",484,incorporation_jurisdiction,0.003990041384313531,True
+ARKANSAS,468,incorporation_jurisdiction,0.0038581391897907704,True
+ALABAMA,460,incorporation_jurisdiction,0.0037921880925293893,True
+NEW JERSEY,396,incorporation_jurisdiction,0.003264579314438344,True
+KANSAS,375,incorporation_jurisdiction,0.00309145768412722,True
+IOWA,366,incorporation_jurisdiction,0.0030172626997081666,True
+UNITED KINGDOM,340,incorporation_jurisdiction,0.0028029216336086793,True
+SOUTH CAROLINA,329,incorporation_jurisdiction,0.0027122388748742807,True
+OKLAHOMA,324,incorporation_jurisdiction,0.002671019439085918,True
+KENTUCKY,314,incorporation_jurisdiction,0.002588580567509192,True
+CONNECTICUT,277,incorporation_jurisdiction,0.002283556742675306,True
+IDAHO,243,incorporation_jurisdiction,0.0020032645793144383,True
+MAINE,231,incorporation_jurisdiction,0.0019043379334223673,True
+NEBRASKA,219,incorporation_jurisdiction,0.0018054112875302963,True
+LOUISIANA,138,incorporation_jurisdiction,0.0011376564277588168,True
+MISSISSIPPI,137,incorporation_jurisdiction,0.0011294125406011444,True
+SOUTH DAKOTA,137,incorporation_jurisdiction,0.0011294125406011444,True
+MONTANA,122,incorporation_jurisdiction,0.0010057542332360554,True
+DISTRICT OF COLUMBIA,117,incorporation_jurisdiction,0.0009645347974476926,True
+NORTH DAKOTA,114,incorporation_jurisdiction,0.0009398031359746748,True
+ISRAEL,109,incorporation_jurisdiction,0.0008985837001863118,True
+NEW MEXICO,94,incorporation_jurisdiction,0.000774925392821223,True
+AUSTRALIA,91,incorporation_jurisdiction,0.0007501937313482053,True
+HAWAII,90,incorporation_jurisdiction,0.0007419498441905327,True
+"VIRGIN ISLANDS, BRITISH",89,incorporation_jurisdiction,0.0007337059570328602,True
+NEW HAMPSHIRE,86,incorporation_jurisdiction,0.0007089742955598424,True
+ALASKA,82,incorporation_jurisdiction,0.000675998746929152,True
+BERMUDA,73,incorporation_jurisdiction,0.0006018037625100987,True
+RHODE ISLAND,69,incorporation_jurisdiction,0.0005688282138794084,True
+"QUEBEC, CANADA",67,incorporation_jurisdiction,0.0005523404395640632,True
+PUERTO RICO,62,incorporation_jurisdiction,0.0005111210037757004,True
+JERSEY,37,incorporation_jurisdiction,0.0003050238248338857,True
+LUXEMBOURG,35,incorporation_jurisdiction,0.0002885360505185405,True
+SWITZERLAND,35,incorporation_jurisdiction,0.0002885360505185405,True
+WEST VIRGINIA,33,incorporation_jurisdiction,0.00027204827620319535,True
+"NOVA SCOTIA, CANADA",32,incorporation_jurisdiction,0.00026380438904552276,True
+IRELAND,29,incorporation_jurisdiction,0.000239072727572505,True
+DE,28,incorporation_jurisdiction,0.0002308288404148324,True
+UNITED STATES,23,incorporation_jurisdiction,0.00018960940462646946,True
+FRANCE,21,incorporation_jurisdiction,0.0001731216303111243,True
+SWEDEN,19,incorporation_jurisdiction,0.00015663385599577913,True
+SINGAPORE,18,incorporation_jurisdiction,0.00014838996883810655,True
+NETHERLANDS,16,incorporation_jurisdiction,0.00013190219452276138,True
+"YUKON, CANADA",15,incorporation_jurisdiction,0.0001236583073650888,True
+,15,incorporation_jurisdiction,0.0001236583073650888,True
+MAURITIUS,14,incorporation_jurisdiction,0.0001154144202074162,True
+GUERNSEY,14,incorporation_jurisdiction,0.0001154144202074162,True
+JAPAN,14,incorporation_jurisdiction,0.0001154144202074162,True
+"MANITOBA, CANADA",12,incorporation_jurisdiction,9.892664589207102e-05,True
+MARSHALL ISLANDS,10,incorporation_jurisdiction,8.243887157672586e-05,True
+NEW ZEALAND,8,incorporation_jurisdiction,6.595109726138069e-05,True
+NORWAY,8,incorporation_jurisdiction,6.595109726138069e-05,True
+"SASKATCHEWAN, CANADA",8,incorporation_jurisdiction,6.595109726138069e-05,True
+HONG KONG,7,incorporation_jurisdiction,5.77072101037081e-05,True
+GERMANY,7,incorporation_jurisdiction,5.77072101037081e-05,True
+"NEW BRUNSWICK, CANADA",7,incorporation_jurisdiction,5.77072101037081e-05,True
+PANAMA,7,incorporation_jurisdiction,5.77072101037081e-05,True
+SAINT KITTS AND NEVIS,6,incorporation_jurisdiction,4.946332294603551e-05,True
+GIBRALTAR,6,incorporation_jurisdiction,4.946332294603551e-05,True
+"NEWFOUNDLAND, CANADA",6,incorporation_jurisdiction,4.946332294603551e-05,True
+ISLE OF MAN,6,incorporation_jurisdiction,4.946332294603551e-05,True
+DENMARK,5,incorporation_jurisdiction,4.121943578836293e-05,True
+FINLAND,5,incorporation_jurisdiction,4.121943578836293e-05,True
+GUAM,5,incorporation_jurisdiction,4.121943578836293e-05,True
+"VIRGIN ISLANDS, U.S.",5,incorporation_jurisdiction,4.121943578836293e-05,True
+BRAZIL,4,incorporation_jurisdiction,3.2975548630690345e-05,True
+BELGIUM,4,incorporation_jurisdiction,3.2975548630690345e-05,True
+BARBADOS,4,incorporation_jurisdiction,3.2975548630690345e-05,True
+ETHIOPIA,3,incorporation_jurisdiction,2.4731661473017756e-05,True
+SEYCHELLES,3,incorporation_jurisdiction,2.4731661473017756e-05,True
+ANGUILLA,3,incorporation_jurisdiction,2.4731661473017756e-05,True
+ICELAND,3,incorporation_jurisdiction,2.4731661473017756e-05,True
+NETHERLANDS ANTILLES,3,incorporation_jurisdiction,2.4731661473017756e-05,True
+TX,3,incorporation_jurisdiction,2.4731661473017756e-05,True
+PORTUGAL,2,incorporation_jurisdiction,1.6487774315345173e-05,True
+WA,2,incorporation_jurisdiction,1.6487774315345173e-05,True
+IN,2,incorporation_jurisdiction,1.6487774315345173e-05,True
+ANTIGUA AND BARBUDA,2,incorporation_jurisdiction,1.6487774315345173e-05,True
+CHINA,2,incorporation_jurisdiction,1.6487774315345173e-05,True
+ITALY,2,incorporation_jurisdiction,1.6487774315345173e-05,True
+TURKS AND CAICOS ISLANDS,1,incorporation_jurisdiction,8.243887157672586e-06,True
+MALTA,1,incorporation_jurisdiction,8.243887157672586e-06,True
+BELIZE,1,incorporation_jurisdiction,8.243887157672586e-06,True
+"MICRONESIA, FEDERATED STATES OF",1,incorporation_jurisdiction,8.243887157672586e-06,True
+MEXICO,1,incorporation_jurisdiction,8.243887157672586e-06,True
+BAHAMAS,1,incorporation_jurisdiction,8.243887157672586e-06,True
+JAMAICA,1,incorporation_jurisdiction,8.243887157672586e-06,True
+"TANZANIA, UNITED REPUBLIC OF",1,incorporation_jurisdiction,8.243887157672586e-06,True
+"KOREA, REPUBLIC OF",1,incorporation_jurisdiction,8.243887157672586e-06,True
+SPAIN,1,incorporation_jurisdiction,8.243887157672586e-06,True
+UNKNOWN,1,incorporation_jurisdiction,8.243887157672586e-06,True
+SAINT LUCIA,1,incorporation_jurisdiction,8.243887157672586e-06,True
+AMERICAN SAMOA,1,incorporation_jurisdiction,8.243887157672586e-06,True
+NY,1,incorporation_jurisdiction,8.243887157672586e-06,True
+MI,1,incorporation_jurisdiction,8.243887157672586e-06,True
+UNITED STATES MINOR OUTLYING ISLANDS,1,incorporation_jurisdiction,8.243887157672586e-06,True
+"PRINCE EDWARD ISLAND, CANADA",1,incorporation_jurisdiction,8.243887157672586e-06,True
+MA,1,incorporation_jurisdiction,8.243887157672586e-06,True
+CO,1,incorporation_jurisdiction,8.243887157672586e-06,True
+AZ,1,incorporation_jurisdiction,8.243887157672586e-06,True
+MD,1,incorporation_jurisdiction,8.243887157672586e-06,True
+FL,1,incorporation_jurisdiction,8.243887157672586e-06,True
+IL,1,incorporation_jurisdiction,8.243887157672586e-06,True
+VT,1,incorporation_jurisdiction,8.243887157672586e-06,True
+AR,1,incorporation_jurisdiction,8.243887157672586e-06,True
+PA,1,incorporation_jurisdiction,8.243887157672586e-06,True
+ESTONIA,1,incorporation_jurisdiction,8.243887157672586e-06,True
+withinFiveYears,91871,incorporation_age_category,0.7573741570625381,False
+overFiveYears,29388,incorporation_age_category,0.24227135578968195,False
+yetToBeFormed,43,incorporation_age_category,0.0003544871477799212,True
+Decline to Disclose,93153,revenue_range,0.7679428203986743,False
+No Revenues,14106,revenue_range,0.11628827224612949,False
+"$1 - $1,000,000",7029,revenue_range,0.05794628283128061,False
+"$1,000,001 - $5,000,000",2944,revenue_range,0.02427000379218809,False
+"$5,000,001 - $25,000,000",1746,revenue_range,0.014393826977296334,False
+Not Applicable,1319,revenue_range,0.01087368716097014,False
+"$25,000,001 - $100,000,000",619,revenue_range,0.00510296615059933,True
+"Over $100,000,000",386,revenue_range,0.003182140442861618,True
+0.0,114434,offering_over_one_year,0.9433809830011047,False
+1.0,6868,offering_over_one_year,0.05661901699889532,False
+0.0,111768,has_nonaccredited_investors,0.9214027798387495,False
+1.0,9534,has_nonaccredited_investors,0.07859722016125044,False
+0.0,116738,includes_debt,0.9623748990123823,False
+1.0,4564,includes_debt,0.037625100987617684,False
+0.0,109521,includes_options,0.9028787653954593,False
+1.0,11781,includes_options,0.09712123460454074,False
+0.0,112317,includes_acquirable_securities,0.9259286738883118,False
+1.0,8985,includes_acquirable_securities,0.07407132611168818,False
+0.0,112864,includes_other_securities,0.9304380801635587,False
+1.0,8438,includes_other_securities,0.06956191983644128,False
+0,116087,offering_amount_unavailable,0.9570081284727374,False
+1,5215,offering_amount_unavailable,0.04299187152726253,False

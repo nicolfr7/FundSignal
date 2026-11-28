@@ -1,0 +1,50 @@
+﻿feature,type,dtype,definition,origin,role,cardinality,dominant_fraction_including_na,constant,quasi_constant,scope
+accession_number,identifier,string,Accession de la déclaration,ACCESSIONNUMBER,reference,121302,8.243887157672586e-06,False,False,full
+cik,identifier,string,Identifiant de l’émetteur principal,CIK,reference,86137,0.0005028771166180277,False,False,full
+file_number,identifier,string,Numéro de dossier de l’opération,FILE_NUM,reference,121302,8.243887157672586e-06,False,False,full
+filing_date,temporal,datetime64[us],Jour de dépôt de la déclaration,FILING_DATE,reference,2944,0.0008079009414519135,False,False,full
+industry,categorical,string,Groupe d’activité déclaré,INDUSTRYGROUPTYPE,candidate,34,0.2370777068803482,False,False,full
+entity_type,categorical,string,Forme juridique de l’émetteur,ENTITYTYPE,candidate,6,0.5437750408072415,False,False,full
+state_or_country,categorical,string,État américain ou code de pays déclaré,STATEORCOUNTRY,candidate,155,0.19261842343901997,False,False,full
+incorporation_jurisdiction,categorical,string,Juridiction de constitution,JURISDICTIONOFINC,candidate,137,0.5804191192230961,False,False,full
+incorporation_age_category,categorical,string,Tranche de temps depuis la constitution,YEAROFINC_TIMESPAN_CHOICE,candidate,3,0.7573741570625381,False,False,full
+revenue_range,categorical,string,"Tranche de revenus déclarée, refus de divulguer inclus",REVENUERANGE,candidate,8,0.7679428203986743,False,False,full
+offering_amount,numeric,float64,Montant de l’offre en USD nominaux,TOTALOFFERINGAMOUNT,candidate,41248,0.04299187152726253,False,False,full
+amount_sold,numeric,float64,Montant vendu au dépôt en USD nominaux,TOTALAMOUNTSOLD,candidate,54034,0.028927800036273103,False,False,full
+amount_remaining,numeric,float64,Montant restant à vendre en USD nominaux,TOTALREMAINING,candidate,30019,0.4425730820596528,False,False,full
+minimum_investment,numeric,float64,Minimum accepté par investisseur en USD,MINIMUMINVESTMENTACCEPTED,candidate,4844,0.5087962275972366,False,False,full
+investor_count,numeric,float64,Nombre d’investisseurs déjà engagés,TOTALNUMBERALREADYINVESTED,candidate,407,0.15840629173467874,False,False,full
+nonaccredited_investor_count,numeric,float64,Nombre d’investisseurs non accrédités déclarés,NUMBERNONACCREDITEDINVESTORS,candidate,77,0.9404873786087616,False,False,full
+sales_commission,numeric,float64,Commissions déclarées en USD,SALESCOMM_DOLLARAMOUNT,candidate,4340,0.9051952976867652,False,False,full
+finders_fee,numeric,float64,Honoraires d’intermédiation déclarés en USD,FINDERSFEE_DOLLARAMOUNT,candidate,1177,0.9829928607937215,False,False,full
+proceeds_for_related_persons,numeric,float64,Produit déclaré utilisé pour des personnes liées en USD,GROSSPROCEEDSUSED_DOLLARAMOUNT,candidate,4999,0.8528631020098597,False,False,full
+related_person_count,numeric,float64,Nombre de personnes liées déclarées,NUM_RELATED_PERSONS,candidate,41,0.21071375575011128,False,False,full
+executive_count,numeric,float64,Nombre de dirigeants déclarés,NUM_EXECUTIVE_OFFICERS,candidate,40,0.34132165998911806,False,False,full
+director_count,numeric,float64,Nombre d’administrateurs déclarés,NUM_DIRECTORS,candidate,28,0.2576214736772683,False,False,full
+promoter_count,numeric,float64,Nombre de promoteurs déclarés,NUM_PROMOTERS,candidate,18,0.827801685050535,False,False,full
+issuer_count,numeric,float64,Nombre d’émetteurs sur la déclaration,NUM_ISSUERS,candidate,20,0.9969662495259765,False,True,full
+offering_over_one_year,binary,float64,Offre prévue au-delà d’un an,MORETHANONEYEAR,candidate,2,0.9433809830011047,False,False,full
+has_nonaccredited_investors,binary,float64,Offre déclarant des investisseurs non accrédités,HASNONACCREDITEDINVESTORS,candidate,2,0.9214027798387495,False,False,full
+includes_debt,binary,float64,Dette incluse dans l’offre,ISDEBTTYPE,candidate,2,0.9623748990123823,False,False,full
+includes_options,binary,float64,Options incluses dans l’offre,ISOPTIONTOACQUIRETYPE,candidate,2,0.9028787653954593,False,False,full
+includes_acquirable_securities,binary,float64,Titres susceptibles d’être acquis inclus,ISSECURITYTOBEACQUIREDTYPE,candidate,2,0.9259286738883118,False,False,full
+includes_other_securities,binary,float64,Autres titres inclus,ISOTHERTYPE,candidate,2,0.9304380801635587,False,False,full
+filing_year,temporal,int64,Année de dépôt,FILING_DATE,candidate,12,0.10706336251669388,False,False,full
+filing_month,temporal,int64,Mois civil de dépôt,FILING_DATE,candidate,12,0.10092991047138547,False,False,full
+company_age,numeric,float64,Âge approximatif en années au dépôt,FILING_DATE et YEAROFINC_VALUE_ENTERED,candidate,6,0.2775304611630476,False,False,full
+days_from_first_sale_to_filing,numeric,int64,Jours entre première vente et dépôt,SALE_DATE et FILING_DATE,candidate,1521,0.1296103938929284,False,False,full
+offering_amount_unavailable,binary,int64,Indicateur d’indisponibilité du montant offert,TOTALOFFERINGAMOUNT,candidate,2,0.9570081284727374,False,False,full
+funding_completion_rate,numeric,float64,Montant vendu divisé par montant offert,amount_sold / offering_amount,candidate,37690,0.4425730820596528,False,False,full
+average_investment,numeric,float64,Montant vendu moyen par investisseur,amount_sold / investor_count,candidate,64775,0.031574087813886,False,False,full
+nonaccredited_investor_share,numeric,float64,Part d’investisseurs non accrédités,nonaccredited_investor_count / investor_count,candidate,1004,0.9319961748363589,False,False,full
+commission_share,numeric,float64,"Part du montant vendu affectée aux commissions, définition exacte à vérifier",sales_commission / amount_sold,candidate,5604,0.9051952976867652,False,False,full
+log_amount_sold,numeric,float64,Transformation logarithmique du montant vendu,log1p(amount_sold),candidate,54034,0.028927800036273103,False,False,full
+log_offering_amount,numeric,float64,Transformation logarithmique du montant offert,log1p(offering_amount),candidate,41248,0.04299187152726253,False,False,full
+previous_round_count,numeric,int64,Nombre d’opérations antérieures observées,Historique du CIK,candidate,134,0.6682989563238858,False,False,full
+previous_reported_funding,numeric,float64,Somme des montants historiques reportés en USD,Historique du CIK,candidate,29702,0.6682989563238858,False,False,full
+previous_average_round_amount,numeric,float64,Montant moyen des opérations antérieures,Historique du CIK,candidate,30194,0.6682989563238858,False,False,full
+days_since_last_round,numeric,float64,Jours écoulés depuis la dernière opération observée,Historique du CIK,candidate,2752,0.6682989563238858,False,False,full
+days_since_first_observed_round,numeric,int64,Jours écoulés depuis la première opération observée,Historique du CIK,candidate,4331,0.6682989563238858,False,False,full
+previous_single_round_amount,numeric,float64,Montant de la dernière opération observée,Historique du CIK,candidate,23320,0.6747044566453975,False,False,full
+funding_growth_rate,numeric,float64,Croissance relative du montant vendu depuis l’opération précédente,Montant courant et dernier montant historique,candidate,33737,0.6747044566453975,False,False,full
+target_24m,binary,int64,Indicateur d’une nouvelle déclaration éligible dans les 24 mois,"Futurs dépôts du CIK, définition auditée empiriquement",target,2,0.7460633816752891,False,False,development

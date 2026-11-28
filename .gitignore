@@ -1,0 +1,33 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Raw and processed datasets
+sec_form_d/
+dataset_final.csv
+*.csv.gz
+*.zip
+*.parquet
+
+# Trained models
+artifacts/
+*.joblib
+*.pkl
+
+# Environment and credentials
+.env
+.env.*
+*.pem
+
+# IDE
+.vscode/
+
+# Operating system
+.DS_Store
+Thumbs.db

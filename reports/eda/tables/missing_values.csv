@@ -1,0 +1,50 @@
+﻿feature,scope,rows,missing_count,missing_rate,structural_missing,unexplained_missing,missing_class_0,missing_class_1,recommendation
+funding_growth_rate,full,121302,81843,0.6747044566453975,81843,0,0.7501941986699759,0.42816587809629836,"Vérifier reconstruction à date, couverture et règles de dédoublonnage. Conserver l’absence structurelle séparément."
+previous_single_round_amount,full,121302,81843,0.6747044566453975,81843,0,0.7501941986699759,0.42816587809629836,"Vérifier reconstruction à date, couverture et règles de dédoublonnage. Conserver l’absence structurelle séparément."
+days_since_last_round,full,121302,81066,0.6682989563238858,81066,0,0.745779731342718,0.41402727525744504,"Vérifier reconstruction à date, couverture et règles de dédoublonnage. Conserver l’absence structurelle séparément."
+previous_average_round_amount,full,121302,81066,0.6682989563238858,81066,0,0.745779731342718,0.41402727525744504,"Vérifier reconstruction à date, couverture et règles de dédoublonnage. Conserver l’absence structurelle séparément."
+company_age,full,121302,29431,0.24262584293746187,0,29431,0.20499801064777098,0.37400500974116335,Conserver comme candidate. Préserver les valeurs manquantes jusqu’au pipeline de modélisation.
+offering_amount,full,121302,5215,0.04299187152726253,0,5215,0.04528144597487732,0.03100473142220985,Étudier log1p pour les valeurs non négatives et comparer les représentations redondantes sur train.
+log_offering_amount,full,121302,5215,0.04299187152726253,0,5215,0.04528144597487732,0.03100473142220985,Étudier log1p pour les valeurs non négatives et comparer les représentations redondantes sur train.
+funding_completion_rate,full,121302,5215,0.04299187152726253,0,5215,0.04528144597487732,0.03100473142220985,Conserver un indicateur de non-applicabilité et vérifier le dénominateur avant tout traitement.
+amount_remaining,full,121302,5215,0.04299187152726253,0,5215,0.04528144597487732,0.03100473142220985,Étudier log1p pour les valeurs non négatives et comparer les représentations redondantes sur train.
+nonaccredited_investor_share,full,121302,1106,0.00911773919638588,1085,21,0.009814137663174249,0.007403284163651545,Conserver un indicateur de non-applicabilité et vérifier le dénominateur avant tout traitement.
+average_investment,full,121302,1085,0.008944617566074755,1085,0,0.009624675546124553,0.00712496521013081,Conserver un indicateur de non-applicabilité et vérifier le dénominateur avant tout traitement.
+nonaccredited_investor_count,full,121302,22,0.00018136551746879688,0,22,0.00018946211704969591,0.00027831895352073476,Conserver comme candidate. Préserver les valeurs manquantes jusqu’au pipeline de modélisation.
+incorporation_jurisdiction,full,121302,15,0.0001236583073650888,0,15,0.00018946211704969591,0.0,"Encoder sur train avec modalités rare, inconnue et manquante séparées."
+industry,full,121302,0,0.0,0,0,0.0,0.0,"Encoder sur train avec modalités rare, inconnue et manquante séparées."
+cik,full,121302,0,0.0,0,0,0.0,0.0,Écarter des entrées du modèle.
+filing_date,full,121302,0,0.0,0,0,0.0,0.0,Écarter des entrées du modèle.
+accession_number,full,121302,0,0.0,0,0,0.0,0.0,Écarter des entrées du modèle.
+sales_commission,full,121302,0,0.0,0,0,0.0,0.0,Étudier log1p pour les valeurs non négatives et comparer les représentations redondantes sur train.
+investor_count,full,121302,0,0.0,0,0,0.0,0.0,Conserver comme candidate. Préserver les valeurs manquantes jusqu’au pipeline de modélisation.
+minimum_investment,full,121302,0,0.0,0,0,0.0,0.0,Étudier log1p pour les valeurs non négatives et comparer les représentations redondantes sur train.
+amount_sold,full,121302,0,0.0,0,0,0.0,0.0,Étudier log1p pour les valeurs non négatives et comparer les représentations redondantes sur train.
+revenue_range,full,121302,0,0.0,0,0,0.0,0.0,"Encoder sur train avec modalités rare, inconnue et manquante séparées."
+entity_type,full,121302,0,0.0,0,0,0.0,0.0,"Encoder sur train avec modalités rare, inconnue et manquante séparées."
+state_or_country,full,121302,0,0.0,0,0,0.0,0.0,"Encoder sur train avec modalités rare, inconnue et manquante séparées."
+incorporation_age_category,full,121302,0,0.0,0,0,0.0,0.0,"Encoder sur train avec modalités rare, inconnue et manquante séparées."
+file_number,full,121302,0,0.0,0,0,0.0,0.0,Écarter des entrées du modèle.
+finders_fee,full,121302,0,0.0,0,0,0.0,0.0,Étudier log1p pour les valeurs non négatives et comparer les représentations redondantes sur train.
+related_person_count,full,121302,0,0.0,0,0,0.0,0.0,Conserver comme candidate. Préserver les valeurs manquantes jusqu’au pipeline de modélisation.
+proceeds_for_related_persons,full,121302,0,0.0,0,0,0.0,0.0,Étudier log1p pour les valeurs non négatives et comparer les représentations redondantes sur train.
+director_count,full,121302,0,0.0,0,0,0.0,0.0,Conserver comme candidate. Préserver les valeurs manquantes jusqu’au pipeline de modélisation.
+promoter_count,full,121302,0,0.0,0,0,0.0,0.0,Conserver comme candidate. Préserver les valeurs manquantes jusqu’au pipeline de modélisation.
+issuer_count,full,121302,0,0.0,0,0,0.0,0.0,Conserver comme candidate. Préserver les valeurs manquantes jusqu’au pipeline de modélisation.
+executive_count,full,121302,0,0.0,0,0,0.0,0.0,Conserver comme candidate. Préserver les valeurs manquantes jusqu’au pipeline de modélisation.
+filing_month,full,121302,0,0.0,0,0,0.0,0.0,Tester la stabilité hors période et comparer une spécification sans proxy calendaire.
+filing_year,full,121302,0,0.0,0,0,0.0,0.0,Tester la stabilité hors période et comparer une spécification sans proxy calendaire.
+includes_other_securities,full,121302,0,0.0,0,0,0.0,0.0,Conserver les modalités binaires et vérifier la distinction entre non et non renseigné.
+includes_acquirable_securities,full,121302,0,0.0,0,0,0.0,0.0,Conserver les modalités binaires et vérifier la distinction entre non et non renseigné.
+includes_debt,full,121302,0,0.0,0,0,0.0,0.0,Conserver les modalités binaires et vérifier la distinction entre non et non renseigné.
+includes_options,full,121302,0,0.0,0,0,0.0,0.0,Conserver les modalités binaires et vérifier la distinction entre non et non renseigné.
+has_nonaccredited_investors,full,121302,0,0.0,0,0,0.0,0.0,Conserver les modalités binaires et vérifier la distinction entre non et non renseigné.
+offering_over_one_year,full,121302,0,0.0,0,0,0.0,0.0,Conserver les modalités binaires et vérifier la distinction entre non et non renseigné.
+log_amount_sold,full,121302,0,0.0,0,0,0.0,0.0,Étudier log1p pour les valeurs non négatives et comparer les représentations redondantes sur train.
+commission_share,full,121302,0,0.0,0,0,0.0,0.0,Conserver un indicateur de non-applicabilité et vérifier le dénominateur avant tout traitement.
+offering_amount_unavailable,full,121302,0,0.0,0,0,0.0,0.0,Conserver les modalités binaires et vérifier la distinction entre non et non renseigné.
+days_from_first_sale_to_filing,full,121302,0,0.0,0,0,0.0,0.0,Vérifier les délais négatifs et la disponibilité de la date de vente.
+previous_round_count,full,121302,0,0.0,0,0,0.0,0.0,"Vérifier reconstruction à date, couverture et règles de dédoublonnage. Conserver l’absence structurelle séparément."
+previous_reported_funding,full,121302,0,0.0,0,0,0.0,0.0,"Vérifier reconstruction à date, couverture et règles de dédoublonnage. Conserver l’absence structurelle séparément."
+days_since_first_observed_round,full,121302,0,0.0,0,0,0.0,0.0,"Vérifier reconstruction à date, couverture et règles de dédoublonnage. Conserver l’absence structurelle séparément."
+target_24m,development,70746,0,0.0,0,0,0.0,0.0,Ne jamais imputer la cible.

@@ -1,0 +1,58 @@
+﻿check,rows,interpretation
+offering_amount < 0,0,quality_flag
+amount_sold < 0,0,quality_flag
+amount_remaining < 0,0,quality_flag
+minimum_investment < 0,0,quality_flag
+investor_count < 0,0,quality_flag
+nonaccredited_investor_count < 0,0,quality_flag
+sales_commission < 0,0,quality_flag
+finders_fee < 0,0,quality_flag
+proceeds_for_related_persons < 0,0,quality_flag
+related_person_count < 0,0,quality_flag
+executive_count < 0,0,quality_flag
+director_count < 0,0,quality_flag
+promoter_count < 0,0,quality_flag
+issuer_count < 0,0,quality_flag
+offering_over_one_year < 0,0,quality_flag
+has_nonaccredited_investors < 0,0,quality_flag
+includes_debt < 0,0,quality_flag
+includes_options < 0,0,quality_flag
+includes_acquirable_securities < 0,0,quality_flag
+includes_other_securities < 0,0,quality_flag
+filing_year < 0,0,quality_flag
+filing_month < 0,0,quality_flag
+company_age < 0,0,quality_flag
+offering_amount_unavailable < 0,0,quality_flag
+funding_completion_rate < 0,0,quality_flag
+average_investment < 0,0,quality_flag
+nonaccredited_investor_share < 0,0,quality_flag
+commission_share < 0,0,quality_flag
+log_amount_sold < 0,0,quality_flag
+log_offering_amount < 0,0,quality_flag
+previous_round_count < 0,0,quality_flag
+previous_reported_funding < 0,0,quality_flag
+previous_average_round_amount < 0,0,quality_flag
+days_since_last_round < 0,0,quality_flag
+days_since_first_observed_round < 0,0,quality_flag
+previous_single_round_amount < 0,0,quality_flag
+company_age > 200,0,quality_flag
+sale after filing,0,review_dates
+nonaccredited > total investors,114,quality_flag
+positive sales with zero investors,1085,review_reporting
+sold > offering,0,review_amendment_or_terms
+offered differs from sold + remaining by > USD 1,0,review_reporting
+completion > 1,0,review_reporting
+nonaccredited share > 1,60,quality_flag
+growth < -1,0,quality_flag
+commission share > 1,695,review_reporting
+investor_count fractional,0,quality_flag
+nonaccredited_investor_count fractional,0,quality_flag
+related_person_count fractional,0,quality_flag
+executive_count fractional,0,quality_flag
+director_count fractional,0,quality_flag
+promoter_count fractional,0,quality_flag
+issuer_count fractional,0,quality_flag
+previous_round_count fractional,0,quality_flag
+executive_count > related_person_count,0,quality_flag
+director_count > related_person_count,0,quality_flag
+promoter_count > related_person_count,0,quality_flag

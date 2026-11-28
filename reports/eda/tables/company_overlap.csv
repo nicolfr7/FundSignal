@@ -1,0 +1,5 @@
+﻿before,after,known_companies,new_companies,known_company_rows,new_company_rows
+train,validation,2571,17262,3424,19387
+train,test,478,6241,539,6467
+validation,test,1013,5706,1119,5887
+train+validation,test,1216,5503,1336,5670
