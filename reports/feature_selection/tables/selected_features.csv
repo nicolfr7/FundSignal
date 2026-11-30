@@ -1,0 +1,81 @@
+configuration,group,selected,economic_category,reason
+l1_selected,industry,True,Geographic and Sector Characteristics,Retained by frozen fold-selected recipe
+l1_selected,entity_type,True,Company Characteristics,Retained by frozen fold-selected recipe
+l1_selected,state_or_country,True,Geographic and Sector Characteristics,Retained by frozen fold-selected recipe
+l1_selected,incorporation_jurisdiction,True,Geographic and Sector Characteristics,Retained by frozen fold-selected recipe
+l1_selected,incorporation_age_category,True,Company Characteristics,Retained by frozen fold-selected recipe
+l1_selected,revenue_range,True,Company Characteristics,Retained by frozen fold-selected recipe
+l1_selected,offering_amount,True,Financial Characteristics,Retained by frozen fold-selected recipe
+l1_selected,amount_sold,True,Financial Characteristics,Retained by frozen fold-selected recipe
+l1_selected,amount_remaining,True,Financial Characteristics,Retained by frozen fold-selected recipe
+l1_selected,minimum_investment,True,Financial Characteristics,Retained by frozen fold-selected recipe
+l1_selected,investor_count,True,Financial Characteristics,Retained by frozen fold-selected recipe
+l1_selected,nonaccredited_investor_count,True,Financial Characteristics,Retained by frozen fold-selected recipe
+l1_selected,sales_commission,True,Financial Characteristics,Retained by frozen fold-selected recipe
+l1_selected,finders_fee,True,Financial Characteristics,Retained by frozen fold-selected recipe
+l1_selected,proceeds_for_related_persons,True,Governance,Retained by frozen fold-selected recipe
+l1_selected,related_person_count,True,Governance,Retained by frozen fold-selected recipe
+l1_selected,executive_count,True,Governance,Retained by frozen fold-selected recipe
+l1_selected,director_count,True,Governance,Retained by frozen fold-selected recipe
+l1_selected,promoter_count,True,Governance,Retained by frozen fold-selected recipe
+l1_selected,issuer_count,True,Governance,Retained by frozen fold-selected recipe
+l1_selected,offering_over_one_year,True,Offering Characteristics,Retained by frozen fold-selected recipe
+l1_selected,has_nonaccredited_investors,True,Financial Characteristics,Retained by frozen fold-selected recipe
+l1_selected,includes_debt,True,Offering Characteristics,Retained by frozen fold-selected recipe
+l1_selected,includes_options,True,Offering Characteristics,Retained by frozen fold-selected recipe
+l1_selected,includes_acquirable_securities,True,Offering Characteristics,Retained by frozen fold-selected recipe
+l1_selected,includes_other_securities,True,Offering Characteristics,Retained by frozen fold-selected recipe
+l1_selected,filing_month,True,Offering Characteristics,Retained by frozen fold-selected recipe
+l1_selected,company_age,True,Company Characteristics,Retained by frozen fold-selected recipe
+l1_selected,days_from_first_sale_to_filing,False,Offering Characteristics,No nonzero coefficient at fixed C and no prerequisite role
+l1_selected,funding_completion_rate,True,Financial Characteristics,Retained by frozen fold-selected recipe
+l1_selected,average_investment,True,Financial Characteristics,Retained by frozen fold-selected recipe
+l1_selected,nonaccredited_investor_share,True,Financial Characteristics,Retained by frozen fold-selected recipe
+l1_selected,commission_share,True,Financial Characteristics,Retained by frozen fold-selected recipe
+l1_selected,previous_round_count,True,Funding History,Retained by frozen fold-selected recipe
+l1_selected,previous_reported_funding,True,Funding History,Retained by frozen fold-selected recipe
+l1_selected,previous_average_round_amount,True,Funding History,Retained by frozen fold-selected recipe
+l1_selected,days_since_last_round,True,Funding History,Retained by frozen fold-selected recipe
+l1_selected,days_since_first_observed_round,True,Funding History,Retained by frozen fold-selected recipe
+l1_selected,previous_single_round_amount,True,Funding History,Retained by frozen fold-selected recipe
+l1_selected,funding_growth_rate,True,Funding History,Retained by frozen fold-selected recipe
+top_20,industry,True,Geographic and Sector Characteristics,Retained by frozen fold-selected recipe
+top_20,entity_type,True,Company Characteristics,Retained by frozen fold-selected recipe
+top_20,state_or_country,True,Geographic and Sector Characteristics,Retained by frozen fold-selected recipe
+top_20,incorporation_jurisdiction,True,Geographic and Sector Characteristics,Retained by frozen fold-selected recipe
+top_20,incorporation_age_category,False,Company Characteristics,Outside the dependency-closed gain ranking budget
+top_20,revenue_range,False,Company Characteristics,Outside the dependency-closed gain ranking budget
+top_20,offering_amount,True,Financial Characteristics,Retained by frozen fold-selected recipe
+top_20,amount_sold,True,Financial Characteristics,Retained by frozen fold-selected recipe
+top_20,amount_remaining,True,Financial Characteristics,Retained by frozen fold-selected recipe
+top_20,minimum_investment,True,Financial Characteristics,Retained by frozen fold-selected recipe
+top_20,investor_count,True,Financial Characteristics,Retained by frozen fold-selected recipe
+top_20,nonaccredited_investor_count,False,Financial Characteristics,Outside the dependency-closed gain ranking budget
+top_20,sales_commission,False,Financial Characteristics,Outside the dependency-closed gain ranking budget
+top_20,finders_fee,False,Financial Characteristics,Outside the dependency-closed gain ranking budget
+top_20,proceeds_for_related_persons,False,Governance,Outside the dependency-closed gain ranking budget
+top_20,related_person_count,False,Governance,Outside the dependency-closed gain ranking budget
+top_20,executive_count,True,Governance,Retained by frozen fold-selected recipe
+top_20,director_count,True,Governance,Retained by frozen fold-selected recipe
+top_20,promoter_count,False,Governance,Outside the dependency-closed gain ranking budget
+top_20,issuer_count,False,Governance,Outside the dependency-closed gain ranking budget
+top_20,offering_over_one_year,False,Offering Characteristics,Outside the dependency-closed gain ranking budget
+top_20,has_nonaccredited_investors,False,Financial Characteristics,Outside the dependency-closed gain ranking budget
+top_20,includes_debt,False,Offering Characteristics,Outside the dependency-closed gain ranking budget
+top_20,includes_options,False,Offering Characteristics,Outside the dependency-closed gain ranking budget
+top_20,includes_acquirable_securities,False,Offering Characteristics,Outside the dependency-closed gain ranking budget
+top_20,includes_other_securities,False,Offering Characteristics,Outside the dependency-closed gain ranking budget
+top_20,filing_month,False,Offering Characteristics,Outside the dependency-closed gain ranking budget
+top_20,company_age,True,Company Characteristics,Retained by frozen fold-selected recipe
+top_20,days_from_first_sale_to_filing,True,Offering Characteristics,Retained by frozen fold-selected recipe
+top_20,funding_completion_rate,True,Financial Characteristics,Retained by frozen fold-selected recipe
+top_20,average_investment,True,Financial Characteristics,Retained by frozen fold-selected recipe
+top_20,nonaccredited_investor_share,False,Financial Characteristics,Outside the dependency-closed gain ranking budget
+top_20,commission_share,False,Financial Characteristics,Outside the dependency-closed gain ranking budget
+top_20,previous_round_count,True,Funding History,Retained by frozen fold-selected recipe
+top_20,previous_reported_funding,True,Funding History,Retained by frozen fold-selected recipe
+top_20,previous_average_round_amount,True,Funding History,Retained by frozen fold-selected recipe
+top_20,days_since_last_round,True,Funding History,Retained by frozen fold-selected recipe
+top_20,days_since_first_observed_round,True,Funding History,Retained by frozen fold-selected recipe
+top_20,previous_single_round_amount,False,Funding History,Outside the dependency-closed gain ranking budget
+top_20,funding_growth_rate,False,Funding History,Outside the dependency-closed gain ranking budget

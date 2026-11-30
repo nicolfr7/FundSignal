@@ -1,0 +1,4 @@
+tolerance,ap_leader,parsimonious_choice,ap_difference
+0.002,l1_selected,l1_selected,0.0
+0.005,l1_selected,top_20,0.004544216314254612
+0.01,l1_selected,top_15,0.008402190314237057

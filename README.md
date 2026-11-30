@@ -85,3 +85,22 @@ Fit and prediction timings refer to the classifier on the transformed representa
 - [Advanced models report](reports/advanced_models/advanced_models_report.md)
 - [Global model comparison](reports/advanced_models/tables/model_comparison.csv)
 - [Advanced models notebook](notebooks/04_advanced_models.ipynb)
+
+## Feature selection
+
+Run staged fold-local evidence, purged subset evaluation, and frozen main validation after generating
+the advanced-model artifacts.
+
+```powershell
+python -m pip install -r requirements.txt
+python feature_selection.py
+python -m unittest discover -s tests -v
+```
+
+The tool resumes compatible checkpoints by default. Use separate `--artifacts` and `--reports`
+directories for another configuration. The 2024 labels are never loaded. Saved model bundles expose
+the complete raw-feature-to-probability pipeline at `payload["pipeline"]`.
+
+- [Feature selection report](reports/feature_selection/feature_selection_report.md)
+- [Internal chronological comparisons](reports/feature_selection/tables/internal_cv_results.csv)
+- [Selection notebook](notebooks/05_feature_selection.ipynb)

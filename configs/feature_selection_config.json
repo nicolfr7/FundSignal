@@ -1,0 +1,15 @@
+{
+  "seed": 42,
+  "fold_years": [2016, 2017],
+  "top_k": [10, 15, 20, 25, 30, 35],
+  "l1_c": [0.001, 0.01, 0.1, 1.0, 10.0],
+  "l1_selection_c": 0.1,
+  "consensus_groups": 20,
+  "ap_tolerances": [0.002, 0.005, 0.010],
+  "primary_tolerance": 0.005,
+  "max_fold_ap_range_increase": 0.010,
+  "permutation_repeats": 3,
+  "permutation_rows": 1500,
+  "shap_rows": 500,
+  "bootstrap_replicates": 300
+}

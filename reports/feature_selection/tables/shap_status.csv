@@ -1,0 +1,9 @@
+filing_year,sample,error,fold
+False,train,,2016
+False,validation,,2016
+True,train,,2016
+True,validation,,2016
+False,train,,2017
+False,validation,,2017
+True,train,,2017
+True,validation,,2017

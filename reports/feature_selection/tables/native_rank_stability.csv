@@ -1,0 +1,9 @@
+filing_year,importance,fold_spearman
+False,gain,0.8541203286509159
+False,total_gain,0.9545232341228439
+False,weight,0.9901738116666053
+False,cover,0.7292543596055736
+True,gain,0.8706479473288227
+True,total_gain,0.9534708585732494
+True,weight,0.977836845757209
+True,cover,0.7821074781089424
