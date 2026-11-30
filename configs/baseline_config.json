@@ -1,0 +1,12 @@
+{
+  "seed": 2026,
+  "dummy_seeds": 30,
+  "bootstrap_replicates": 300,
+  "threshold": 0.5,
+  "threshold_grid": [0.05, 0.95, 0.025],
+  "sector_min_rows": 300,
+  "sector_min_per_class": 20,
+  "max_iter": 2000,
+  "tolerance": 0.00001,
+  "expected_widths": {"full": 248, "reduced": 242, "no_history": 231}
+}
