@@ -104,3 +104,23 @@ the complete raw-feature-to-probability pipeline at `payload["pipeline"]`.
 - [Feature selection report](reports/feature_selection/feature_selection_report.md)
 - [Internal chronological comparisons](reports/feature_selection/tables/internal_cv_results.csv)
 - [Selection notebook](notebooks/05_feature_selection.ipynb)
+
+## Hyperparameter tuning
+
+Run the SQLite-backed Optuna studies after feature selection.
+
+```powershell
+python -m pip install -r requirements.txt
+python hyperparameter_tuning.py
+python -m unittest discover -s tests -v
+```
+
+Use `--search-only` to complete and freeze the studies before the main validation.
+Run the same command again to resume incomplete studies. Run a single process per SQLite file.
+For a different configuration, use a new `--artifacts` directory and a separate `--reports` path.
+Completed trial histories and model pipelines are saved locally, and the 2024 outcomes stay sealed.
+The fitted inference pipeline is stored at `payload["pipeline"]` in each tuned joblib bundle.
+
+- [Tuning report](reports/tuning/tuning_report.md)
+- [Before-and-after comparison](reports/tuning/tables/model_comparison.csv)
+- [Tuning notebook](notebooks/06_hyperparameter_tuning.ipynb)

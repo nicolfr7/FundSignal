@@ -31,3 +31,7 @@ artifacts/
 # Operating system
 .DS_Store
 Thumbs.db
+# Local optimization studies
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm

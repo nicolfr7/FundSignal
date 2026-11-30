@@ -1,0 +1,5 @@
+recipe,fold,cells,explicit_zeros,nans,encoded_columns
+top_20,2016,1255845,1112251,0,145
+l1_selected,2016,1446387,1267081,0,167
+top_20,2017,3188202,2895759,0,174
+l1_selected,2017,3866153,3464698,0,211
