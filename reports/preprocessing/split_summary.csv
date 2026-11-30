@@ -1,0 +1,6 @@
+split,rows,issuers,first_date,last_date,last_label_deadline,model_labels_exported
+train,47935,36213,2013-01-02,2017-12-29,2019-12-29,True
+purge_before_validation,21325,18680,2018-01-02,2019-12-31,2021-12-31,False
+validation,22811,19833,2020-01-02,2021-12-30,2023-12-30,True
+purge_before_test,22225,20106,2022-01-03,2023-12-29,2025-12-29,False
+test,7006,6719,2024-01-02,2024-09-27,2026-09-27,False

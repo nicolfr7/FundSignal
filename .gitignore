@@ -15,7 +15,7 @@ dataset_final.csv
 *.zip
 *.parquet
 
-# Trained models
+# Generated preprocessing artifacts and trained models
 artifacts/
 *.joblib
 *.pkl

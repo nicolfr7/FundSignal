@@ -1,0 +1,383 @@
+configuration,mode,source,feature,status,reason
+full,linear,industry,industry,included,retained source representation
+full,linear,entity_type,entity_type,included,retained source representation
+full,linear,state_or_country,state_or_country,included,retained source representation
+full,linear,incorporation_jurisdiction,incorporation_jurisdiction,included,retained source representation
+full,linear,incorporation_age_category,incorporation_age_category,included,retained source representation
+full,linear,revenue_range,revenue_range,included,retained source representation
+full,linear,offering_amount,log_offering_amount,included,log1p substitution
+full,linear,amount_sold,log_amount_sold,included,log1p substitution
+full,linear,amount_remaining,amount_remaining,included,retained source representation
+full,linear,minimum_investment,log_minimum_investment,included,log1p substitution
+full,linear,investor_count,log_investor_count,included,log1p substitution
+full,linear,nonaccredited_investor_count,nonaccredited_investor_count,included,retained source representation
+full,linear,sales_commission,sales_commission,included,retained source representation
+full,linear,finders_fee,finders_fee,included,retained source representation
+full,linear,proceeds_for_related_persons,proceeds_for_related_persons,included,retained source representation
+full,linear,related_person_count,related_person_count,included,retained source representation
+full,linear,executive_count,executive_count,included,retained source representation
+full,linear,director_count,director_count,included,retained source representation
+full,linear,promoter_count,promoter_count,included,retained source representation
+full,linear,issuer_count,issuer_count,included,retained source representation
+full,linear,offering_over_one_year,offering_over_one_year,included,retained source representation
+full,linear,has_nonaccredited_investors,has_nonaccredited_investors,included,retained source representation
+full,linear,includes_debt,includes_debt,included,retained source representation
+full,linear,includes_options,includes_options,included,retained source representation
+full,linear,includes_acquirable_securities,includes_acquirable_securities,included,retained source representation
+full,linear,includes_other_securities,includes_other_securities,included,retained source representation
+full,linear,offering_amount_unavailable,offering_amount_unavailable,included,retained source representation
+full,linear,filing_year,filing_year,included,retained source representation
+full,linear,filing_month,filing_month,included,retained source representation
+full,linear,company_age,company_age,included,retained source representation
+full,linear,days_from_first_sale_to_filing,days_from_first_sale_to_filing,included,retained source representation
+full,linear,funding_completion_rate,funding_completion_rate,included,retained source representation
+full,linear,average_investment,log_average_investment,included,log1p substitution
+full,linear,nonaccredited_investor_share,nonaccredited_investor_share,included,retained source representation
+full,linear,commission_share,commission_share,included,retained source representation
+full,linear,previous_round_count,previous_round_count,included,retained source representation
+full,linear,previous_reported_funding,log_previous_reported_funding,included,log1p substitution
+full,linear,previous_average_round_amount,log_previous_average_round_amount,included,log1p substitution
+full,linear,days_since_last_round,days_since_last_round,included,retained source representation
+full,linear,days_since_first_observed_round,days_since_first_observed_round,included,retained source representation
+full,linear,previous_single_round_amount,log_previous_single_round_amount,included,log1p substitution
+full,linear,funding_growth_rate,funding_growth_rate,included,retained source representation
+full,linear,investor_counts_inconsistent,investor_counts_inconsistent,included,point-in-time derived quality or missingness indicator
+full,linear,positive_sales_zero_investors,positive_sales_zero_investors,included,point-in-time derived quality or missingness indicator
+full,linear,amounts_inconsistent,amounts_inconsistent,included,point-in-time derived quality or missingness indicator
+full,linear,commission_share_above_one,commission_share_above_one,included,point-in-time derived quality or missingness indicator
+full,linear,invalid_current_value,invalid_current_value,included,point-in-time derived quality or missingness indicator
+full,linear,has_previous_funding,has_previous_funding,included,point-in-time derived quality or missingness indicator
+full,linear,previous_day_ambiguous,previous_day_ambiguous,included,point-in-time derived quality or missingness indicator
+full,linear,invalid_history_value,invalid_history_value,included,point-in-time derived quality or missingness indicator
+full,linear,amount_remaining_unknown,amount_remaining_unknown,included,point-in-time derived quality or missingness indicator
+full,linear,minimum_investment_unknown,minimum_investment_unknown,included,point-in-time derived quality or missingness indicator
+full,linear,investor_count_unknown,investor_count_unknown,included,point-in-time derived quality or missingness indicator
+full,linear,nonaccredited_investor_count_unknown,nonaccredited_investor_count_unknown,included,point-in-time derived quality or missingness indicator
+full,linear,company_age_unknown,company_age_unknown,included,point-in-time derived quality or missingness indicator
+full,linear,funding_completion_rate_unknown,funding_completion_rate_unknown,included,point-in-time derived quality or missingness indicator
+full,linear,average_investment_unknown,average_investment_unknown,included,point-in-time derived quality or missingness indicator
+full,linear,nonaccredited_investor_share_unknown,nonaccredited_investor_share_unknown,included,point-in-time derived quality or missingness indicator
+full,linear,commission_share_unknown,commission_share_unknown,included,point-in-time derived quality or missingness indicator
+full,linear,previous_round_count_unknown,previous_round_count_unknown,included,point-in-time derived quality or missingness indicator
+full,linear,previous_reported_funding_unknown,previous_reported_funding_unknown,included,point-in-time derived quality or missingness indicator
+full,linear,previous_average_round_amount_unknown,previous_average_round_amount_unknown,included,point-in-time derived quality or missingness indicator
+full,linear,days_since_last_round_unknown,days_since_last_round_unknown,included,point-in-time derived quality or missingness indicator
+full,linear,days_since_first_observed_round_unknown,days_since_first_observed_round_unknown,included,point-in-time derived quality or missingness indicator
+full,linear,previous_single_round_amount_unknown,previous_single_round_amount_unknown,included,point-in-time derived quality or missingness indicator
+full,linear,funding_growth_rate_unknown,funding_growth_rate_unknown,included,point-in-time derived quality or missingness indicator
+full,linear,log_amount_sold,,excluded,duplicate monotone transform; mode chooses a single representation
+full,linear,log_offering_amount,,excluded,duplicate monotone transform; mode chooses a single representation
+full,tree,industry,industry,included,retained source representation
+full,tree,entity_type,entity_type,included,retained source representation
+full,tree,state_or_country,state_or_country,included,retained source representation
+full,tree,incorporation_jurisdiction,incorporation_jurisdiction,included,retained source representation
+full,tree,incorporation_age_category,incorporation_age_category,included,retained source representation
+full,tree,revenue_range,revenue_range,included,retained source representation
+full,tree,offering_amount,offering_amount,included,retained source representation
+full,tree,amount_sold,amount_sold,included,retained source representation
+full,tree,amount_remaining,amount_remaining,included,retained source representation
+full,tree,minimum_investment,minimum_investment,included,retained source representation
+full,tree,investor_count,investor_count,included,retained source representation
+full,tree,nonaccredited_investor_count,nonaccredited_investor_count,included,retained source representation
+full,tree,sales_commission,sales_commission,included,retained source representation
+full,tree,finders_fee,finders_fee,included,retained source representation
+full,tree,proceeds_for_related_persons,proceeds_for_related_persons,included,retained source representation
+full,tree,related_person_count,related_person_count,included,retained source representation
+full,tree,executive_count,executive_count,included,retained source representation
+full,tree,director_count,director_count,included,retained source representation
+full,tree,promoter_count,promoter_count,included,retained source representation
+full,tree,issuer_count,issuer_count,included,retained source representation
+full,tree,offering_over_one_year,offering_over_one_year,included,retained source representation
+full,tree,has_nonaccredited_investors,has_nonaccredited_investors,included,retained source representation
+full,tree,includes_debt,includes_debt,included,retained source representation
+full,tree,includes_options,includes_options,included,retained source representation
+full,tree,includes_acquirable_securities,includes_acquirable_securities,included,retained source representation
+full,tree,includes_other_securities,includes_other_securities,included,retained source representation
+full,tree,offering_amount_unavailable,offering_amount_unavailable,included,retained source representation
+full,tree,filing_year,filing_year,included,retained source representation
+full,tree,filing_month,filing_month,included,retained source representation
+full,tree,company_age,company_age,included,retained source representation
+full,tree,days_from_first_sale_to_filing,days_from_first_sale_to_filing,included,retained source representation
+full,tree,funding_completion_rate,funding_completion_rate,included,retained source representation
+full,tree,average_investment,average_investment,included,retained source representation
+full,tree,nonaccredited_investor_share,nonaccredited_investor_share,included,retained source representation
+full,tree,commission_share,commission_share,included,retained source representation
+full,tree,previous_round_count,previous_round_count,included,retained source representation
+full,tree,previous_reported_funding,previous_reported_funding,included,retained source representation
+full,tree,previous_average_round_amount,previous_average_round_amount,included,retained source representation
+full,tree,days_since_last_round,days_since_last_round,included,retained source representation
+full,tree,days_since_first_observed_round,days_since_first_observed_round,included,retained source representation
+full,tree,previous_single_round_amount,previous_single_round_amount,included,retained source representation
+full,tree,funding_growth_rate,funding_growth_rate,included,retained source representation
+full,tree,investor_counts_inconsistent,investor_counts_inconsistent,included,point-in-time derived quality or missingness indicator
+full,tree,positive_sales_zero_investors,positive_sales_zero_investors,included,point-in-time derived quality or missingness indicator
+full,tree,amounts_inconsistent,amounts_inconsistent,included,point-in-time derived quality or missingness indicator
+full,tree,commission_share_above_one,commission_share_above_one,included,point-in-time derived quality or missingness indicator
+full,tree,invalid_current_value,invalid_current_value,included,point-in-time derived quality or missingness indicator
+full,tree,has_previous_funding,has_previous_funding,included,point-in-time derived quality or missingness indicator
+full,tree,previous_day_ambiguous,previous_day_ambiguous,included,point-in-time derived quality or missingness indicator
+full,tree,invalid_history_value,invalid_history_value,included,point-in-time derived quality or missingness indicator
+full,tree,amount_remaining_unknown,amount_remaining_unknown,included,point-in-time derived quality or missingness indicator
+full,tree,minimum_investment_unknown,minimum_investment_unknown,included,point-in-time derived quality or missingness indicator
+full,tree,investor_count_unknown,investor_count_unknown,included,point-in-time derived quality or missingness indicator
+full,tree,nonaccredited_investor_count_unknown,nonaccredited_investor_count_unknown,included,point-in-time derived quality or missingness indicator
+full,tree,company_age_unknown,company_age_unknown,included,point-in-time derived quality or missingness indicator
+full,tree,funding_completion_rate_unknown,funding_completion_rate_unknown,included,point-in-time derived quality or missingness indicator
+full,tree,average_investment_unknown,average_investment_unknown,included,point-in-time derived quality or missingness indicator
+full,tree,nonaccredited_investor_share_unknown,nonaccredited_investor_share_unknown,included,point-in-time derived quality or missingness indicator
+full,tree,commission_share_unknown,commission_share_unknown,included,point-in-time derived quality or missingness indicator
+full,tree,previous_round_count_unknown,previous_round_count_unknown,included,point-in-time derived quality or missingness indicator
+full,tree,previous_reported_funding_unknown,previous_reported_funding_unknown,included,point-in-time derived quality or missingness indicator
+full,tree,previous_average_round_amount_unknown,previous_average_round_amount_unknown,included,point-in-time derived quality or missingness indicator
+full,tree,days_since_last_round_unknown,days_since_last_round_unknown,included,point-in-time derived quality or missingness indicator
+full,tree,days_since_first_observed_round_unknown,days_since_first_observed_round_unknown,included,point-in-time derived quality or missingness indicator
+full,tree,previous_single_round_amount_unknown,previous_single_round_amount_unknown,included,point-in-time derived quality or missingness indicator
+full,tree,funding_growth_rate_unknown,funding_growth_rate_unknown,included,point-in-time derived quality or missingness indicator
+full,tree,log_amount_sold,,excluded,duplicate monotone transform; mode chooses a single representation
+full,tree,log_offering_amount,,excluded,duplicate monotone transform; mode chooses a single representation
+reduced,linear,industry,industry,included,retained source representation
+reduced,linear,entity_type,entity_type,included,retained source representation
+reduced,linear,state_or_country,state_or_country,included,retained source representation
+reduced,linear,incorporation_jurisdiction,incorporation_jurisdiction,included,retained source representation
+reduced,linear,incorporation_age_category,incorporation_age_category,included,retained source representation
+reduced,linear,revenue_range,revenue_range,included,retained source representation
+reduced,linear,offering_amount,log_offering_amount,included,log1p substitution
+reduced,linear,amount_sold,log_amount_sold,included,log1p substitution
+reduced,linear,amount_remaining,amount_remaining,included,retained source representation
+reduced,linear,minimum_investment,log_minimum_investment,included,log1p substitution
+reduced,linear,investor_count,log_investor_count,included,log1p substitution
+reduced,linear,nonaccredited_investor_count,nonaccredited_investor_count,included,retained source representation
+reduced,linear,sales_commission,sales_commission,included,retained source representation
+reduced,linear,finders_fee,finders_fee,included,retained source representation
+reduced,linear,proceeds_for_related_persons,proceeds_for_related_persons,included,retained source representation
+reduced,linear,related_person_count,related_person_count,included,retained source representation
+reduced,linear,executive_count,executive_count,included,retained source representation
+reduced,linear,director_count,director_count,included,retained source representation
+reduced,linear,promoter_count,promoter_count,included,retained source representation
+reduced,linear,issuer_count,issuer_count,included,retained source representation
+reduced,linear,offering_over_one_year,offering_over_one_year,included,retained source representation
+reduced,linear,has_nonaccredited_investors,has_nonaccredited_investors,included,retained source representation
+reduced,linear,includes_debt,includes_debt,included,retained source representation
+reduced,linear,includes_options,includes_options,included,retained source representation
+reduced,linear,includes_acquirable_securities,includes_acquirable_securities,included,retained source representation
+reduced,linear,includes_other_securities,includes_other_securities,included,retained source representation
+reduced,linear,offering_amount_unavailable,offering_amount_unavailable,included,retained source representation
+reduced,linear,filing_year,filing_year,included,retained source representation
+reduced,linear,filing_month,filing_month,included,retained source representation
+reduced,linear,company_age,company_age,included,retained source representation
+reduced,linear,days_from_first_sale_to_filing,days_from_first_sale_to_filing,included,retained source representation
+reduced,linear,funding_completion_rate,funding_completion_rate,included,retained source representation
+reduced,linear,average_investment,log_average_investment,included,log1p substitution
+reduced,linear,previous_round_count,previous_round_count,included,retained source representation
+reduced,linear,previous_reported_funding,log_previous_reported_funding,included,log1p substitution
+reduced,linear,previous_average_round_amount,log_previous_average_round_amount,included,log1p substitution
+reduced,linear,days_since_last_round,days_since_last_round,included,retained source representation
+reduced,linear,previous_single_round_amount,log_previous_single_round_amount,included,log1p substitution
+reduced,linear,funding_growth_rate,funding_growth_rate,included,retained source representation
+reduced,linear,investor_counts_inconsistent,investor_counts_inconsistent,included,point-in-time derived quality or missingness indicator
+reduced,linear,positive_sales_zero_investors,positive_sales_zero_investors,included,point-in-time derived quality or missingness indicator
+reduced,linear,amounts_inconsistent,amounts_inconsistent,included,point-in-time derived quality or missingness indicator
+reduced,linear,commission_share_above_one,commission_share_above_one,included,point-in-time derived quality or missingness indicator
+reduced,linear,invalid_current_value,invalid_current_value,included,point-in-time derived quality or missingness indicator
+reduced,linear,has_previous_funding,has_previous_funding,included,point-in-time derived quality or missingness indicator
+reduced,linear,previous_day_ambiguous,previous_day_ambiguous,included,point-in-time derived quality or missingness indicator
+reduced,linear,invalid_history_value,invalid_history_value,included,point-in-time derived quality or missingness indicator
+reduced,linear,amount_remaining_unknown,amount_remaining_unknown,included,point-in-time derived quality or missingness indicator
+reduced,linear,minimum_investment_unknown,minimum_investment_unknown,included,point-in-time derived quality or missingness indicator
+reduced,linear,investor_count_unknown,investor_count_unknown,included,point-in-time derived quality or missingness indicator
+reduced,linear,nonaccredited_investor_count_unknown,nonaccredited_investor_count_unknown,included,point-in-time derived quality or missingness indicator
+reduced,linear,company_age_unknown,company_age_unknown,included,point-in-time derived quality or missingness indicator
+reduced,linear,funding_completion_rate_unknown,funding_completion_rate_unknown,included,point-in-time derived quality or missingness indicator
+reduced,linear,average_investment_unknown,average_investment_unknown,included,point-in-time derived quality or missingness indicator
+reduced,linear,previous_round_count_unknown,previous_round_count_unknown,included,point-in-time derived quality or missingness indicator
+reduced,linear,previous_reported_funding_unknown,previous_reported_funding_unknown,included,point-in-time derived quality or missingness indicator
+reduced,linear,previous_average_round_amount_unknown,previous_average_round_amount_unknown,included,point-in-time derived quality or missingness indicator
+reduced,linear,days_since_last_round_unknown,days_since_last_round_unknown,included,point-in-time derived quality or missingness indicator
+reduced,linear,previous_single_round_amount_unknown,previous_single_round_amount_unknown,included,point-in-time derived quality or missingness indicator
+reduced,linear,funding_growth_rate_unknown,funding_growth_rate_unknown,included,point-in-time derived quality or missingness indicator
+reduced,linear,nonaccredited_investor_share,,excluded,Shares closely track counts and totals are already included.
+reduced,linear,commission_share,,excluded,Shares substantially overlap current commissions and are sensitive to sold-to-date denominators.
+reduced,linear,log_amount_sold,,excluded,duplicate monotone transform; mode chooses a single representation
+reduced,linear,log_offering_amount,,excluded,duplicate monotone transform; mode chooses a single representation
+reduced,linear,days_since_first_observed_round,,excluded,Strong rank overlap with the round count and cumulative funding.
+reduced,tree,industry,industry,included,retained source representation
+reduced,tree,entity_type,entity_type,included,retained source representation
+reduced,tree,state_or_country,state_or_country,included,retained source representation
+reduced,tree,incorporation_jurisdiction,incorporation_jurisdiction,included,retained source representation
+reduced,tree,incorporation_age_category,incorporation_age_category,included,retained source representation
+reduced,tree,revenue_range,revenue_range,included,retained source representation
+reduced,tree,offering_amount,offering_amount,included,retained source representation
+reduced,tree,amount_sold,amount_sold,included,retained source representation
+reduced,tree,amount_remaining,amount_remaining,included,retained source representation
+reduced,tree,minimum_investment,minimum_investment,included,retained source representation
+reduced,tree,investor_count,investor_count,included,retained source representation
+reduced,tree,nonaccredited_investor_count,nonaccredited_investor_count,included,retained source representation
+reduced,tree,sales_commission,sales_commission,included,retained source representation
+reduced,tree,finders_fee,finders_fee,included,retained source representation
+reduced,tree,proceeds_for_related_persons,proceeds_for_related_persons,included,retained source representation
+reduced,tree,related_person_count,related_person_count,included,retained source representation
+reduced,tree,executive_count,executive_count,included,retained source representation
+reduced,tree,director_count,director_count,included,retained source representation
+reduced,tree,promoter_count,promoter_count,included,retained source representation
+reduced,tree,issuer_count,issuer_count,included,retained source representation
+reduced,tree,offering_over_one_year,offering_over_one_year,included,retained source representation
+reduced,tree,has_nonaccredited_investors,has_nonaccredited_investors,included,retained source representation
+reduced,tree,includes_debt,includes_debt,included,retained source representation
+reduced,tree,includes_options,includes_options,included,retained source representation
+reduced,tree,includes_acquirable_securities,includes_acquirable_securities,included,retained source representation
+reduced,tree,includes_other_securities,includes_other_securities,included,retained source representation
+reduced,tree,offering_amount_unavailable,offering_amount_unavailable,included,retained source representation
+reduced,tree,filing_year,filing_year,included,retained source representation
+reduced,tree,filing_month,filing_month,included,retained source representation
+reduced,tree,company_age,company_age,included,retained source representation
+reduced,tree,days_from_first_sale_to_filing,days_from_first_sale_to_filing,included,retained source representation
+reduced,tree,funding_completion_rate,funding_completion_rate,included,retained source representation
+reduced,tree,average_investment,average_investment,included,retained source representation
+reduced,tree,previous_round_count,previous_round_count,included,retained source representation
+reduced,tree,previous_reported_funding,previous_reported_funding,included,retained source representation
+reduced,tree,previous_average_round_amount,previous_average_round_amount,included,retained source representation
+reduced,tree,days_since_last_round,days_since_last_round,included,retained source representation
+reduced,tree,previous_single_round_amount,previous_single_round_amount,included,retained source representation
+reduced,tree,funding_growth_rate,funding_growth_rate,included,retained source representation
+reduced,tree,investor_counts_inconsistent,investor_counts_inconsistent,included,point-in-time derived quality or missingness indicator
+reduced,tree,positive_sales_zero_investors,positive_sales_zero_investors,included,point-in-time derived quality or missingness indicator
+reduced,tree,amounts_inconsistent,amounts_inconsistent,included,point-in-time derived quality or missingness indicator
+reduced,tree,commission_share_above_one,commission_share_above_one,included,point-in-time derived quality or missingness indicator
+reduced,tree,invalid_current_value,invalid_current_value,included,point-in-time derived quality or missingness indicator
+reduced,tree,has_previous_funding,has_previous_funding,included,point-in-time derived quality or missingness indicator
+reduced,tree,previous_day_ambiguous,previous_day_ambiguous,included,point-in-time derived quality or missingness indicator
+reduced,tree,invalid_history_value,invalid_history_value,included,point-in-time derived quality or missingness indicator
+reduced,tree,amount_remaining_unknown,amount_remaining_unknown,included,point-in-time derived quality or missingness indicator
+reduced,tree,minimum_investment_unknown,minimum_investment_unknown,included,point-in-time derived quality or missingness indicator
+reduced,tree,investor_count_unknown,investor_count_unknown,included,point-in-time derived quality or missingness indicator
+reduced,tree,nonaccredited_investor_count_unknown,nonaccredited_investor_count_unknown,included,point-in-time derived quality or missingness indicator
+reduced,tree,company_age_unknown,company_age_unknown,included,point-in-time derived quality or missingness indicator
+reduced,tree,funding_completion_rate_unknown,funding_completion_rate_unknown,included,point-in-time derived quality or missingness indicator
+reduced,tree,average_investment_unknown,average_investment_unknown,included,point-in-time derived quality or missingness indicator
+reduced,tree,previous_round_count_unknown,previous_round_count_unknown,included,point-in-time derived quality or missingness indicator
+reduced,tree,previous_reported_funding_unknown,previous_reported_funding_unknown,included,point-in-time derived quality or missingness indicator
+reduced,tree,previous_average_round_amount_unknown,previous_average_round_amount_unknown,included,point-in-time derived quality or missingness indicator
+reduced,tree,days_since_last_round_unknown,days_since_last_round_unknown,included,point-in-time derived quality or missingness indicator
+reduced,tree,previous_single_round_amount_unknown,previous_single_round_amount_unknown,included,point-in-time derived quality or missingness indicator
+reduced,tree,funding_growth_rate_unknown,funding_growth_rate_unknown,included,point-in-time derived quality or missingness indicator
+reduced,tree,nonaccredited_investor_share,,excluded,Shares closely track counts and totals are already included.
+reduced,tree,commission_share,,excluded,Shares substantially overlap current commissions and are sensitive to sold-to-date denominators.
+reduced,tree,log_amount_sold,,excluded,duplicate monotone transform; mode chooses a single representation
+reduced,tree,log_offering_amount,,excluded,duplicate monotone transform; mode chooses a single representation
+reduced,tree,days_since_first_observed_round,,excluded,Strong rank overlap with the round count and cumulative funding.
+no_history,linear,industry,industry,included,retained source representation
+no_history,linear,entity_type,entity_type,included,retained source representation
+no_history,linear,state_or_country,state_or_country,included,retained source representation
+no_history,linear,incorporation_jurisdiction,incorporation_jurisdiction,included,retained source representation
+no_history,linear,incorporation_age_category,incorporation_age_category,included,retained source representation
+no_history,linear,revenue_range,revenue_range,included,retained source representation
+no_history,linear,offering_amount,log_offering_amount,included,log1p substitution
+no_history,linear,amount_sold,log_amount_sold,included,log1p substitution
+no_history,linear,amount_remaining,amount_remaining,included,retained source representation
+no_history,linear,minimum_investment,log_minimum_investment,included,log1p substitution
+no_history,linear,investor_count,log_investor_count,included,log1p substitution
+no_history,linear,nonaccredited_investor_count,nonaccredited_investor_count,included,retained source representation
+no_history,linear,sales_commission,sales_commission,included,retained source representation
+no_history,linear,finders_fee,finders_fee,included,retained source representation
+no_history,linear,proceeds_for_related_persons,proceeds_for_related_persons,included,retained source representation
+no_history,linear,related_person_count,related_person_count,included,retained source representation
+no_history,linear,executive_count,executive_count,included,retained source representation
+no_history,linear,director_count,director_count,included,retained source representation
+no_history,linear,promoter_count,promoter_count,included,retained source representation
+no_history,linear,issuer_count,issuer_count,included,retained source representation
+no_history,linear,offering_over_one_year,offering_over_one_year,included,retained source representation
+no_history,linear,has_nonaccredited_investors,has_nonaccredited_investors,included,retained source representation
+no_history,linear,includes_debt,includes_debt,included,retained source representation
+no_history,linear,includes_options,includes_options,included,retained source representation
+no_history,linear,includes_acquirable_securities,includes_acquirable_securities,included,retained source representation
+no_history,linear,includes_other_securities,includes_other_securities,included,retained source representation
+no_history,linear,offering_amount_unavailable,offering_amount_unavailable,included,retained source representation
+no_history,linear,filing_year,filing_year,included,retained source representation
+no_history,linear,filing_month,filing_month,included,retained source representation
+no_history,linear,company_age,company_age,included,retained source representation
+no_history,linear,days_from_first_sale_to_filing,days_from_first_sale_to_filing,included,retained source representation
+no_history,linear,funding_completion_rate,funding_completion_rate,included,retained source representation
+no_history,linear,average_investment,log_average_investment,included,log1p substitution
+no_history,linear,nonaccredited_investor_share,nonaccredited_investor_share,included,retained source representation
+no_history,linear,commission_share,commission_share,included,retained source representation
+no_history,linear,investor_counts_inconsistent,investor_counts_inconsistent,included,point-in-time derived quality or missingness indicator
+no_history,linear,positive_sales_zero_investors,positive_sales_zero_investors,included,point-in-time derived quality or missingness indicator
+no_history,linear,amounts_inconsistent,amounts_inconsistent,included,point-in-time derived quality or missingness indicator
+no_history,linear,commission_share_above_one,commission_share_above_one,included,point-in-time derived quality or missingness indicator
+no_history,linear,invalid_current_value,invalid_current_value,included,point-in-time derived quality or missingness indicator
+no_history,linear,amount_remaining_unknown,amount_remaining_unknown,included,point-in-time derived quality or missingness indicator
+no_history,linear,minimum_investment_unknown,minimum_investment_unknown,included,point-in-time derived quality or missingness indicator
+no_history,linear,investor_count_unknown,investor_count_unknown,included,point-in-time derived quality or missingness indicator
+no_history,linear,nonaccredited_investor_count_unknown,nonaccredited_investor_count_unknown,included,point-in-time derived quality or missingness indicator
+no_history,linear,company_age_unknown,company_age_unknown,included,point-in-time derived quality or missingness indicator
+no_history,linear,funding_completion_rate_unknown,funding_completion_rate_unknown,included,point-in-time derived quality or missingness indicator
+no_history,linear,average_investment_unknown,average_investment_unknown,included,point-in-time derived quality or missingness indicator
+no_history,linear,nonaccredited_investor_share_unknown,nonaccredited_investor_share_unknown,included,point-in-time derived quality or missingness indicator
+no_history,linear,commission_share_unknown,commission_share_unknown,included,point-in-time derived quality or missingness indicator
+no_history,linear,log_amount_sold,,excluded,duplicate monotone transform; mode chooses a single representation
+no_history,linear,log_offering_amount,,excluded,duplicate monotone transform; mode chooses a single representation
+no_history,linear,previous_round_count,,excluded,history ablation
+no_history,linear,previous_reported_funding,,excluded,history ablation
+no_history,linear,previous_average_round_amount,,excluded,history ablation
+no_history,linear,days_since_last_round,,excluded,history ablation
+no_history,linear,days_since_first_observed_round,,excluded,history ablation
+no_history,linear,previous_single_round_amount,,excluded,history ablation
+no_history,linear,funding_growth_rate,,excluded,history ablation
+no_history,tree,industry,industry,included,retained source representation
+no_history,tree,entity_type,entity_type,included,retained source representation
+no_history,tree,state_or_country,state_or_country,included,retained source representation
+no_history,tree,incorporation_jurisdiction,incorporation_jurisdiction,included,retained source representation
+no_history,tree,incorporation_age_category,incorporation_age_category,included,retained source representation
+no_history,tree,revenue_range,revenue_range,included,retained source representation
+no_history,tree,offering_amount,offering_amount,included,retained source representation
+no_history,tree,amount_sold,amount_sold,included,retained source representation
+no_history,tree,amount_remaining,amount_remaining,included,retained source representation
+no_history,tree,minimum_investment,minimum_investment,included,retained source representation
+no_history,tree,investor_count,investor_count,included,retained source representation
+no_history,tree,nonaccredited_investor_count,nonaccredited_investor_count,included,retained source representation
+no_history,tree,sales_commission,sales_commission,included,retained source representation
+no_history,tree,finders_fee,finders_fee,included,retained source representation
+no_history,tree,proceeds_for_related_persons,proceeds_for_related_persons,included,retained source representation
+no_history,tree,related_person_count,related_person_count,included,retained source representation
+no_history,tree,executive_count,executive_count,included,retained source representation
+no_history,tree,director_count,director_count,included,retained source representation
+no_history,tree,promoter_count,promoter_count,included,retained source representation
+no_history,tree,issuer_count,issuer_count,included,retained source representation
+no_history,tree,offering_over_one_year,offering_over_one_year,included,retained source representation
+no_history,tree,has_nonaccredited_investors,has_nonaccredited_investors,included,retained source representation
+no_history,tree,includes_debt,includes_debt,included,retained source representation
+no_history,tree,includes_options,includes_options,included,retained source representation
+no_history,tree,includes_acquirable_securities,includes_acquirable_securities,included,retained source representation
+no_history,tree,includes_other_securities,includes_other_securities,included,retained source representation
+no_history,tree,offering_amount_unavailable,offering_amount_unavailable,included,retained source representation
+no_history,tree,filing_year,filing_year,included,retained source representation
+no_history,tree,filing_month,filing_month,included,retained source representation
+no_history,tree,company_age,company_age,included,retained source representation
+no_history,tree,days_from_first_sale_to_filing,days_from_first_sale_to_filing,included,retained source representation
+no_history,tree,funding_completion_rate,funding_completion_rate,included,retained source representation
+no_history,tree,average_investment,average_investment,included,retained source representation
+no_history,tree,nonaccredited_investor_share,nonaccredited_investor_share,included,retained source representation
+no_history,tree,commission_share,commission_share,included,retained source representation
+no_history,tree,investor_counts_inconsistent,investor_counts_inconsistent,included,point-in-time derived quality or missingness indicator
+no_history,tree,positive_sales_zero_investors,positive_sales_zero_investors,included,point-in-time derived quality or missingness indicator
+no_history,tree,amounts_inconsistent,amounts_inconsistent,included,point-in-time derived quality or missingness indicator
+no_history,tree,commission_share_above_one,commission_share_above_one,included,point-in-time derived quality or missingness indicator
+no_history,tree,invalid_current_value,invalid_current_value,included,point-in-time derived quality or missingness indicator
+no_history,tree,amount_remaining_unknown,amount_remaining_unknown,included,point-in-time derived quality or missingness indicator
+no_history,tree,minimum_investment_unknown,minimum_investment_unknown,included,point-in-time derived quality or missingness indicator
+no_history,tree,investor_count_unknown,investor_count_unknown,included,point-in-time derived quality or missingness indicator
+no_history,tree,nonaccredited_investor_count_unknown,nonaccredited_investor_count_unknown,included,point-in-time derived quality or missingness indicator
+no_history,tree,company_age_unknown,company_age_unknown,included,point-in-time derived quality or missingness indicator
+no_history,tree,funding_completion_rate_unknown,funding_completion_rate_unknown,included,point-in-time derived quality or missingness indicator
+no_history,tree,average_investment_unknown,average_investment_unknown,included,point-in-time derived quality or missingness indicator
+no_history,tree,nonaccredited_investor_share_unknown,nonaccredited_investor_share_unknown,included,point-in-time derived quality or missingness indicator
+no_history,tree,commission_share_unknown,commission_share_unknown,included,point-in-time derived quality or missingness indicator
+no_history,tree,log_amount_sold,,excluded,duplicate monotone transform; mode chooses a single representation
+no_history,tree,log_offering_amount,,excluded,duplicate monotone transform; mode chooses a single representation
+no_history,tree,previous_round_count,,excluded,history ablation
+no_history,tree,previous_reported_funding,,excluded,history ablation
+no_history,tree,previous_average_round_amount,,excluded,history ablation
+no_history,tree,days_since_last_round,,excluded,history ablation
+no_history,tree,days_since_first_observed_round,,excluded,history ablation
+no_history,tree,previous_single_round_amount,,excluded,history ablation
+no_history,tree,funding_growth_rate,,excluded,history ablation

@@ -1,0 +1,9 @@
+{
+  "validation_start": "2020-01-01",
+  "test_start": "2024-01-01",
+  "horizon_months": 24,
+  "expected_rows": {"train": 47935, "purge_before_validation": 21325, "validation": 22811, "purge_before_test": 22225, "test": 7006},
+  "rare_min_count": 30,
+  "include_filing_year": true
+}
+

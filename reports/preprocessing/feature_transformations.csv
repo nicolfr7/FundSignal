@@ -1,0 +1,10 @@
+raw_feature,log_candidate,train_n,raw_skew,log1p_skew,raw_maximum,use_log_in_linear
+amount_sold,log_amount_sold,47935,33.5800968835151,-0.6431992397111189,3500000000.0,True
+offering_amount,log_offering_amount,45974,164.14229745412854,-0.9687561016258338,21625494000.0,True
+minimum_investment,log_minimum_investment,47935,103.95010863686203,0.2854747197185392,422921270.0,True
+investor_count,log_investor_count,47935,218.9293519046485,0.5369823901881506,1400000.0,True
+average_investment,log_average_investment,47535,51.84816993876949,-0.5057274397185944,1250976742.0,True
+previous_reported_funding,log_previous_reported_funding,47935,40.34983630349165,0.770194275498864,4392711262.0,True
+previous_average_round_amount,log_previous_average_round_amount,16226,22.56681161286562,-0.7840345401687434,1250976742.0,True
+previous_single_round_amount,log_previous_single_round_amount,15894,22.98236554052897,-0.8042892356640877,1499937904.0,True
+days_since_last_round,log_days_since_last_round,16226,1.4623953552738638,-1.5110520652155235,2839.0,False

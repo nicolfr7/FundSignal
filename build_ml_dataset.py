@@ -106,7 +106,7 @@ def load(folder):
     return raw, start, end
 
 
-def build(raw, start, end, history_years=3, exclude_real_estate=False):
+def build(raw, start, end, history_years=3, exclude_real_estate=False, *, label_windows=None):
     audit = {'raw_filings': int(len(raw)), 'coverage_start': str(start.date()),
              'conservative_coverage_end': str(end.date()), 'history_years': history_years,
              'exclude_real_estate': exclude_real_estate}
@@ -175,7 +175,16 @@ def build(raw, start, end, history_years=3, exclude_real_estate=False):
     daily['previous_single_round_amount'] = last_amount.where(last_count.eq(1))
     next_date = g['filing_date'].shift(-1)
     deadline = daily['filing_date'] + pd.DateOffset(months=24)
-    daily[TARGET] = (next_date.notna() & next_date.le(deadline)).astype(int)
+    if label_windows is None:
+        daily[TARGET] = (next_date.notna() & next_date.le(deadline)).astype(int)
+    else:
+        # Audit mode computes labels only for explicitly authorized anchor windows.
+        authorized = pd.Series(False, index=daily.index)
+        for lower, upper in label_windows:
+            authorized |= daily['filing_date'].ge(lower) & daily['filing_date'].lt(upper)
+        daily[TARGET] = pd.Series(pd.NA, index=daily.index, dtype='Int8')
+        daily.loc[authorized, TARGET] = (
+            next_date[authorized].notna() & next_date[authorized].le(deadline[authorized])).astype('Int8')
     daily['has_full_followup'] = deadline.le(end)
     f = f.merge(daily.drop(columns='day_amount'), on=['cik', 'filing_date'], validate='many_to_one')
     f['funding_growth_rate'] = ratio(f['amount_sold'], f['previous_single_round_amount']) - 1
@@ -187,11 +196,12 @@ def build(raw, start, end, history_years=3, exclude_real_estate=False):
     f = f.sort_values(['filing_date', 'accession_number']).reset_index(drop=True)
     features = [c for c in f if c not in ID + [TARGET]]
     f = f[ID + features + [TARGET]]
+    labeled = f[TARGET].dropna()
     audit.update({'eligible_from': str(earliest.date()), 'last_eligible_date': str((end - pd.DateOffset(months=24)).date()),
                   'ml_rows': int(len(f)), 'unique_ml_ciks': int(f['cik'].nunique()),
-                  'feature_count': len(features), 'positives': int(f[TARGET].sum()),
-                  'negatives': int(len(f)-f[TARGET].sum()),
-                  'positive_rate': float(f[TARGET].mean()) if len(f) else None})
+                  'feature_count': len(features), 'positives': int(labeled.sum()),
+                  'negatives': int(len(labeled)-labeled.sum()),
+                  'positive_rate': float(labeled.mean()) if len(labeled) else None})
     return f, features, audit
 
 

@@ -1,0 +1,1443 @@
+configuration,mode,column_index,feature
+full,linear,0,numeric__log_offering_amount
+full,linear,1,numeric__log_amount_sold
+full,linear,2,numeric__amount_remaining
+full,linear,3,numeric__log_minimum_investment
+full,linear,4,numeric__log_investor_count
+full,linear,5,numeric__nonaccredited_investor_count
+full,linear,6,numeric__sales_commission
+full,linear,7,numeric__finders_fee
+full,linear,8,numeric__proceeds_for_related_persons
+full,linear,9,numeric__related_person_count
+full,linear,10,numeric__executive_count
+full,linear,11,numeric__director_count
+full,linear,12,numeric__promoter_count
+full,linear,13,numeric__issuer_count
+full,linear,14,numeric__filing_year
+full,linear,15,numeric__filing_month
+full,linear,16,numeric__company_age
+full,linear,17,numeric__days_from_first_sale_to_filing
+full,linear,18,numeric__funding_completion_rate
+full,linear,19,numeric__log_average_investment
+full,linear,20,numeric__nonaccredited_investor_share
+full,linear,21,numeric__commission_share
+full,linear,22,numeric__previous_round_count
+full,linear,23,numeric__log_previous_reported_funding
+full,linear,24,numeric__log_previous_average_round_amount
+full,linear,25,numeric__days_since_last_round
+full,linear,26,numeric__days_since_first_observed_round
+full,linear,27,numeric__log_previous_single_round_amount
+full,linear,28,numeric__funding_growth_rate
+full,linear,29,indicator__offering_over_one_year
+full,linear,30,indicator__has_nonaccredited_investors
+full,linear,31,indicator__includes_debt
+full,linear,32,indicator__includes_options
+full,linear,33,indicator__includes_acquirable_securities
+full,linear,34,indicator__includes_other_securities
+full,linear,35,indicator__offering_amount_unavailable
+full,linear,36,indicator__investor_counts_inconsistent
+full,linear,37,indicator__positive_sales_zero_investors
+full,linear,38,indicator__amounts_inconsistent
+full,linear,39,indicator__commission_share_above_one
+full,linear,40,indicator__invalid_current_value
+full,linear,41,indicator__has_previous_funding
+full,linear,42,indicator__previous_day_ambiguous
+full,linear,43,indicator__invalid_history_value
+full,linear,44,indicator__amount_remaining_unknown
+full,linear,45,indicator__minimum_investment_unknown
+full,linear,46,indicator__investor_count_unknown
+full,linear,47,indicator__nonaccredited_investor_count_unknown
+full,linear,48,indicator__company_age_unknown
+full,linear,49,indicator__funding_completion_rate_unknown
+full,linear,50,indicator__average_investment_unknown
+full,linear,51,indicator__nonaccredited_investor_share_unknown
+full,linear,52,indicator__commission_share_unknown
+full,linear,53,indicator__previous_round_count_unknown
+full,linear,54,indicator__previous_reported_funding_unknown
+full,linear,55,indicator__previous_average_round_amount_unknown
+full,linear,56,indicator__days_since_last_round_unknown
+full,linear,57,indicator__days_since_first_observed_round_unknown
+full,linear,58,indicator__previous_single_round_amount_unknown
+full,linear,59,indicator__funding_growth_rate_unknown
+full,linear,60,category__industry___MISSING__
+full,linear,61,category__industry___RARE__
+full,linear,62,category__industry___UNKNOWN__
+full,linear,63,category__industry_agriculture
+full,linear,64,category__industry_biotechnology
+full,linear,65,category__industry_business services
+full,linear,66,category__industry_commercial
+full,linear,67,category__industry_commercial banking
+full,linear,68,category__industry_computers
+full,linear,69,category__industry_construction
+full,linear,70,category__industry_energy conservation
+full,linear,71,category__industry_environmental services
+full,linear,72,category__industry_health insurance
+full,linear,73,category__industry_hospitals and physicians
+full,linear,74,category__industry_insurance
+full,linear,75,category__industry_investing
+full,linear,76,category__industry_investment banking
+full,linear,77,category__industry_lodging and conventions
+full,linear,78,category__industry_manufacturing
+full,linear,79,category__industry_oil and gas
+full,linear,80,category__industry_other
+full,linear,81,category__industry_other banking and financial services
+full,linear,82,category__industry_other energy
+full,linear,83,category__industry_other health care
+full,linear,84,category__industry_other real estate
+full,linear,85,category__industry_other technology
+full,linear,86,category__industry_other travel
+full,linear,87,category__industry_pharmaceuticals
+full,linear,88,category__industry_reits and finance
+full,linear,89,category__industry_residential
+full,linear,90,category__industry_restaurants
+full,linear,91,category__industry_retailing
+full,linear,92,category__industry_telecommunications
+full,linear,93,category__industry_tourism and travel services
+full,linear,94,category__entity_type___MISSING__
+full,linear,95,category__entity_type___RARE__
+full,linear,96,category__entity_type___UNKNOWN__
+full,linear,97,category__entity_type_business trust
+full,linear,98,category__entity_type_corporation
+full,linear,99,category__entity_type_limited liability company
+full,linear,100,category__entity_type_limited partnership
+full,linear,101,category__entity_type_other
+full,linear,102,category__state_or_country_2q
+full,linear,103,category__state_or_country___MISSING__
+full,linear,104,category__state_or_country___RARE__
+full,linear,105,category__state_or_country___UNKNOWN__
+full,linear,106,category__state_or_country_a0
+full,linear,107,category__state_or_country_a1
+full,linear,108,category__state_or_country_a5
+full,linear,109,category__state_or_country_a6
+full,linear,110,category__state_or_country_a8
+full,linear,111,category__state_or_country_ak
+full,linear,112,category__state_or_country_al
+full,linear,113,category__state_or_country_ar
+full,linear,114,category__state_or_country_az
+full,linear,115,category__state_or_country_c3
+full,linear,116,category__state_or_country_ca
+full,linear,117,category__state_or_country_co
+full,linear,118,category__state_or_country_ct
+full,linear,119,category__state_or_country_d0
+full,linear,120,category__state_or_country_dc
+full,linear,121,category__state_or_country_de
+full,linear,122,category__state_or_country_e9
+full,linear,123,category__state_or_country_fl
+full,linear,124,category__state_or_country_ga
+full,linear,125,category__state_or_country_hi
+full,linear,126,category__state_or_country_ia
+full,linear,127,category__state_or_country_id
+full,linear,128,category__state_or_country_il
+full,linear,129,category__state_or_country_in
+full,linear,130,category__state_or_country_ks
+full,linear,131,category__state_or_country_ky
+full,linear,132,category__state_or_country_l3
+full,linear,133,category__state_or_country_la
+full,linear,134,category__state_or_country_ma
+full,linear,135,category__state_or_country_md
+full,linear,136,category__state_or_country_me
+full,linear,137,category__state_or_country_mi
+full,linear,138,category__state_or_country_mn
+full,linear,139,category__state_or_country_mo
+full,linear,140,category__state_or_country_ms
+full,linear,141,category__state_or_country_mt
+full,linear,142,category__state_or_country_nc
+full,linear,143,category__state_or_country_nd
+full,linear,144,category__state_or_country_ne
+full,linear,145,category__state_or_country_nh
+full,linear,146,category__state_or_country_nj
+full,linear,147,category__state_or_country_nm
+full,linear,148,category__state_or_country_nv
+full,linear,149,category__state_or_country_ny
+full,linear,150,category__state_or_country_oh
+full,linear,151,category__state_or_country_ok
+full,linear,152,category__state_or_country_or
+full,linear,153,category__state_or_country_pa
+full,linear,154,category__state_or_country_ri
+full,linear,155,category__state_or_country_sc
+full,linear,156,category__state_or_country_sd
+full,linear,157,category__state_or_country_tn
+full,linear,158,category__state_or_country_tx
+full,linear,159,category__state_or_country_u0
+full,linear,160,category__state_or_country_ut
+full,linear,161,category__state_or_country_va
+full,linear,162,category__state_or_country_vt
+full,linear,163,category__state_or_country_wa
+full,linear,164,category__state_or_country_wi
+full,linear,165,category__state_or_country_wv
+full,linear,166,category__state_or_country_wy
+full,linear,167,category__state_or_country_x0
+full,linear,168,category__state_or_country_x1
+full,linear,169,category__incorporation_jurisdiction___MISSING__
+full,linear,170,category__incorporation_jurisdiction___RARE__
+full,linear,171,category__incorporation_jurisdiction___UNKNOWN__
+full,linear,172,category__incorporation_jurisdiction_alabama
+full,linear,173,category__incorporation_jurisdiction_alaska
+full,linear,174,"category__incorporation_jurisdiction_alberta, canada"
+full,linear,175,category__incorporation_jurisdiction_arizona
+full,linear,176,category__incorporation_jurisdiction_arkansas
+full,linear,177,category__incorporation_jurisdiction_australia
+full,linear,178,category__incorporation_jurisdiction_bermuda
+full,linear,179,"category__incorporation_jurisdiction_british columbia, canada"
+full,linear,180,category__incorporation_jurisdiction_california
+full,linear,181,category__incorporation_jurisdiction_canada (federal level)
+full,linear,182,category__incorporation_jurisdiction_cayman islands
+full,linear,183,category__incorporation_jurisdiction_colorado
+full,linear,184,category__incorporation_jurisdiction_connecticut
+full,linear,185,category__incorporation_jurisdiction_delaware
+full,linear,186,category__incorporation_jurisdiction_district of columbia
+full,linear,187,category__incorporation_jurisdiction_florida
+full,linear,188,category__incorporation_jurisdiction_georgia
+full,linear,189,category__incorporation_jurisdiction_hawaii
+full,linear,190,category__incorporation_jurisdiction_idaho
+full,linear,191,category__incorporation_jurisdiction_illinois
+full,linear,192,category__incorporation_jurisdiction_indiana
+full,linear,193,category__incorporation_jurisdiction_iowa
+full,linear,194,category__incorporation_jurisdiction_israel
+full,linear,195,category__incorporation_jurisdiction_kansas
+full,linear,196,category__incorporation_jurisdiction_kentucky
+full,linear,197,category__incorporation_jurisdiction_louisiana
+full,linear,198,category__incorporation_jurisdiction_maine
+full,linear,199,category__incorporation_jurisdiction_maryland
+full,linear,200,category__incorporation_jurisdiction_massachusetts
+full,linear,201,category__incorporation_jurisdiction_michigan
+full,linear,202,category__incorporation_jurisdiction_minnesota
+full,linear,203,category__incorporation_jurisdiction_mississippi
+full,linear,204,category__incorporation_jurisdiction_missouri
+full,linear,205,category__incorporation_jurisdiction_montana
+full,linear,206,category__incorporation_jurisdiction_nebraska
+full,linear,207,category__incorporation_jurisdiction_nevada
+full,linear,208,category__incorporation_jurisdiction_new hampshire
+full,linear,209,category__incorporation_jurisdiction_new jersey
+full,linear,210,category__incorporation_jurisdiction_new mexico
+full,linear,211,category__incorporation_jurisdiction_new york
+full,linear,212,category__incorporation_jurisdiction_north carolina
+full,linear,213,category__incorporation_jurisdiction_north dakota
+full,linear,214,category__incorporation_jurisdiction_ohio
+full,linear,215,category__incorporation_jurisdiction_oklahoma
+full,linear,216,"category__incorporation_jurisdiction_ontario, canada"
+full,linear,217,category__incorporation_jurisdiction_oregon
+full,linear,218,category__incorporation_jurisdiction_pennsylvania
+full,linear,219,category__incorporation_jurisdiction_rhode island
+full,linear,220,category__incorporation_jurisdiction_south carolina
+full,linear,221,category__incorporation_jurisdiction_south dakota
+full,linear,222,category__incorporation_jurisdiction_tennessee
+full,linear,223,category__incorporation_jurisdiction_texas
+full,linear,224,category__incorporation_jurisdiction_united kingdom
+full,linear,225,category__incorporation_jurisdiction_utah
+full,linear,226,category__incorporation_jurisdiction_vermont
+full,linear,227,"category__incorporation_jurisdiction_virgin islands, british"
+full,linear,228,category__incorporation_jurisdiction_virginia
+full,linear,229,category__incorporation_jurisdiction_washington
+full,linear,230,category__incorporation_jurisdiction_wisconsin
+full,linear,231,category__incorporation_jurisdiction_wyoming
+full,linear,232,category__incorporation_age_category___MISSING__
+full,linear,233,category__incorporation_age_category___RARE__
+full,linear,234,category__incorporation_age_category___UNKNOWN__
+full,linear,235,category__incorporation_age_category_overfiveyears
+full,linear,236,category__incorporation_age_category_withinfiveyears
+full,linear,237,"category__revenue_range_$1 - $1,000,000"
+full,linear,238,"category__revenue_range_$1,000,001 - $5,000,000"
+full,linear,239,"category__revenue_range_$25,000,001 - $100,000,000"
+full,linear,240,"category__revenue_range_$5,000,001 - $25,000,000"
+full,linear,241,category__revenue_range___MISSING__
+full,linear,242,category__revenue_range___RARE__
+full,linear,243,category__revenue_range___UNKNOWN__
+full,linear,244,category__revenue_range_decline to disclose
+full,linear,245,category__revenue_range_no revenues
+full,linear,246,category__revenue_range_not applicable
+full,linear,247,"category__revenue_range_over $100,000,000"
+full,tree,0,numeric__offering_amount
+full,tree,1,numeric__amount_sold
+full,tree,2,numeric__amount_remaining
+full,tree,3,numeric__minimum_investment
+full,tree,4,numeric__investor_count
+full,tree,5,numeric__nonaccredited_investor_count
+full,tree,6,numeric__sales_commission
+full,tree,7,numeric__finders_fee
+full,tree,8,numeric__proceeds_for_related_persons
+full,tree,9,numeric__related_person_count
+full,tree,10,numeric__executive_count
+full,tree,11,numeric__director_count
+full,tree,12,numeric__promoter_count
+full,tree,13,numeric__issuer_count
+full,tree,14,numeric__filing_year
+full,tree,15,numeric__filing_month
+full,tree,16,numeric__company_age
+full,tree,17,numeric__days_from_first_sale_to_filing
+full,tree,18,numeric__funding_completion_rate
+full,tree,19,numeric__average_investment
+full,tree,20,numeric__nonaccredited_investor_share
+full,tree,21,numeric__commission_share
+full,tree,22,numeric__previous_round_count
+full,tree,23,numeric__previous_reported_funding
+full,tree,24,numeric__previous_average_round_amount
+full,tree,25,numeric__days_since_last_round
+full,tree,26,numeric__days_since_first_observed_round
+full,tree,27,numeric__previous_single_round_amount
+full,tree,28,numeric__funding_growth_rate
+full,tree,29,indicator__offering_over_one_year
+full,tree,30,indicator__has_nonaccredited_investors
+full,tree,31,indicator__includes_debt
+full,tree,32,indicator__includes_options
+full,tree,33,indicator__includes_acquirable_securities
+full,tree,34,indicator__includes_other_securities
+full,tree,35,indicator__offering_amount_unavailable
+full,tree,36,indicator__investor_counts_inconsistent
+full,tree,37,indicator__positive_sales_zero_investors
+full,tree,38,indicator__amounts_inconsistent
+full,tree,39,indicator__commission_share_above_one
+full,tree,40,indicator__invalid_current_value
+full,tree,41,indicator__has_previous_funding
+full,tree,42,indicator__previous_day_ambiguous
+full,tree,43,indicator__invalid_history_value
+full,tree,44,indicator__amount_remaining_unknown
+full,tree,45,indicator__minimum_investment_unknown
+full,tree,46,indicator__investor_count_unknown
+full,tree,47,indicator__nonaccredited_investor_count_unknown
+full,tree,48,indicator__company_age_unknown
+full,tree,49,indicator__funding_completion_rate_unknown
+full,tree,50,indicator__average_investment_unknown
+full,tree,51,indicator__nonaccredited_investor_share_unknown
+full,tree,52,indicator__commission_share_unknown
+full,tree,53,indicator__previous_round_count_unknown
+full,tree,54,indicator__previous_reported_funding_unknown
+full,tree,55,indicator__previous_average_round_amount_unknown
+full,tree,56,indicator__days_since_last_round_unknown
+full,tree,57,indicator__days_since_first_observed_round_unknown
+full,tree,58,indicator__previous_single_round_amount_unknown
+full,tree,59,indicator__funding_growth_rate_unknown
+full,tree,60,category__industry___MISSING__
+full,tree,61,category__industry___RARE__
+full,tree,62,category__industry___UNKNOWN__
+full,tree,63,category__industry_agriculture
+full,tree,64,category__industry_biotechnology
+full,tree,65,category__industry_business services
+full,tree,66,category__industry_commercial
+full,tree,67,category__industry_commercial banking
+full,tree,68,category__industry_computers
+full,tree,69,category__industry_construction
+full,tree,70,category__industry_energy conservation
+full,tree,71,category__industry_environmental services
+full,tree,72,category__industry_health insurance
+full,tree,73,category__industry_hospitals and physicians
+full,tree,74,category__industry_insurance
+full,tree,75,category__industry_investing
+full,tree,76,category__industry_investment banking
+full,tree,77,category__industry_lodging and conventions
+full,tree,78,category__industry_manufacturing
+full,tree,79,category__industry_oil and gas
+full,tree,80,category__industry_other
+full,tree,81,category__industry_other banking and financial services
+full,tree,82,category__industry_other energy
+full,tree,83,category__industry_other health care
+full,tree,84,category__industry_other real estate
+full,tree,85,category__industry_other technology
+full,tree,86,category__industry_other travel
+full,tree,87,category__industry_pharmaceuticals
+full,tree,88,category__industry_reits and finance
+full,tree,89,category__industry_residential
+full,tree,90,category__industry_restaurants
+full,tree,91,category__industry_retailing
+full,tree,92,category__industry_telecommunications
+full,tree,93,category__industry_tourism and travel services
+full,tree,94,category__entity_type___MISSING__
+full,tree,95,category__entity_type___RARE__
+full,tree,96,category__entity_type___UNKNOWN__
+full,tree,97,category__entity_type_business trust
+full,tree,98,category__entity_type_corporation
+full,tree,99,category__entity_type_limited liability company
+full,tree,100,category__entity_type_limited partnership
+full,tree,101,category__entity_type_other
+full,tree,102,category__state_or_country_2q
+full,tree,103,category__state_or_country___MISSING__
+full,tree,104,category__state_or_country___RARE__
+full,tree,105,category__state_or_country___UNKNOWN__
+full,tree,106,category__state_or_country_a0
+full,tree,107,category__state_or_country_a1
+full,tree,108,category__state_or_country_a5
+full,tree,109,category__state_or_country_a6
+full,tree,110,category__state_or_country_a8
+full,tree,111,category__state_or_country_ak
+full,tree,112,category__state_or_country_al
+full,tree,113,category__state_or_country_ar
+full,tree,114,category__state_or_country_az
+full,tree,115,category__state_or_country_c3
+full,tree,116,category__state_or_country_ca
+full,tree,117,category__state_or_country_co
+full,tree,118,category__state_or_country_ct
+full,tree,119,category__state_or_country_d0
+full,tree,120,category__state_or_country_dc
+full,tree,121,category__state_or_country_de
+full,tree,122,category__state_or_country_e9
+full,tree,123,category__state_or_country_fl
+full,tree,124,category__state_or_country_ga
+full,tree,125,category__state_or_country_hi
+full,tree,126,category__state_or_country_ia
+full,tree,127,category__state_or_country_id
+full,tree,128,category__state_or_country_il
+full,tree,129,category__state_or_country_in
+full,tree,130,category__state_or_country_ks
+full,tree,131,category__state_or_country_ky
+full,tree,132,category__state_or_country_l3
+full,tree,133,category__state_or_country_la
+full,tree,134,category__state_or_country_ma
+full,tree,135,category__state_or_country_md
+full,tree,136,category__state_or_country_me
+full,tree,137,category__state_or_country_mi
+full,tree,138,category__state_or_country_mn
+full,tree,139,category__state_or_country_mo
+full,tree,140,category__state_or_country_ms
+full,tree,141,category__state_or_country_mt
+full,tree,142,category__state_or_country_nc
+full,tree,143,category__state_or_country_nd
+full,tree,144,category__state_or_country_ne
+full,tree,145,category__state_or_country_nh
+full,tree,146,category__state_or_country_nj
+full,tree,147,category__state_or_country_nm
+full,tree,148,category__state_or_country_nv
+full,tree,149,category__state_or_country_ny
+full,tree,150,category__state_or_country_oh
+full,tree,151,category__state_or_country_ok
+full,tree,152,category__state_or_country_or
+full,tree,153,category__state_or_country_pa
+full,tree,154,category__state_or_country_ri
+full,tree,155,category__state_or_country_sc
+full,tree,156,category__state_or_country_sd
+full,tree,157,category__state_or_country_tn
+full,tree,158,category__state_or_country_tx
+full,tree,159,category__state_or_country_u0
+full,tree,160,category__state_or_country_ut
+full,tree,161,category__state_or_country_va
+full,tree,162,category__state_or_country_vt
+full,tree,163,category__state_or_country_wa
+full,tree,164,category__state_or_country_wi
+full,tree,165,category__state_or_country_wv
+full,tree,166,category__state_or_country_wy
+full,tree,167,category__state_or_country_x0
+full,tree,168,category__state_or_country_x1
+full,tree,169,category__incorporation_jurisdiction___MISSING__
+full,tree,170,category__incorporation_jurisdiction___RARE__
+full,tree,171,category__incorporation_jurisdiction___UNKNOWN__
+full,tree,172,category__incorporation_jurisdiction_alabama
+full,tree,173,category__incorporation_jurisdiction_alaska
+full,tree,174,"category__incorporation_jurisdiction_alberta, canada"
+full,tree,175,category__incorporation_jurisdiction_arizona
+full,tree,176,category__incorporation_jurisdiction_arkansas
+full,tree,177,category__incorporation_jurisdiction_australia
+full,tree,178,category__incorporation_jurisdiction_bermuda
+full,tree,179,"category__incorporation_jurisdiction_british columbia, canada"
+full,tree,180,category__incorporation_jurisdiction_california
+full,tree,181,category__incorporation_jurisdiction_canada (federal level)
+full,tree,182,category__incorporation_jurisdiction_cayman islands
+full,tree,183,category__incorporation_jurisdiction_colorado
+full,tree,184,category__incorporation_jurisdiction_connecticut
+full,tree,185,category__incorporation_jurisdiction_delaware
+full,tree,186,category__incorporation_jurisdiction_district of columbia
+full,tree,187,category__incorporation_jurisdiction_florida
+full,tree,188,category__incorporation_jurisdiction_georgia
+full,tree,189,category__incorporation_jurisdiction_hawaii
+full,tree,190,category__incorporation_jurisdiction_idaho
+full,tree,191,category__incorporation_jurisdiction_illinois
+full,tree,192,category__incorporation_jurisdiction_indiana
+full,tree,193,category__incorporation_jurisdiction_iowa
+full,tree,194,category__incorporation_jurisdiction_israel
+full,tree,195,category__incorporation_jurisdiction_kansas
+full,tree,196,category__incorporation_jurisdiction_kentucky
+full,tree,197,category__incorporation_jurisdiction_louisiana
+full,tree,198,category__incorporation_jurisdiction_maine
+full,tree,199,category__incorporation_jurisdiction_maryland
+full,tree,200,category__incorporation_jurisdiction_massachusetts
+full,tree,201,category__incorporation_jurisdiction_michigan
+full,tree,202,category__incorporation_jurisdiction_minnesota
+full,tree,203,category__incorporation_jurisdiction_mississippi
+full,tree,204,category__incorporation_jurisdiction_missouri
+full,tree,205,category__incorporation_jurisdiction_montana
+full,tree,206,category__incorporation_jurisdiction_nebraska
+full,tree,207,category__incorporation_jurisdiction_nevada
+full,tree,208,category__incorporation_jurisdiction_new hampshire
+full,tree,209,category__incorporation_jurisdiction_new jersey
+full,tree,210,category__incorporation_jurisdiction_new mexico
+full,tree,211,category__incorporation_jurisdiction_new york
+full,tree,212,category__incorporation_jurisdiction_north carolina
+full,tree,213,category__incorporation_jurisdiction_north dakota
+full,tree,214,category__incorporation_jurisdiction_ohio
+full,tree,215,category__incorporation_jurisdiction_oklahoma
+full,tree,216,"category__incorporation_jurisdiction_ontario, canada"
+full,tree,217,category__incorporation_jurisdiction_oregon
+full,tree,218,category__incorporation_jurisdiction_pennsylvania
+full,tree,219,category__incorporation_jurisdiction_rhode island
+full,tree,220,category__incorporation_jurisdiction_south carolina
+full,tree,221,category__incorporation_jurisdiction_south dakota
+full,tree,222,category__incorporation_jurisdiction_tennessee
+full,tree,223,category__incorporation_jurisdiction_texas
+full,tree,224,category__incorporation_jurisdiction_united kingdom
+full,tree,225,category__incorporation_jurisdiction_utah
+full,tree,226,category__incorporation_jurisdiction_vermont
+full,tree,227,"category__incorporation_jurisdiction_virgin islands, british"
+full,tree,228,category__incorporation_jurisdiction_virginia
+full,tree,229,category__incorporation_jurisdiction_washington
+full,tree,230,category__incorporation_jurisdiction_wisconsin
+full,tree,231,category__incorporation_jurisdiction_wyoming
+full,tree,232,category__incorporation_age_category___MISSING__
+full,tree,233,category__incorporation_age_category___RARE__
+full,tree,234,category__incorporation_age_category___UNKNOWN__
+full,tree,235,category__incorporation_age_category_overfiveyears
+full,tree,236,category__incorporation_age_category_withinfiveyears
+full,tree,237,"category__revenue_range_$1 - $1,000,000"
+full,tree,238,"category__revenue_range_$1,000,001 - $5,000,000"
+full,tree,239,"category__revenue_range_$25,000,001 - $100,000,000"
+full,tree,240,"category__revenue_range_$5,000,001 - $25,000,000"
+full,tree,241,category__revenue_range___MISSING__
+full,tree,242,category__revenue_range___RARE__
+full,tree,243,category__revenue_range___UNKNOWN__
+full,tree,244,category__revenue_range_decline to disclose
+full,tree,245,category__revenue_range_no revenues
+full,tree,246,category__revenue_range_not applicable
+full,tree,247,"category__revenue_range_over $100,000,000"
+reduced,linear,0,numeric__log_offering_amount
+reduced,linear,1,numeric__log_amount_sold
+reduced,linear,2,numeric__amount_remaining
+reduced,linear,3,numeric__log_minimum_investment
+reduced,linear,4,numeric__log_investor_count
+reduced,linear,5,numeric__nonaccredited_investor_count
+reduced,linear,6,numeric__sales_commission
+reduced,linear,7,numeric__finders_fee
+reduced,linear,8,numeric__proceeds_for_related_persons
+reduced,linear,9,numeric__related_person_count
+reduced,linear,10,numeric__executive_count
+reduced,linear,11,numeric__director_count
+reduced,linear,12,numeric__promoter_count
+reduced,linear,13,numeric__issuer_count
+reduced,linear,14,numeric__filing_year
+reduced,linear,15,numeric__filing_month
+reduced,linear,16,numeric__company_age
+reduced,linear,17,numeric__days_from_first_sale_to_filing
+reduced,linear,18,numeric__funding_completion_rate
+reduced,linear,19,numeric__log_average_investment
+reduced,linear,20,numeric__previous_round_count
+reduced,linear,21,numeric__log_previous_reported_funding
+reduced,linear,22,numeric__log_previous_average_round_amount
+reduced,linear,23,numeric__days_since_last_round
+reduced,linear,24,numeric__log_previous_single_round_amount
+reduced,linear,25,numeric__funding_growth_rate
+reduced,linear,26,indicator__offering_over_one_year
+reduced,linear,27,indicator__has_nonaccredited_investors
+reduced,linear,28,indicator__includes_debt
+reduced,linear,29,indicator__includes_options
+reduced,linear,30,indicator__includes_acquirable_securities
+reduced,linear,31,indicator__includes_other_securities
+reduced,linear,32,indicator__offering_amount_unavailable
+reduced,linear,33,indicator__investor_counts_inconsistent
+reduced,linear,34,indicator__positive_sales_zero_investors
+reduced,linear,35,indicator__amounts_inconsistent
+reduced,linear,36,indicator__commission_share_above_one
+reduced,linear,37,indicator__invalid_current_value
+reduced,linear,38,indicator__has_previous_funding
+reduced,linear,39,indicator__previous_day_ambiguous
+reduced,linear,40,indicator__invalid_history_value
+reduced,linear,41,indicator__amount_remaining_unknown
+reduced,linear,42,indicator__minimum_investment_unknown
+reduced,linear,43,indicator__investor_count_unknown
+reduced,linear,44,indicator__nonaccredited_investor_count_unknown
+reduced,linear,45,indicator__company_age_unknown
+reduced,linear,46,indicator__funding_completion_rate_unknown
+reduced,linear,47,indicator__average_investment_unknown
+reduced,linear,48,indicator__previous_round_count_unknown
+reduced,linear,49,indicator__previous_reported_funding_unknown
+reduced,linear,50,indicator__previous_average_round_amount_unknown
+reduced,linear,51,indicator__days_since_last_round_unknown
+reduced,linear,52,indicator__previous_single_round_amount_unknown
+reduced,linear,53,indicator__funding_growth_rate_unknown
+reduced,linear,54,category__industry___MISSING__
+reduced,linear,55,category__industry___RARE__
+reduced,linear,56,category__industry___UNKNOWN__
+reduced,linear,57,category__industry_agriculture
+reduced,linear,58,category__industry_biotechnology
+reduced,linear,59,category__industry_business services
+reduced,linear,60,category__industry_commercial
+reduced,linear,61,category__industry_commercial banking
+reduced,linear,62,category__industry_computers
+reduced,linear,63,category__industry_construction
+reduced,linear,64,category__industry_energy conservation
+reduced,linear,65,category__industry_environmental services
+reduced,linear,66,category__industry_health insurance
+reduced,linear,67,category__industry_hospitals and physicians
+reduced,linear,68,category__industry_insurance
+reduced,linear,69,category__industry_investing
+reduced,linear,70,category__industry_investment banking
+reduced,linear,71,category__industry_lodging and conventions
+reduced,linear,72,category__industry_manufacturing
+reduced,linear,73,category__industry_oil and gas
+reduced,linear,74,category__industry_other
+reduced,linear,75,category__industry_other banking and financial services
+reduced,linear,76,category__industry_other energy
+reduced,linear,77,category__industry_other health care
+reduced,linear,78,category__industry_other real estate
+reduced,linear,79,category__industry_other technology
+reduced,linear,80,category__industry_other travel
+reduced,linear,81,category__industry_pharmaceuticals
+reduced,linear,82,category__industry_reits and finance
+reduced,linear,83,category__industry_residential
+reduced,linear,84,category__industry_restaurants
+reduced,linear,85,category__industry_retailing
+reduced,linear,86,category__industry_telecommunications
+reduced,linear,87,category__industry_tourism and travel services
+reduced,linear,88,category__entity_type___MISSING__
+reduced,linear,89,category__entity_type___RARE__
+reduced,linear,90,category__entity_type___UNKNOWN__
+reduced,linear,91,category__entity_type_business trust
+reduced,linear,92,category__entity_type_corporation
+reduced,linear,93,category__entity_type_limited liability company
+reduced,linear,94,category__entity_type_limited partnership
+reduced,linear,95,category__entity_type_other
+reduced,linear,96,category__state_or_country_2q
+reduced,linear,97,category__state_or_country___MISSING__
+reduced,linear,98,category__state_or_country___RARE__
+reduced,linear,99,category__state_or_country___UNKNOWN__
+reduced,linear,100,category__state_or_country_a0
+reduced,linear,101,category__state_or_country_a1
+reduced,linear,102,category__state_or_country_a5
+reduced,linear,103,category__state_or_country_a6
+reduced,linear,104,category__state_or_country_a8
+reduced,linear,105,category__state_or_country_ak
+reduced,linear,106,category__state_or_country_al
+reduced,linear,107,category__state_or_country_ar
+reduced,linear,108,category__state_or_country_az
+reduced,linear,109,category__state_or_country_c3
+reduced,linear,110,category__state_or_country_ca
+reduced,linear,111,category__state_or_country_co
+reduced,linear,112,category__state_or_country_ct
+reduced,linear,113,category__state_or_country_d0
+reduced,linear,114,category__state_or_country_dc
+reduced,linear,115,category__state_or_country_de
+reduced,linear,116,category__state_or_country_e9
+reduced,linear,117,category__state_or_country_fl
+reduced,linear,118,category__state_or_country_ga
+reduced,linear,119,category__state_or_country_hi
+reduced,linear,120,category__state_or_country_ia
+reduced,linear,121,category__state_or_country_id
+reduced,linear,122,category__state_or_country_il
+reduced,linear,123,category__state_or_country_in
+reduced,linear,124,category__state_or_country_ks
+reduced,linear,125,category__state_or_country_ky
+reduced,linear,126,category__state_or_country_l3
+reduced,linear,127,category__state_or_country_la
+reduced,linear,128,category__state_or_country_ma
+reduced,linear,129,category__state_or_country_md
+reduced,linear,130,category__state_or_country_me
+reduced,linear,131,category__state_or_country_mi
+reduced,linear,132,category__state_or_country_mn
+reduced,linear,133,category__state_or_country_mo
+reduced,linear,134,category__state_or_country_ms
+reduced,linear,135,category__state_or_country_mt
+reduced,linear,136,category__state_or_country_nc
+reduced,linear,137,category__state_or_country_nd
+reduced,linear,138,category__state_or_country_ne
+reduced,linear,139,category__state_or_country_nh
+reduced,linear,140,category__state_or_country_nj
+reduced,linear,141,category__state_or_country_nm
+reduced,linear,142,category__state_or_country_nv
+reduced,linear,143,category__state_or_country_ny
+reduced,linear,144,category__state_or_country_oh
+reduced,linear,145,category__state_or_country_ok
+reduced,linear,146,category__state_or_country_or
+reduced,linear,147,category__state_or_country_pa
+reduced,linear,148,category__state_or_country_ri
+reduced,linear,149,category__state_or_country_sc
+reduced,linear,150,category__state_or_country_sd
+reduced,linear,151,category__state_or_country_tn
+reduced,linear,152,category__state_or_country_tx
+reduced,linear,153,category__state_or_country_u0
+reduced,linear,154,category__state_or_country_ut
+reduced,linear,155,category__state_or_country_va
+reduced,linear,156,category__state_or_country_vt
+reduced,linear,157,category__state_or_country_wa
+reduced,linear,158,category__state_or_country_wi
+reduced,linear,159,category__state_or_country_wv
+reduced,linear,160,category__state_or_country_wy
+reduced,linear,161,category__state_or_country_x0
+reduced,linear,162,category__state_or_country_x1
+reduced,linear,163,category__incorporation_jurisdiction___MISSING__
+reduced,linear,164,category__incorporation_jurisdiction___RARE__
+reduced,linear,165,category__incorporation_jurisdiction___UNKNOWN__
+reduced,linear,166,category__incorporation_jurisdiction_alabama
+reduced,linear,167,category__incorporation_jurisdiction_alaska
+reduced,linear,168,"category__incorporation_jurisdiction_alberta, canada"
+reduced,linear,169,category__incorporation_jurisdiction_arizona
+reduced,linear,170,category__incorporation_jurisdiction_arkansas
+reduced,linear,171,category__incorporation_jurisdiction_australia
+reduced,linear,172,category__incorporation_jurisdiction_bermuda
+reduced,linear,173,"category__incorporation_jurisdiction_british columbia, canada"
+reduced,linear,174,category__incorporation_jurisdiction_california
+reduced,linear,175,category__incorporation_jurisdiction_canada (federal level)
+reduced,linear,176,category__incorporation_jurisdiction_cayman islands
+reduced,linear,177,category__incorporation_jurisdiction_colorado
+reduced,linear,178,category__incorporation_jurisdiction_connecticut
+reduced,linear,179,category__incorporation_jurisdiction_delaware
+reduced,linear,180,category__incorporation_jurisdiction_district of columbia
+reduced,linear,181,category__incorporation_jurisdiction_florida
+reduced,linear,182,category__incorporation_jurisdiction_georgia
+reduced,linear,183,category__incorporation_jurisdiction_hawaii
+reduced,linear,184,category__incorporation_jurisdiction_idaho
+reduced,linear,185,category__incorporation_jurisdiction_illinois
+reduced,linear,186,category__incorporation_jurisdiction_indiana
+reduced,linear,187,category__incorporation_jurisdiction_iowa
+reduced,linear,188,category__incorporation_jurisdiction_israel
+reduced,linear,189,category__incorporation_jurisdiction_kansas
+reduced,linear,190,category__incorporation_jurisdiction_kentucky
+reduced,linear,191,category__incorporation_jurisdiction_louisiana
+reduced,linear,192,category__incorporation_jurisdiction_maine
+reduced,linear,193,category__incorporation_jurisdiction_maryland
+reduced,linear,194,category__incorporation_jurisdiction_massachusetts
+reduced,linear,195,category__incorporation_jurisdiction_michigan
+reduced,linear,196,category__incorporation_jurisdiction_minnesota
+reduced,linear,197,category__incorporation_jurisdiction_mississippi
+reduced,linear,198,category__incorporation_jurisdiction_missouri
+reduced,linear,199,category__incorporation_jurisdiction_montana
+reduced,linear,200,category__incorporation_jurisdiction_nebraska
+reduced,linear,201,category__incorporation_jurisdiction_nevada
+reduced,linear,202,category__incorporation_jurisdiction_new hampshire
+reduced,linear,203,category__incorporation_jurisdiction_new jersey
+reduced,linear,204,category__incorporation_jurisdiction_new mexico
+reduced,linear,205,category__incorporation_jurisdiction_new york
+reduced,linear,206,category__incorporation_jurisdiction_north carolina
+reduced,linear,207,category__incorporation_jurisdiction_north dakota
+reduced,linear,208,category__incorporation_jurisdiction_ohio
+reduced,linear,209,category__incorporation_jurisdiction_oklahoma
+reduced,linear,210,"category__incorporation_jurisdiction_ontario, canada"
+reduced,linear,211,category__incorporation_jurisdiction_oregon
+reduced,linear,212,category__incorporation_jurisdiction_pennsylvania
+reduced,linear,213,category__incorporation_jurisdiction_rhode island
+reduced,linear,214,category__incorporation_jurisdiction_south carolina
+reduced,linear,215,category__incorporation_jurisdiction_south dakota
+reduced,linear,216,category__incorporation_jurisdiction_tennessee
+reduced,linear,217,category__incorporation_jurisdiction_texas
+reduced,linear,218,category__incorporation_jurisdiction_united kingdom
+reduced,linear,219,category__incorporation_jurisdiction_utah
+reduced,linear,220,category__incorporation_jurisdiction_vermont
+reduced,linear,221,"category__incorporation_jurisdiction_virgin islands, british"
+reduced,linear,222,category__incorporation_jurisdiction_virginia
+reduced,linear,223,category__incorporation_jurisdiction_washington
+reduced,linear,224,category__incorporation_jurisdiction_wisconsin
+reduced,linear,225,category__incorporation_jurisdiction_wyoming
+reduced,linear,226,category__incorporation_age_category___MISSING__
+reduced,linear,227,category__incorporation_age_category___RARE__
+reduced,linear,228,category__incorporation_age_category___UNKNOWN__
+reduced,linear,229,category__incorporation_age_category_overfiveyears
+reduced,linear,230,category__incorporation_age_category_withinfiveyears
+reduced,linear,231,"category__revenue_range_$1 - $1,000,000"
+reduced,linear,232,"category__revenue_range_$1,000,001 - $5,000,000"
+reduced,linear,233,"category__revenue_range_$25,000,001 - $100,000,000"
+reduced,linear,234,"category__revenue_range_$5,000,001 - $25,000,000"
+reduced,linear,235,category__revenue_range___MISSING__
+reduced,linear,236,category__revenue_range___RARE__
+reduced,linear,237,category__revenue_range___UNKNOWN__
+reduced,linear,238,category__revenue_range_decline to disclose
+reduced,linear,239,category__revenue_range_no revenues
+reduced,linear,240,category__revenue_range_not applicable
+reduced,linear,241,"category__revenue_range_over $100,000,000"
+reduced,tree,0,numeric__offering_amount
+reduced,tree,1,numeric__amount_sold
+reduced,tree,2,numeric__amount_remaining
+reduced,tree,3,numeric__minimum_investment
+reduced,tree,4,numeric__investor_count
+reduced,tree,5,numeric__nonaccredited_investor_count
+reduced,tree,6,numeric__sales_commission
+reduced,tree,7,numeric__finders_fee
+reduced,tree,8,numeric__proceeds_for_related_persons
+reduced,tree,9,numeric__related_person_count
+reduced,tree,10,numeric__executive_count
+reduced,tree,11,numeric__director_count
+reduced,tree,12,numeric__promoter_count
+reduced,tree,13,numeric__issuer_count
+reduced,tree,14,numeric__filing_year
+reduced,tree,15,numeric__filing_month
+reduced,tree,16,numeric__company_age
+reduced,tree,17,numeric__days_from_first_sale_to_filing
+reduced,tree,18,numeric__funding_completion_rate
+reduced,tree,19,numeric__average_investment
+reduced,tree,20,numeric__previous_round_count
+reduced,tree,21,numeric__previous_reported_funding
+reduced,tree,22,numeric__previous_average_round_amount
+reduced,tree,23,numeric__days_since_last_round
+reduced,tree,24,numeric__previous_single_round_amount
+reduced,tree,25,numeric__funding_growth_rate
+reduced,tree,26,indicator__offering_over_one_year
+reduced,tree,27,indicator__has_nonaccredited_investors
+reduced,tree,28,indicator__includes_debt
+reduced,tree,29,indicator__includes_options
+reduced,tree,30,indicator__includes_acquirable_securities
+reduced,tree,31,indicator__includes_other_securities
+reduced,tree,32,indicator__offering_amount_unavailable
+reduced,tree,33,indicator__investor_counts_inconsistent
+reduced,tree,34,indicator__positive_sales_zero_investors
+reduced,tree,35,indicator__amounts_inconsistent
+reduced,tree,36,indicator__commission_share_above_one
+reduced,tree,37,indicator__invalid_current_value
+reduced,tree,38,indicator__has_previous_funding
+reduced,tree,39,indicator__previous_day_ambiguous
+reduced,tree,40,indicator__invalid_history_value
+reduced,tree,41,indicator__amount_remaining_unknown
+reduced,tree,42,indicator__minimum_investment_unknown
+reduced,tree,43,indicator__investor_count_unknown
+reduced,tree,44,indicator__nonaccredited_investor_count_unknown
+reduced,tree,45,indicator__company_age_unknown
+reduced,tree,46,indicator__funding_completion_rate_unknown
+reduced,tree,47,indicator__average_investment_unknown
+reduced,tree,48,indicator__previous_round_count_unknown
+reduced,tree,49,indicator__previous_reported_funding_unknown
+reduced,tree,50,indicator__previous_average_round_amount_unknown
+reduced,tree,51,indicator__days_since_last_round_unknown
+reduced,tree,52,indicator__previous_single_round_amount_unknown
+reduced,tree,53,indicator__funding_growth_rate_unknown
+reduced,tree,54,category__industry___MISSING__
+reduced,tree,55,category__industry___RARE__
+reduced,tree,56,category__industry___UNKNOWN__
+reduced,tree,57,category__industry_agriculture
+reduced,tree,58,category__industry_biotechnology
+reduced,tree,59,category__industry_business services
+reduced,tree,60,category__industry_commercial
+reduced,tree,61,category__industry_commercial banking
+reduced,tree,62,category__industry_computers
+reduced,tree,63,category__industry_construction
+reduced,tree,64,category__industry_energy conservation
+reduced,tree,65,category__industry_environmental services
+reduced,tree,66,category__industry_health insurance
+reduced,tree,67,category__industry_hospitals and physicians
+reduced,tree,68,category__industry_insurance
+reduced,tree,69,category__industry_investing
+reduced,tree,70,category__industry_investment banking
+reduced,tree,71,category__industry_lodging and conventions
+reduced,tree,72,category__industry_manufacturing
+reduced,tree,73,category__industry_oil and gas
+reduced,tree,74,category__industry_other
+reduced,tree,75,category__industry_other banking and financial services
+reduced,tree,76,category__industry_other energy
+reduced,tree,77,category__industry_other health care
+reduced,tree,78,category__industry_other real estate
+reduced,tree,79,category__industry_other technology
+reduced,tree,80,category__industry_other travel
+reduced,tree,81,category__industry_pharmaceuticals
+reduced,tree,82,category__industry_reits and finance
+reduced,tree,83,category__industry_residential
+reduced,tree,84,category__industry_restaurants
+reduced,tree,85,category__industry_retailing
+reduced,tree,86,category__industry_telecommunications
+reduced,tree,87,category__industry_tourism and travel services
+reduced,tree,88,category__entity_type___MISSING__
+reduced,tree,89,category__entity_type___RARE__
+reduced,tree,90,category__entity_type___UNKNOWN__
+reduced,tree,91,category__entity_type_business trust
+reduced,tree,92,category__entity_type_corporation
+reduced,tree,93,category__entity_type_limited liability company
+reduced,tree,94,category__entity_type_limited partnership
+reduced,tree,95,category__entity_type_other
+reduced,tree,96,category__state_or_country_2q
+reduced,tree,97,category__state_or_country___MISSING__
+reduced,tree,98,category__state_or_country___RARE__
+reduced,tree,99,category__state_or_country___UNKNOWN__
+reduced,tree,100,category__state_or_country_a0
+reduced,tree,101,category__state_or_country_a1
+reduced,tree,102,category__state_or_country_a5
+reduced,tree,103,category__state_or_country_a6
+reduced,tree,104,category__state_or_country_a8
+reduced,tree,105,category__state_or_country_ak
+reduced,tree,106,category__state_or_country_al
+reduced,tree,107,category__state_or_country_ar
+reduced,tree,108,category__state_or_country_az
+reduced,tree,109,category__state_or_country_c3
+reduced,tree,110,category__state_or_country_ca
+reduced,tree,111,category__state_or_country_co
+reduced,tree,112,category__state_or_country_ct
+reduced,tree,113,category__state_or_country_d0
+reduced,tree,114,category__state_or_country_dc
+reduced,tree,115,category__state_or_country_de
+reduced,tree,116,category__state_or_country_e9
+reduced,tree,117,category__state_or_country_fl
+reduced,tree,118,category__state_or_country_ga
+reduced,tree,119,category__state_or_country_hi
+reduced,tree,120,category__state_or_country_ia
+reduced,tree,121,category__state_or_country_id
+reduced,tree,122,category__state_or_country_il
+reduced,tree,123,category__state_or_country_in
+reduced,tree,124,category__state_or_country_ks
+reduced,tree,125,category__state_or_country_ky
+reduced,tree,126,category__state_or_country_l3
+reduced,tree,127,category__state_or_country_la
+reduced,tree,128,category__state_or_country_ma
+reduced,tree,129,category__state_or_country_md
+reduced,tree,130,category__state_or_country_me
+reduced,tree,131,category__state_or_country_mi
+reduced,tree,132,category__state_or_country_mn
+reduced,tree,133,category__state_or_country_mo
+reduced,tree,134,category__state_or_country_ms
+reduced,tree,135,category__state_or_country_mt
+reduced,tree,136,category__state_or_country_nc
+reduced,tree,137,category__state_or_country_nd
+reduced,tree,138,category__state_or_country_ne
+reduced,tree,139,category__state_or_country_nh
+reduced,tree,140,category__state_or_country_nj
+reduced,tree,141,category__state_or_country_nm
+reduced,tree,142,category__state_or_country_nv
+reduced,tree,143,category__state_or_country_ny
+reduced,tree,144,category__state_or_country_oh
+reduced,tree,145,category__state_or_country_ok
+reduced,tree,146,category__state_or_country_or
+reduced,tree,147,category__state_or_country_pa
+reduced,tree,148,category__state_or_country_ri
+reduced,tree,149,category__state_or_country_sc
+reduced,tree,150,category__state_or_country_sd
+reduced,tree,151,category__state_or_country_tn
+reduced,tree,152,category__state_or_country_tx
+reduced,tree,153,category__state_or_country_u0
+reduced,tree,154,category__state_or_country_ut
+reduced,tree,155,category__state_or_country_va
+reduced,tree,156,category__state_or_country_vt
+reduced,tree,157,category__state_or_country_wa
+reduced,tree,158,category__state_or_country_wi
+reduced,tree,159,category__state_or_country_wv
+reduced,tree,160,category__state_or_country_wy
+reduced,tree,161,category__state_or_country_x0
+reduced,tree,162,category__state_or_country_x1
+reduced,tree,163,category__incorporation_jurisdiction___MISSING__
+reduced,tree,164,category__incorporation_jurisdiction___RARE__
+reduced,tree,165,category__incorporation_jurisdiction___UNKNOWN__
+reduced,tree,166,category__incorporation_jurisdiction_alabama
+reduced,tree,167,category__incorporation_jurisdiction_alaska
+reduced,tree,168,"category__incorporation_jurisdiction_alberta, canada"
+reduced,tree,169,category__incorporation_jurisdiction_arizona
+reduced,tree,170,category__incorporation_jurisdiction_arkansas
+reduced,tree,171,category__incorporation_jurisdiction_australia
+reduced,tree,172,category__incorporation_jurisdiction_bermuda
+reduced,tree,173,"category__incorporation_jurisdiction_british columbia, canada"
+reduced,tree,174,category__incorporation_jurisdiction_california
+reduced,tree,175,category__incorporation_jurisdiction_canada (federal level)
+reduced,tree,176,category__incorporation_jurisdiction_cayman islands
+reduced,tree,177,category__incorporation_jurisdiction_colorado
+reduced,tree,178,category__incorporation_jurisdiction_connecticut
+reduced,tree,179,category__incorporation_jurisdiction_delaware
+reduced,tree,180,category__incorporation_jurisdiction_district of columbia
+reduced,tree,181,category__incorporation_jurisdiction_florida
+reduced,tree,182,category__incorporation_jurisdiction_georgia
+reduced,tree,183,category__incorporation_jurisdiction_hawaii
+reduced,tree,184,category__incorporation_jurisdiction_idaho
+reduced,tree,185,category__incorporation_jurisdiction_illinois
+reduced,tree,186,category__incorporation_jurisdiction_indiana
+reduced,tree,187,category__incorporation_jurisdiction_iowa
+reduced,tree,188,category__incorporation_jurisdiction_israel
+reduced,tree,189,category__incorporation_jurisdiction_kansas
+reduced,tree,190,category__incorporation_jurisdiction_kentucky
+reduced,tree,191,category__incorporation_jurisdiction_louisiana
+reduced,tree,192,category__incorporation_jurisdiction_maine
+reduced,tree,193,category__incorporation_jurisdiction_maryland
+reduced,tree,194,category__incorporation_jurisdiction_massachusetts
+reduced,tree,195,category__incorporation_jurisdiction_michigan
+reduced,tree,196,category__incorporation_jurisdiction_minnesota
+reduced,tree,197,category__incorporation_jurisdiction_mississippi
+reduced,tree,198,category__incorporation_jurisdiction_missouri
+reduced,tree,199,category__incorporation_jurisdiction_montana
+reduced,tree,200,category__incorporation_jurisdiction_nebraska
+reduced,tree,201,category__incorporation_jurisdiction_nevada
+reduced,tree,202,category__incorporation_jurisdiction_new hampshire
+reduced,tree,203,category__incorporation_jurisdiction_new jersey
+reduced,tree,204,category__incorporation_jurisdiction_new mexico
+reduced,tree,205,category__incorporation_jurisdiction_new york
+reduced,tree,206,category__incorporation_jurisdiction_north carolina
+reduced,tree,207,category__incorporation_jurisdiction_north dakota
+reduced,tree,208,category__incorporation_jurisdiction_ohio
+reduced,tree,209,category__incorporation_jurisdiction_oklahoma
+reduced,tree,210,"category__incorporation_jurisdiction_ontario, canada"
+reduced,tree,211,category__incorporation_jurisdiction_oregon
+reduced,tree,212,category__incorporation_jurisdiction_pennsylvania
+reduced,tree,213,category__incorporation_jurisdiction_rhode island
+reduced,tree,214,category__incorporation_jurisdiction_south carolina
+reduced,tree,215,category__incorporation_jurisdiction_south dakota
+reduced,tree,216,category__incorporation_jurisdiction_tennessee
+reduced,tree,217,category__incorporation_jurisdiction_texas
+reduced,tree,218,category__incorporation_jurisdiction_united kingdom
+reduced,tree,219,category__incorporation_jurisdiction_utah
+reduced,tree,220,category__incorporation_jurisdiction_vermont
+reduced,tree,221,"category__incorporation_jurisdiction_virgin islands, british"
+reduced,tree,222,category__incorporation_jurisdiction_virginia
+reduced,tree,223,category__incorporation_jurisdiction_washington
+reduced,tree,224,category__incorporation_jurisdiction_wisconsin
+reduced,tree,225,category__incorporation_jurisdiction_wyoming
+reduced,tree,226,category__incorporation_age_category___MISSING__
+reduced,tree,227,category__incorporation_age_category___RARE__
+reduced,tree,228,category__incorporation_age_category___UNKNOWN__
+reduced,tree,229,category__incorporation_age_category_overfiveyears
+reduced,tree,230,category__incorporation_age_category_withinfiveyears
+reduced,tree,231,"category__revenue_range_$1 - $1,000,000"
+reduced,tree,232,"category__revenue_range_$1,000,001 - $5,000,000"
+reduced,tree,233,"category__revenue_range_$25,000,001 - $100,000,000"
+reduced,tree,234,"category__revenue_range_$5,000,001 - $25,000,000"
+reduced,tree,235,category__revenue_range___MISSING__
+reduced,tree,236,category__revenue_range___RARE__
+reduced,tree,237,category__revenue_range___UNKNOWN__
+reduced,tree,238,category__revenue_range_decline to disclose
+reduced,tree,239,category__revenue_range_no revenues
+reduced,tree,240,category__revenue_range_not applicable
+reduced,tree,241,"category__revenue_range_over $100,000,000"
+no_history,linear,0,numeric__log_offering_amount
+no_history,linear,1,numeric__log_amount_sold
+no_history,linear,2,numeric__amount_remaining
+no_history,linear,3,numeric__log_minimum_investment
+no_history,linear,4,numeric__log_investor_count
+no_history,linear,5,numeric__nonaccredited_investor_count
+no_history,linear,6,numeric__sales_commission
+no_history,linear,7,numeric__finders_fee
+no_history,linear,8,numeric__proceeds_for_related_persons
+no_history,linear,9,numeric__related_person_count
+no_history,linear,10,numeric__executive_count
+no_history,linear,11,numeric__director_count
+no_history,linear,12,numeric__promoter_count
+no_history,linear,13,numeric__issuer_count
+no_history,linear,14,numeric__filing_year
+no_history,linear,15,numeric__filing_month
+no_history,linear,16,numeric__company_age
+no_history,linear,17,numeric__days_from_first_sale_to_filing
+no_history,linear,18,numeric__funding_completion_rate
+no_history,linear,19,numeric__log_average_investment
+no_history,linear,20,numeric__nonaccredited_investor_share
+no_history,linear,21,numeric__commission_share
+no_history,linear,22,indicator__offering_over_one_year
+no_history,linear,23,indicator__has_nonaccredited_investors
+no_history,linear,24,indicator__includes_debt
+no_history,linear,25,indicator__includes_options
+no_history,linear,26,indicator__includes_acquirable_securities
+no_history,linear,27,indicator__includes_other_securities
+no_history,linear,28,indicator__offering_amount_unavailable
+no_history,linear,29,indicator__investor_counts_inconsistent
+no_history,linear,30,indicator__positive_sales_zero_investors
+no_history,linear,31,indicator__amounts_inconsistent
+no_history,linear,32,indicator__commission_share_above_one
+no_history,linear,33,indicator__invalid_current_value
+no_history,linear,34,indicator__amount_remaining_unknown
+no_history,linear,35,indicator__minimum_investment_unknown
+no_history,linear,36,indicator__investor_count_unknown
+no_history,linear,37,indicator__nonaccredited_investor_count_unknown
+no_history,linear,38,indicator__company_age_unknown
+no_history,linear,39,indicator__funding_completion_rate_unknown
+no_history,linear,40,indicator__average_investment_unknown
+no_history,linear,41,indicator__nonaccredited_investor_share_unknown
+no_history,linear,42,indicator__commission_share_unknown
+no_history,linear,43,category__industry___MISSING__
+no_history,linear,44,category__industry___RARE__
+no_history,linear,45,category__industry___UNKNOWN__
+no_history,linear,46,category__industry_agriculture
+no_history,linear,47,category__industry_biotechnology
+no_history,linear,48,category__industry_business services
+no_history,linear,49,category__industry_commercial
+no_history,linear,50,category__industry_commercial banking
+no_history,linear,51,category__industry_computers
+no_history,linear,52,category__industry_construction
+no_history,linear,53,category__industry_energy conservation
+no_history,linear,54,category__industry_environmental services
+no_history,linear,55,category__industry_health insurance
+no_history,linear,56,category__industry_hospitals and physicians
+no_history,linear,57,category__industry_insurance
+no_history,linear,58,category__industry_investing
+no_history,linear,59,category__industry_investment banking
+no_history,linear,60,category__industry_lodging and conventions
+no_history,linear,61,category__industry_manufacturing
+no_history,linear,62,category__industry_oil and gas
+no_history,linear,63,category__industry_other
+no_history,linear,64,category__industry_other banking and financial services
+no_history,linear,65,category__industry_other energy
+no_history,linear,66,category__industry_other health care
+no_history,linear,67,category__industry_other real estate
+no_history,linear,68,category__industry_other technology
+no_history,linear,69,category__industry_other travel
+no_history,linear,70,category__industry_pharmaceuticals
+no_history,linear,71,category__industry_reits and finance
+no_history,linear,72,category__industry_residential
+no_history,linear,73,category__industry_restaurants
+no_history,linear,74,category__industry_retailing
+no_history,linear,75,category__industry_telecommunications
+no_history,linear,76,category__industry_tourism and travel services
+no_history,linear,77,category__entity_type___MISSING__
+no_history,linear,78,category__entity_type___RARE__
+no_history,linear,79,category__entity_type___UNKNOWN__
+no_history,linear,80,category__entity_type_business trust
+no_history,linear,81,category__entity_type_corporation
+no_history,linear,82,category__entity_type_limited liability company
+no_history,linear,83,category__entity_type_limited partnership
+no_history,linear,84,category__entity_type_other
+no_history,linear,85,category__state_or_country_2q
+no_history,linear,86,category__state_or_country___MISSING__
+no_history,linear,87,category__state_or_country___RARE__
+no_history,linear,88,category__state_or_country___UNKNOWN__
+no_history,linear,89,category__state_or_country_a0
+no_history,linear,90,category__state_or_country_a1
+no_history,linear,91,category__state_or_country_a5
+no_history,linear,92,category__state_or_country_a6
+no_history,linear,93,category__state_or_country_a8
+no_history,linear,94,category__state_or_country_ak
+no_history,linear,95,category__state_or_country_al
+no_history,linear,96,category__state_or_country_ar
+no_history,linear,97,category__state_or_country_az
+no_history,linear,98,category__state_or_country_c3
+no_history,linear,99,category__state_or_country_ca
+no_history,linear,100,category__state_or_country_co
+no_history,linear,101,category__state_or_country_ct
+no_history,linear,102,category__state_or_country_d0
+no_history,linear,103,category__state_or_country_dc
+no_history,linear,104,category__state_or_country_de
+no_history,linear,105,category__state_or_country_e9
+no_history,linear,106,category__state_or_country_fl
+no_history,linear,107,category__state_or_country_ga
+no_history,linear,108,category__state_or_country_hi
+no_history,linear,109,category__state_or_country_ia
+no_history,linear,110,category__state_or_country_id
+no_history,linear,111,category__state_or_country_il
+no_history,linear,112,category__state_or_country_in
+no_history,linear,113,category__state_or_country_ks
+no_history,linear,114,category__state_or_country_ky
+no_history,linear,115,category__state_or_country_l3
+no_history,linear,116,category__state_or_country_la
+no_history,linear,117,category__state_or_country_ma
+no_history,linear,118,category__state_or_country_md
+no_history,linear,119,category__state_or_country_me
+no_history,linear,120,category__state_or_country_mi
+no_history,linear,121,category__state_or_country_mn
+no_history,linear,122,category__state_or_country_mo
+no_history,linear,123,category__state_or_country_ms
+no_history,linear,124,category__state_or_country_mt
+no_history,linear,125,category__state_or_country_nc
+no_history,linear,126,category__state_or_country_nd
+no_history,linear,127,category__state_or_country_ne
+no_history,linear,128,category__state_or_country_nh
+no_history,linear,129,category__state_or_country_nj
+no_history,linear,130,category__state_or_country_nm
+no_history,linear,131,category__state_or_country_nv
+no_history,linear,132,category__state_or_country_ny
+no_history,linear,133,category__state_or_country_oh
+no_history,linear,134,category__state_or_country_ok
+no_history,linear,135,category__state_or_country_or
+no_history,linear,136,category__state_or_country_pa
+no_history,linear,137,category__state_or_country_ri
+no_history,linear,138,category__state_or_country_sc
+no_history,linear,139,category__state_or_country_sd
+no_history,linear,140,category__state_or_country_tn
+no_history,linear,141,category__state_or_country_tx
+no_history,linear,142,category__state_or_country_u0
+no_history,linear,143,category__state_or_country_ut
+no_history,linear,144,category__state_or_country_va
+no_history,linear,145,category__state_or_country_vt
+no_history,linear,146,category__state_or_country_wa
+no_history,linear,147,category__state_or_country_wi
+no_history,linear,148,category__state_or_country_wv
+no_history,linear,149,category__state_or_country_wy
+no_history,linear,150,category__state_or_country_x0
+no_history,linear,151,category__state_or_country_x1
+no_history,linear,152,category__incorporation_jurisdiction___MISSING__
+no_history,linear,153,category__incorporation_jurisdiction___RARE__
+no_history,linear,154,category__incorporation_jurisdiction___UNKNOWN__
+no_history,linear,155,category__incorporation_jurisdiction_alabama
+no_history,linear,156,category__incorporation_jurisdiction_alaska
+no_history,linear,157,"category__incorporation_jurisdiction_alberta, canada"
+no_history,linear,158,category__incorporation_jurisdiction_arizona
+no_history,linear,159,category__incorporation_jurisdiction_arkansas
+no_history,linear,160,category__incorporation_jurisdiction_australia
+no_history,linear,161,category__incorporation_jurisdiction_bermuda
+no_history,linear,162,"category__incorporation_jurisdiction_british columbia, canada"
+no_history,linear,163,category__incorporation_jurisdiction_california
+no_history,linear,164,category__incorporation_jurisdiction_canada (federal level)
+no_history,linear,165,category__incorporation_jurisdiction_cayman islands
+no_history,linear,166,category__incorporation_jurisdiction_colorado
+no_history,linear,167,category__incorporation_jurisdiction_connecticut
+no_history,linear,168,category__incorporation_jurisdiction_delaware
+no_history,linear,169,category__incorporation_jurisdiction_district of columbia
+no_history,linear,170,category__incorporation_jurisdiction_florida
+no_history,linear,171,category__incorporation_jurisdiction_georgia
+no_history,linear,172,category__incorporation_jurisdiction_hawaii
+no_history,linear,173,category__incorporation_jurisdiction_idaho
+no_history,linear,174,category__incorporation_jurisdiction_illinois
+no_history,linear,175,category__incorporation_jurisdiction_indiana
+no_history,linear,176,category__incorporation_jurisdiction_iowa
+no_history,linear,177,category__incorporation_jurisdiction_israel
+no_history,linear,178,category__incorporation_jurisdiction_kansas
+no_history,linear,179,category__incorporation_jurisdiction_kentucky
+no_history,linear,180,category__incorporation_jurisdiction_louisiana
+no_history,linear,181,category__incorporation_jurisdiction_maine
+no_history,linear,182,category__incorporation_jurisdiction_maryland
+no_history,linear,183,category__incorporation_jurisdiction_massachusetts
+no_history,linear,184,category__incorporation_jurisdiction_michigan
+no_history,linear,185,category__incorporation_jurisdiction_minnesota
+no_history,linear,186,category__incorporation_jurisdiction_mississippi
+no_history,linear,187,category__incorporation_jurisdiction_missouri
+no_history,linear,188,category__incorporation_jurisdiction_montana
+no_history,linear,189,category__incorporation_jurisdiction_nebraska
+no_history,linear,190,category__incorporation_jurisdiction_nevada
+no_history,linear,191,category__incorporation_jurisdiction_new hampshire
+no_history,linear,192,category__incorporation_jurisdiction_new jersey
+no_history,linear,193,category__incorporation_jurisdiction_new mexico
+no_history,linear,194,category__incorporation_jurisdiction_new york
+no_history,linear,195,category__incorporation_jurisdiction_north carolina
+no_history,linear,196,category__incorporation_jurisdiction_north dakota
+no_history,linear,197,category__incorporation_jurisdiction_ohio
+no_history,linear,198,category__incorporation_jurisdiction_oklahoma
+no_history,linear,199,"category__incorporation_jurisdiction_ontario, canada"
+no_history,linear,200,category__incorporation_jurisdiction_oregon
+no_history,linear,201,category__incorporation_jurisdiction_pennsylvania
+no_history,linear,202,category__incorporation_jurisdiction_rhode island
+no_history,linear,203,category__incorporation_jurisdiction_south carolina
+no_history,linear,204,category__incorporation_jurisdiction_south dakota
+no_history,linear,205,category__incorporation_jurisdiction_tennessee
+no_history,linear,206,category__incorporation_jurisdiction_texas
+no_history,linear,207,category__incorporation_jurisdiction_united kingdom
+no_history,linear,208,category__incorporation_jurisdiction_utah
+no_history,linear,209,category__incorporation_jurisdiction_vermont
+no_history,linear,210,"category__incorporation_jurisdiction_virgin islands, british"
+no_history,linear,211,category__incorporation_jurisdiction_virginia
+no_history,linear,212,category__incorporation_jurisdiction_washington
+no_history,linear,213,category__incorporation_jurisdiction_wisconsin
+no_history,linear,214,category__incorporation_jurisdiction_wyoming
+no_history,linear,215,category__incorporation_age_category___MISSING__
+no_history,linear,216,category__incorporation_age_category___RARE__
+no_history,linear,217,category__incorporation_age_category___UNKNOWN__
+no_history,linear,218,category__incorporation_age_category_overfiveyears
+no_history,linear,219,category__incorporation_age_category_withinfiveyears
+no_history,linear,220,"category__revenue_range_$1 - $1,000,000"
+no_history,linear,221,"category__revenue_range_$1,000,001 - $5,000,000"
+no_history,linear,222,"category__revenue_range_$25,000,001 - $100,000,000"
+no_history,linear,223,"category__revenue_range_$5,000,001 - $25,000,000"
+no_history,linear,224,category__revenue_range___MISSING__
+no_history,linear,225,category__revenue_range___RARE__
+no_history,linear,226,category__revenue_range___UNKNOWN__
+no_history,linear,227,category__revenue_range_decline to disclose
+no_history,linear,228,category__revenue_range_no revenues
+no_history,linear,229,category__revenue_range_not applicable
+no_history,linear,230,"category__revenue_range_over $100,000,000"
+no_history,tree,0,numeric__offering_amount
+no_history,tree,1,numeric__amount_sold
+no_history,tree,2,numeric__amount_remaining
+no_history,tree,3,numeric__minimum_investment
+no_history,tree,4,numeric__investor_count
+no_history,tree,5,numeric__nonaccredited_investor_count
+no_history,tree,6,numeric__sales_commission
+no_history,tree,7,numeric__finders_fee
+no_history,tree,8,numeric__proceeds_for_related_persons
+no_history,tree,9,numeric__related_person_count
+no_history,tree,10,numeric__executive_count
+no_history,tree,11,numeric__director_count
+no_history,tree,12,numeric__promoter_count
+no_history,tree,13,numeric__issuer_count
+no_history,tree,14,numeric__filing_year
+no_history,tree,15,numeric__filing_month
+no_history,tree,16,numeric__company_age
+no_history,tree,17,numeric__days_from_first_sale_to_filing
+no_history,tree,18,numeric__funding_completion_rate
+no_history,tree,19,numeric__average_investment
+no_history,tree,20,numeric__nonaccredited_investor_share
+no_history,tree,21,numeric__commission_share
+no_history,tree,22,indicator__offering_over_one_year
+no_history,tree,23,indicator__has_nonaccredited_investors
+no_history,tree,24,indicator__includes_debt
+no_history,tree,25,indicator__includes_options
+no_history,tree,26,indicator__includes_acquirable_securities
+no_history,tree,27,indicator__includes_other_securities
+no_history,tree,28,indicator__offering_amount_unavailable
+no_history,tree,29,indicator__investor_counts_inconsistent
+no_history,tree,30,indicator__positive_sales_zero_investors
+no_history,tree,31,indicator__amounts_inconsistent
+no_history,tree,32,indicator__commission_share_above_one
+no_history,tree,33,indicator__invalid_current_value
+no_history,tree,34,indicator__amount_remaining_unknown
+no_history,tree,35,indicator__minimum_investment_unknown
+no_history,tree,36,indicator__investor_count_unknown
+no_history,tree,37,indicator__nonaccredited_investor_count_unknown
+no_history,tree,38,indicator__company_age_unknown
+no_history,tree,39,indicator__funding_completion_rate_unknown
+no_history,tree,40,indicator__average_investment_unknown
+no_history,tree,41,indicator__nonaccredited_investor_share_unknown
+no_history,tree,42,indicator__commission_share_unknown
+no_history,tree,43,category__industry___MISSING__
+no_history,tree,44,category__industry___RARE__
+no_history,tree,45,category__industry___UNKNOWN__
+no_history,tree,46,category__industry_agriculture
+no_history,tree,47,category__industry_biotechnology
+no_history,tree,48,category__industry_business services
+no_history,tree,49,category__industry_commercial
+no_history,tree,50,category__industry_commercial banking
+no_history,tree,51,category__industry_computers
+no_history,tree,52,category__industry_construction
+no_history,tree,53,category__industry_energy conservation
+no_history,tree,54,category__industry_environmental services
+no_history,tree,55,category__industry_health insurance
+no_history,tree,56,category__industry_hospitals and physicians
+no_history,tree,57,category__industry_insurance
+no_history,tree,58,category__industry_investing
+no_history,tree,59,category__industry_investment banking
+no_history,tree,60,category__industry_lodging and conventions
+no_history,tree,61,category__industry_manufacturing
+no_history,tree,62,category__industry_oil and gas
+no_history,tree,63,category__industry_other
+no_history,tree,64,category__industry_other banking and financial services
+no_history,tree,65,category__industry_other energy
+no_history,tree,66,category__industry_other health care
+no_history,tree,67,category__industry_other real estate
+no_history,tree,68,category__industry_other technology
+no_history,tree,69,category__industry_other travel
+no_history,tree,70,category__industry_pharmaceuticals
+no_history,tree,71,category__industry_reits and finance
+no_history,tree,72,category__industry_residential
+no_history,tree,73,category__industry_restaurants
+no_history,tree,74,category__industry_retailing
+no_history,tree,75,category__industry_telecommunications
+no_history,tree,76,category__industry_tourism and travel services
+no_history,tree,77,category__entity_type___MISSING__
+no_history,tree,78,category__entity_type___RARE__
+no_history,tree,79,category__entity_type___UNKNOWN__
+no_history,tree,80,category__entity_type_business trust
+no_history,tree,81,category__entity_type_corporation
+no_history,tree,82,category__entity_type_limited liability company
+no_history,tree,83,category__entity_type_limited partnership
+no_history,tree,84,category__entity_type_other
+no_history,tree,85,category__state_or_country_2q
+no_history,tree,86,category__state_or_country___MISSING__
+no_history,tree,87,category__state_or_country___RARE__
+no_history,tree,88,category__state_or_country___UNKNOWN__
+no_history,tree,89,category__state_or_country_a0
+no_history,tree,90,category__state_or_country_a1
+no_history,tree,91,category__state_or_country_a5
+no_history,tree,92,category__state_or_country_a6
+no_history,tree,93,category__state_or_country_a8
+no_history,tree,94,category__state_or_country_ak
+no_history,tree,95,category__state_or_country_al
+no_history,tree,96,category__state_or_country_ar
+no_history,tree,97,category__state_or_country_az
+no_history,tree,98,category__state_or_country_c3
+no_history,tree,99,category__state_or_country_ca
+no_history,tree,100,category__state_or_country_co
+no_history,tree,101,category__state_or_country_ct
+no_history,tree,102,category__state_or_country_d0
+no_history,tree,103,category__state_or_country_dc
+no_history,tree,104,category__state_or_country_de
+no_history,tree,105,category__state_or_country_e9
+no_history,tree,106,category__state_or_country_fl
+no_history,tree,107,category__state_or_country_ga
+no_history,tree,108,category__state_or_country_hi
+no_history,tree,109,category__state_or_country_ia
+no_history,tree,110,category__state_or_country_id
+no_history,tree,111,category__state_or_country_il
+no_history,tree,112,category__state_or_country_in
+no_history,tree,113,category__state_or_country_ks
+no_history,tree,114,category__state_or_country_ky
+no_history,tree,115,category__state_or_country_l3
+no_history,tree,116,category__state_or_country_la
+no_history,tree,117,category__state_or_country_ma
+no_history,tree,118,category__state_or_country_md
+no_history,tree,119,category__state_or_country_me
+no_history,tree,120,category__state_or_country_mi
+no_history,tree,121,category__state_or_country_mn
+no_history,tree,122,category__state_or_country_mo
+no_history,tree,123,category__state_or_country_ms
+no_history,tree,124,category__state_or_country_mt
+no_history,tree,125,category__state_or_country_nc
+no_history,tree,126,category__state_or_country_nd
+no_history,tree,127,category__state_or_country_ne
+no_history,tree,128,category__state_or_country_nh
+no_history,tree,129,category__state_or_country_nj
+no_history,tree,130,category__state_or_country_nm
+no_history,tree,131,category__state_or_country_nv
+no_history,tree,132,category__state_or_country_ny
+no_history,tree,133,category__state_or_country_oh
+no_history,tree,134,category__state_or_country_ok
+no_history,tree,135,category__state_or_country_or
+no_history,tree,136,category__state_or_country_pa
+no_history,tree,137,category__state_or_country_ri
+no_history,tree,138,category__state_or_country_sc
+no_history,tree,139,category__state_or_country_sd
+no_history,tree,140,category__state_or_country_tn
+no_history,tree,141,category__state_or_country_tx
+no_history,tree,142,category__state_or_country_u0
+no_history,tree,143,category__state_or_country_ut
+no_history,tree,144,category__state_or_country_va
+no_history,tree,145,category__state_or_country_vt
+no_history,tree,146,category__state_or_country_wa
+no_history,tree,147,category__state_or_country_wi
+no_history,tree,148,category__state_or_country_wv
+no_history,tree,149,category__state_or_country_wy
+no_history,tree,150,category__state_or_country_x0
+no_history,tree,151,category__state_or_country_x1
+no_history,tree,152,category__incorporation_jurisdiction___MISSING__
+no_history,tree,153,category__incorporation_jurisdiction___RARE__
+no_history,tree,154,category__incorporation_jurisdiction___UNKNOWN__
+no_history,tree,155,category__incorporation_jurisdiction_alabama
+no_history,tree,156,category__incorporation_jurisdiction_alaska
+no_history,tree,157,"category__incorporation_jurisdiction_alberta, canada"
+no_history,tree,158,category__incorporation_jurisdiction_arizona
+no_history,tree,159,category__incorporation_jurisdiction_arkansas
+no_history,tree,160,category__incorporation_jurisdiction_australia
+no_history,tree,161,category__incorporation_jurisdiction_bermuda
+no_history,tree,162,"category__incorporation_jurisdiction_british columbia, canada"
+no_history,tree,163,category__incorporation_jurisdiction_california
+no_history,tree,164,category__incorporation_jurisdiction_canada (federal level)
+no_history,tree,165,category__incorporation_jurisdiction_cayman islands
+no_history,tree,166,category__incorporation_jurisdiction_colorado
+no_history,tree,167,category__incorporation_jurisdiction_connecticut
+no_history,tree,168,category__incorporation_jurisdiction_delaware
+no_history,tree,169,category__incorporation_jurisdiction_district of columbia
+no_history,tree,170,category__incorporation_jurisdiction_florida
+no_history,tree,171,category__incorporation_jurisdiction_georgia
+no_history,tree,172,category__incorporation_jurisdiction_hawaii
+no_history,tree,173,category__incorporation_jurisdiction_idaho
+no_history,tree,174,category__incorporation_jurisdiction_illinois
+no_history,tree,175,category__incorporation_jurisdiction_indiana
+no_history,tree,176,category__incorporation_jurisdiction_iowa
+no_history,tree,177,category__incorporation_jurisdiction_israel
+no_history,tree,178,category__incorporation_jurisdiction_kansas
+no_history,tree,179,category__incorporation_jurisdiction_kentucky
+no_history,tree,180,category__incorporation_jurisdiction_louisiana
+no_history,tree,181,category__incorporation_jurisdiction_maine
+no_history,tree,182,category__incorporation_jurisdiction_maryland
+no_history,tree,183,category__incorporation_jurisdiction_massachusetts
+no_history,tree,184,category__incorporation_jurisdiction_michigan
+no_history,tree,185,category__incorporation_jurisdiction_minnesota
+no_history,tree,186,category__incorporation_jurisdiction_mississippi
+no_history,tree,187,category__incorporation_jurisdiction_missouri
+no_history,tree,188,category__incorporation_jurisdiction_montana
+no_history,tree,189,category__incorporation_jurisdiction_nebraska
+no_history,tree,190,category__incorporation_jurisdiction_nevada
+no_history,tree,191,category__incorporation_jurisdiction_new hampshire
+no_history,tree,192,category__incorporation_jurisdiction_new jersey
+no_history,tree,193,category__incorporation_jurisdiction_new mexico
+no_history,tree,194,category__incorporation_jurisdiction_new york
+no_history,tree,195,category__incorporation_jurisdiction_north carolina
+no_history,tree,196,category__incorporation_jurisdiction_north dakota
+no_history,tree,197,category__incorporation_jurisdiction_ohio
+no_history,tree,198,category__incorporation_jurisdiction_oklahoma
+no_history,tree,199,"category__incorporation_jurisdiction_ontario, canada"
+no_history,tree,200,category__incorporation_jurisdiction_oregon
+no_history,tree,201,category__incorporation_jurisdiction_pennsylvania
+no_history,tree,202,category__incorporation_jurisdiction_rhode island
+no_history,tree,203,category__incorporation_jurisdiction_south carolina
+no_history,tree,204,category__incorporation_jurisdiction_south dakota
+no_history,tree,205,category__incorporation_jurisdiction_tennessee
+no_history,tree,206,category__incorporation_jurisdiction_texas
+no_history,tree,207,category__incorporation_jurisdiction_united kingdom
+no_history,tree,208,category__incorporation_jurisdiction_utah
+no_history,tree,209,category__incorporation_jurisdiction_vermont
+no_history,tree,210,"category__incorporation_jurisdiction_virgin islands, british"
+no_history,tree,211,category__incorporation_jurisdiction_virginia
+no_history,tree,212,category__incorporation_jurisdiction_washington
+no_history,tree,213,category__incorporation_jurisdiction_wisconsin
+no_history,tree,214,category__incorporation_jurisdiction_wyoming
+no_history,tree,215,category__incorporation_age_category___MISSING__
+no_history,tree,216,category__incorporation_age_category___RARE__
+no_history,tree,217,category__incorporation_age_category___UNKNOWN__
+no_history,tree,218,category__incorporation_age_category_overfiveyears
+no_history,tree,219,category__incorporation_age_category_withinfiveyears
+no_history,tree,220,"category__revenue_range_$1 - $1,000,000"
+no_history,tree,221,"category__revenue_range_$1,000,001 - $5,000,000"
+no_history,tree,222,"category__revenue_range_$25,000,001 - $100,000,000"
+no_history,tree,223,"category__revenue_range_$5,000,001 - $25,000,000"
+no_history,tree,224,category__revenue_range___MISSING__
+no_history,tree,225,category__revenue_range___RARE__
+no_history,tree,226,category__revenue_range___UNKNOWN__
+no_history,tree,227,category__revenue_range_decline to disclose
+no_history,tree,228,category__revenue_range_no revenues
+no_history,tree,229,category__revenue_range_not applicable
+no_history,tree,230,"category__revenue_range_over $100,000,000"
