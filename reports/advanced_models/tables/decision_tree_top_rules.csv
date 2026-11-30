@@ -1,0 +1,8 @@
+model,node,depth,feature,threshold,train_rows
+decision_tree_full_balanced,0,0,numeric__previous_reported_funding,276.5,47935
+decision_tree_full_balanced,1,1,category__entity_type_corporation,0.5,31746
+decision_tree_full_balanced,2,2,category__industry_other technology,0.5,17927
+decision_tree_full_balanced,89,2,numeric__amount_sold,317278.0,13819
+decision_tree_full_balanced,166,1,numeric__days_since_last_round,457.5,16189
+decision_tree_full_balanced,167,2,numeric__previous_round_count,3.5,8730
+decision_tree_full_balanced,272,2,numeric__days_since_last_round,749.5,7459

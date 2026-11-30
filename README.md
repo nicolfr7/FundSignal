@@ -23,3 +23,65 @@ Le script lit le CSV compressé, le résumé de construction, les déclarations 
 
 Les analyses supervisées utilisent le développement, soit le train et la validation après purge. Les totaux à l’échelle du corpus sont repris du résumé existant. Le test est réservé à l’évaluation du pipeline final. L’audit explique les limites de la provenance du CSV et les écarts observés lors de la reconstitution indépendante.
 
+
+## Data Cleaning & Preprocessing
+
+Rejouer la construction à partir des déclarations fusionnées et générer les six pipelines et matrices locales depuis la racine du projet :
+
+```powershell
+python -m pip install -r requirements.txt
+python prepare_training_data.py
+python -m unittest discover -s tests -v
+```
+
+Le [notebook de preprocessing](notebooks/02_data_preprocessing.ipynb) utilise le même point d’entrée. Pour exécuter une variante sans l’année de dépôt et conserver les résultats de référence :
+
+```powershell
+python prepare_training_data.py --exclude-filing-year --reports reports/preprocessing_without_year --artifacts artifacts/preprocessing_without_year
+```
+
+Les matrices CSR `{configuration}_{mode}_{split}.npz` s’ouvrent avec `scipy.sparse.load_npz`. Lire les labels train et validation dans `{split}_labels.csv` et les identifiants dans `{split}_metadata.csv`. Les fichiers partagent l’ordre des lignes. Le test contient les entrées et métadonnées. Les labels de 2024 sont réservés à l’évaluation finale.
+
+Pour une validation croisée chronologique ultérieure, placer `preprocessing.make_preprocessor(configuration="full", mode="linear")` dans le pipeline du modèle et l’ajuster de nouveau dans chaque pli avec sa propre purge de 24 mois calendaires. Les pipelines `.joblib` dépendent des classes du projet et des versions de `requirements.txt`.
+
+- [Rapport de preprocessing](reports/preprocessing/preprocessing_report.md)
+- [Rejeu du constructeur](reports/preprocessing/builder_verification.csv)
+- [Dimensions des matrices](reports/preprocessing/dimensions.csv)
+- [Variables par configuration](reports/preprocessing/feature_configurations.csv)
+
+## Baseline models
+
+Run the baseline experiment after generating the preprocessing artifacts.
+
+```powershell
+python baseline_models.py
+python -m unittest discover -s tests -v
+```
+
+The experiment fits two dummy classifiers, six primary logistic regressions, and six paired sensitivity models without filing year. Training uses the chronological train window and evaluation uses the shared development rows. The runner checks reserve metadata for split integrity and leaves the 2024 features and labels unused.
+
+- [Baseline report](reports/baseline/baseline_report.md)
+- [Validation and train comparison](reports/baseline/tables/model_comparison.csv)
+- [Notebook](notebooks/03_baseline_models.ipynb)
+
+The fitted preprocessing-plus-classifier pipelines, run metadata, and aligned validation predictions are saved in `artifacts/baseline/`. Load only locally generated joblib files in the pinned Python environment.
+
+## Advanced machine learning models
+
+Install the pinned CPU XGBoost dependency and run the temporal tree experiments after the baseline stage.
+
+```powershell
+python -m pip install -r requirements.txt
+python advanced_models.py
+python -m unittest discover -s tests -v
+```
+
+The runner saves one atomic checkpoint per completed fit. Rerun the same command to resume.
+Use `--fit-only` to stop after completing model checkpoints. Use `--force` to retrain and overwrite
+checkpoints deliberately, or specify separate directories with `--artifacts` and `--reports`.
+Each model checkpoint contains the fitted preprocessing and classifier pipeline at key `pipeline`.
+Fit and prediction timings refer to the classifier on the transformed representation.
+
+- [Advanced models report](reports/advanced_models/advanced_models_report.md)
+- [Global model comparison](reports/advanced_models/tables/model_comparison.csv)
+- [Advanced models notebook](notebooks/04_advanced_models.ipynb)

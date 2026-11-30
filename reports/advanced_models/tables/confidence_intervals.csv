@@ -1,0 +1,55 @@
+model_or_contrast,metric,issuers,replicates,ci_lower,ci_upper
+full_standard,roc_auc,19833,300,0.7702686847567295,0.7848188802085505
+full_standard,average_precision,19833,300,0.4843432066411345,0.5250708433722353
+full_standard,f1,19833,300,0.2867166535711089,0.3324747048707655
+full_standard,recall,19833,300,0.1890629953699117,0.225805561382518
+full_standard,brier,19833,300,0.1452890608125116,0.151363186828581
+full_standard,balanced_accuracy,19833,300,0.5747966608472531,0.5926110518688749
+decision_tree_full_balanced,roc_auc,19833,300,0.7648854353008356,0.7787639593518597
+decision_tree_full_balanced,average_precision,19833,300,0.4706898897779872,0.5107581917231833
+decision_tree_full_balanced,f1,19833,300,0.5088178794739465,0.5310219150710088
+decision_tree_full_balanced,recall,19833,300,0.7812976298098125,0.8025150130506353
+decision_tree_full_balanced,brier,19833,300,0.1903253460972861,0.1956755082353045
+decision_tree_full_balanced,balanced_accuracy,19833,300,0.6946818432825177,0.7077437156514298
+random_forest_full_balanced,roc_auc,19833,300,0.7799659949152519,0.7935666965776575
+random_forest_full_balanced,average_precision,19833,300,0.5012718358933633,0.5423905396488738
+random_forest_full_balanced,f1,19833,300,0.5140441602837568,0.5356219139974047
+random_forest_full_balanced,recall,19833,300,0.8268911284366319,0.846826373907529
+random_forest_full_balanced,brier,19833,300,0.1846498893472836,0.1891367715640395
+random_forest_full_balanced,balanced_accuracy,19833,300,0.7024083578431798,0.7153348868387525
+xgboost_full_standard,roc_auc,19833,300,0.7831686363724235,0.7974666483077805
+xgboost_full_standard,average_precision,19833,300,0.5092234660996839,0.5521541819763366
+xgboost_full_standard,f1,19833,300,0.3291629026280435,0.3741201154508353
+xgboost_full_standard,recall,19833,300,0.2274304089287187,0.2650837374578088
+xgboost_full_standard,brier,19833,300,0.1420495090390977,0.1471951774294617
+xgboost_full_standard,balanced_accuracy,19833,300,0.5899971735595468,0.6085782453733103
+decision_tree_full_balanced minus full_standard,roc_auc,19833,300,-0.0105000961259485,-0.0010285137899117
+decision_tree_full_balanced minus full_standard,average_precision,19833,300,-0.0233296802648733,-0.0078319900716546
+decision_tree_full_balanced minus full_standard,f1,19833,300,0.1875938691737061,0.2289960862882792
+decision_tree_full_balanced minus full_standard,recall,19833,300,0.5654669263251764,0.6005422259193469
+decision_tree_full_balanced minus full_standard,brier,19833,300,0.0413684043140969,0.0474312887514865
+decision_tree_full_balanced minus full_standard,balanced_accuracy,19833,300,0.1074547501181594,0.1270180541601988
+random_forest_full_balanced minus full_standard,roc_auc,19833,300,0.0051202235910935,0.012509877890272
+random_forest_full_balanced minus full_standard,average_precision,19833,300,0.0073968672055613,0.0240937791481341
+random_forest_full_balanced minus full_standard,f1,19833,300,0.191577208303963,0.2352015195549806
+random_forest_full_balanced minus full_standard,recall,19833,300,0.6106396855896369,0.6456877823719271
+random_forest_full_balanced minus full_standard,brier,19833,300,0.0355848990979614,0.0412474423180767
+random_forest_full_balanced minus full_standard,balanced_accuracy,19833,300,0.1145832308698514,0.1351332398452058
+xgboost_full_standard minus full_standard,roc_auc,19833,300,0.0092203748654803,0.0161871639216296
+xgboost_full_standard minus full_standard,average_precision,19833,300,0.0173874502832367,0.0314070400475303
+xgboost_full_standard minus full_standard,f1,19833,300,0.0293686033518322,0.0514876427556969
+xgboost_full_standard minus full_standard,recall,19833,300,0.0280917635646294,0.0460997952383478
+xgboost_full_standard minus full_standard,brier,19833,300,-0.0047288952685032,-0.0028098747057709
+xgboost_full_standard minus full_standard,balanced_accuracy,19833,300,0.0108140693994109,0.0199574450590427
+xgboost_full_standard_no_year,roc_auc,19833,300,0.7843777568024181,0.7979214461058668
+xgboost_full_standard_no_year,average_precision,19833,300,0.5106915281646422,0.5544609346337466
+xgboost_full_standard_no_year,f1,19833,300,0.34245196075249124,0.3876019820392845
+xgboost_full_standard_no_year,recall,19833,300,0.24090458195139736,0.27749354626298617
+xgboost_full_standard_no_year,brier,19833,300,0.14195806677288847,0.14693348320634364
+xgboost_full_standard_no_year,balanced_accuracy,19833,300,0.5949842203818543,0.6146664649203699
+xgboost_full_standard_no_year minus full_standard,roc_auc,19833,300,0.009578485779010399,0.01701840071724162
+xgboost_full_standard_no_year minus full_standard,average_precision,19833,300,0.019460908181656963,0.03350623881297476
+xgboost_full_standard_no_year minus full_standard,f1,19833,300,0.04310504772179431,0.06579162170279866
+xgboost_full_standard_no_year minus full_standard,recall,19833,300,0.040751113056212485,0.05987626360151032
+xgboost_full_standard_no_year minus full_standard,brier,19833,300,-0.004992161513608143,-0.0028218636894362737
+xgboost_full_standard_no_year minus full_standard,balanced_accuracy,19833,300,0.01644640353350169,0.02591446948685123
