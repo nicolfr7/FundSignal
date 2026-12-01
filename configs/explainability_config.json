@@ -1,0 +1,1 @@
+{"seed":42,"bootstrap_replicates":300,"interaction_rows":128,"interventional_rows":128,"background_rows":64,"minimum_subgroup":300,"additivity_tolerance":0.0002}

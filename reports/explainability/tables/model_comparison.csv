@@ -1,0 +1,2 @@
+rows,pearson_probability,spearman_probability,mean_absolute_probability_difference,decision_agreement,l1_only,top20_only,common_source_groups,common_rank_spearman
+22811,0.9899611557721282,0.9883818456814822,0.020450137965142712,0.9445004603042392,228,1038,19,0.9684210526315788

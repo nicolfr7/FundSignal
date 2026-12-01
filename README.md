@@ -156,3 +156,18 @@ are under `artifacts/calibration/`. Final evaluation is a separate stage.
 
 - [Academic report](reports/calibration/calibration_report.md)
 - [Calibration notebook](notebooks/08_calibration_threshold.ipynb)
+
+## Model explainability
+
+```powershell
+python model_explainability.py
+python -m unittest discover -s tests -v
+```
+
+The runner verifies all pinned hashes and explains the frozen pipelines on 2020–2021 only.
+Private predictions, case records and waterfall diagrams are stored in the ignored
+`artifacts/explainability/` directory.
+
+- [Explainability report](reports/explainability/explainability_report.md)
+- [Final evaluation checklist](reports/explainability/final_evaluation_checklist.md)
+- [Explainability notebook](notebooks/09_model_explainability.ipynb)

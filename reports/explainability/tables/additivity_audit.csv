@@ -1,0 +1,3 @@
+recipe,rows,encoded,values,source_groups,expected_margin,max_margin_error,max_probability_error,max_sigmoid_error,seconds,shap_version,xgboost_version,method,output
+top_20,22811,205,4676255,20,-1.03770911693573,2.1787072910228744e-06,2.5152972643605054e-07,7.475368202225496e-08,2.8539553999435157,0.54.1,3.4.1,tree_path_dependent,raw
+l1_selected,22811,246,5611506,39,-1.0474995374679565,3.3367723517585546e-06,2.336219097065495e-07,8.194952305640157e-08,2.222385900095105,0.54.1,3.4.1,tree_path_dependent,raw
