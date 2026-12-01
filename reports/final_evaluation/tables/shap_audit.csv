@@ -1,0 +1,3 @@
+model,filings,encoded,max_margin_error,max_probability_error,shap_version
+l1_selected,7006,246,3.298198862466961e-06,2.0445288539949757e-07,0.54.1
+top_20,7006,205,1.81162977241911e-06,2.2850115100059298e-07,0.54.1

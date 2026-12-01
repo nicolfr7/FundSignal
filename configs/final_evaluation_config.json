@@ -1,0 +1,1 @@
+{"seed":42,"bootstrap_replicates":1000,"budgets":[0.01,0.05,0.10,0.20,0.30],"cost_ratios":[1,2,5,10],"min_group":150,"min_class":15,"calibration_bins":[5,10,20],"drift_bins":10,"shap":true,"reference_commit":"ebba5b5","metrics_primary":"average_precision"}

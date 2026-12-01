@@ -1,0 +1,5 @@
+model,granularity,spearman,groups
+l1_selected,source_group,0.9981434494708832,46
+l1_selected,financial_block,1.0,9
+top_20,source_group,0.9965065502183407,24
+top_20,financial_block,1.0,8
