@@ -1,0 +1,171 @@
+{
+  "signature": "1780ac5c50fb4315098c9c179fb5ffabb9c39aafdf34d8592d21198ed8b6a189",
+  "fingerprints": {
+    "sec_form_d\\ml\\funding_ml_dataset.csv.gz": "0f0a4b50a118819dd6b12597761962ad59698ecd11e4b321cb590b9e9f572ef2",
+    "artifacts\\tuning\\frozen_candidates.json": "59acf3e1293287eda956736fbcf9185a513f53b18cc5f16e2a314acca2d7c6c5",
+    "artifacts\\imbalance\\frozen_candidates.json": "9e06c204decc927a67b47b8ee4662b369d873e9f1e037580b20eb837e29c451b",
+    "artifacts\\imbalance\\validation_predictions.csv.gz": "bb51075505f45aa89df0cff2a03482de2ade357e9b17b3119d7e31480f75e2a5",
+    "configs\\baseline_config.json": "809a31acce156f7a507a0276b30552489bb2375f4cade0d0622b1965a60175dc",
+    "artifacts\\preprocessing\\train_metadata.csv": "89a73778246dd018bbef5ed18ae925dd5f44a48c624a8dcaf45aca8b1eb168cd",
+    "artifacts\\preprocessing\\train_labels.csv": "eefc6cc934ce7552779c2f234a264b464a6bb04c34679a3e299d7361a807175d",
+    "artifacts\\preprocessing\\validation_metadata.csv": "469bf327cb52f1c993d593c58f872d2c77c56252e3209b7687d62c05aeb5b3f6",
+    "artifacts\\preprocessing\\validation_labels.csv": "6ca6d16195fff89824d21c2e7c7376cdf372f5612d652c6fbddf661f82e8a156",
+    "artifacts\\tuning\\groups_2016.joblib": "7b0721763c01d42c079b65476efa1656eaaa13904a1f190d347b0a008af78d1a",
+    "artifacts\\tuning\\groups_2017.joblib": "469deba3b474e84309ed5b9cc01cec848339895f9fd1e05b854ccbc0070bb5e9",
+    "artifacts\\tuning\\top_20_tuned.joblib": "364c9838a8e8fc85b95b634acf356dcc7bdf56bc3b382a50b1e384e4fc545414",
+    "artifacts\\tuning\\l1_selected_tuned.joblib": "2261e5ea43410ebe6821432f77cf8ea41b44009c2e14e9abc1f2eda34d553647",
+    "artifacts\\imbalance\\checkpoints\\top_20_2016_standard_42.joblib": "8b27f74112e099b833876547e7efac252a1cc0f688ea364432f254a3e021cc46",
+    "artifacts\\imbalance\\checkpoints\\top_20_2017_standard_42.joblib": "e29e4deaac1ce94bfa34b617d0ed64b6c05c69c69871c63fbd9e179f6d8ce385",
+    "artifacts\\imbalance\\checkpoints\\l1_selected_2016_standard_42.joblib": "1770afbaaf4a4660a808e5230ee61a945d9b02c550f6f2e1b3717b644edeb5b5",
+    "artifacts\\imbalance\\checkpoints\\l1_selected_2017_standard_42.joblib": "bdabfd8f40152c616830b5ee83fa6d8bf2ee516149c2df9202a0a77b6fedb589"
+  },
+  "config": {
+    "seed": 42,
+    "bootstrap_replicates": 300,
+    "bins": [
+      5,
+      10,
+      20
+    ],
+    "min_brier_gain": 0.0005,
+    "max_year_brier_loss": 0.001,
+    "max_ap_loss": 0.002,
+    "recall_targets": [
+      0.3,
+      0.5,
+      0.7,
+      0.8,
+      0.9
+    ],
+    "precision_targets": [
+      0.4,
+      0.5,
+      0.6
+    ],
+    "secondary_recall": 0.7,
+    "cost_ratios": [
+      1,
+      2,
+      5,
+      10
+    ],
+    "budgets": [
+      0.01,
+      0.05,
+      0.1,
+      0.2,
+      0.3
+    ]
+  },
+  "calibration_latest_maturity": "2019-12-29",
+  "decision_latest_maturity": "2023-12-30",
+  "candidates": {
+    "top_20": {
+      "role": "compact",
+      "method": "original",
+      "thresholds": {
+        "default": 0.5,
+        "f1": 0.2911867201328277,
+        "recall_0.7": 0.3232351243495941
+      },
+      "artifact": "top_20_frozen.joblib",
+      "sha256": "4c072e421f37cad7ab47cb9ec500a5c19cdb65789e7e385011f34c8144ac8cb1",
+      "groups": [
+        "industry",
+        "entity_type",
+        "state_or_country",
+        "incorporation_jurisdiction",
+        "offering_amount",
+        "amount_sold",
+        "amount_remaining",
+        "minimum_investment",
+        "investor_count",
+        "executive_count",
+        "director_count",
+        "company_age",
+        "days_from_first_sale_to_filing",
+        "funding_completion_rate",
+        "average_investment",
+        "previous_round_count",
+        "previous_reported_funding",
+        "previous_average_round_amount",
+        "days_since_last_round",
+        "days_since_first_observed_round"
+      ],
+      "parameters": {
+        "n_estimators": 160,
+        "max_depth": 6,
+        "learning_rate": 0.028945072996794455,
+        "min_child_weight": 15.41583422336548,
+        "subsample": 0.6907936746268123,
+        "colsample_bytree": 0.9078238250543814,
+        "gamma": 3.8256949240227094,
+        "reg_alpha": 3.4472030343973294,
+        "reg_lambda": 0.1361009765577955
+      }
+    },
+    "l1_selected": {
+      "role": "primary",
+      "method": "original",
+      "thresholds": {
+        "default": 0.5,
+        "f1": 0.3027580380439758,
+        "recall_0.7": 0.3198890388011932
+      },
+      "artifact": "l1_selected_frozen.joblib",
+      "sha256": "ba2fcb343ba350e0c3f8ae094d401a03f2bc89bea2ef00db85d0aafc57ab4b98",
+      "groups": [
+        "industry",
+        "entity_type",
+        "state_or_country",
+        "incorporation_jurisdiction",
+        "incorporation_age_category",
+        "revenue_range",
+        "offering_amount",
+        "amount_sold",
+        "amount_remaining",
+        "minimum_investment",
+        "investor_count",
+        "nonaccredited_investor_count",
+        "sales_commission",
+        "finders_fee",
+        "proceeds_for_related_persons",
+        "related_person_count",
+        "executive_count",
+        "director_count",
+        "promoter_count",
+        "issuer_count",
+        "offering_over_one_year",
+        "has_nonaccredited_investors",
+        "includes_debt",
+        "includes_options",
+        "includes_acquirable_securities",
+        "includes_other_securities",
+        "filing_month",
+        "company_age",
+        "funding_completion_rate",
+        "average_investment",
+        "nonaccredited_investor_share",
+        "commission_share",
+        "previous_round_count",
+        "previous_reported_funding",
+        "previous_average_round_amount",
+        "days_since_last_round",
+        "days_since_first_observed_round",
+        "previous_single_round_amount",
+        "funding_growth_rate"
+      ],
+      "parameters": {
+        "n_estimators": 179,
+        "max_depth": 7,
+        "learning_rate": 0.0887371787765412,
+        "min_child_weight": 11.192566370888342,
+        "subsample": 0.8538025691295406,
+        "colsample_bytree": 0.8998023008300269,
+        "gamma": 3.2278092725414624,
+        "reg_alpha": 4.1459960718816635,
+        "reg_lambda": 5.609503515283221
+      }
+    }
+  }
+}

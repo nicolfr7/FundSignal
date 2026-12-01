@@ -1,0 +1,1 @@
+{"seed":42,"bootstrap_replicates":300,"bins":[5,10,20],"min_brier_gain":0.0005,"max_year_brier_loss":0.001,"max_ap_loss":0.002,"recall_targets":[0.3,0.5,0.7,0.8,0.9],"precision_targets":[0.4,0.5,0.6],"secondary_recall":0.7,"cost_ratios":[1,2,5,10],"budgets":[0.01,0.05,0.1,0.2,0.3]}

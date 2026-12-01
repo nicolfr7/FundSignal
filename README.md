@@ -142,3 +142,17 @@ are frozen. Model pipelines and aligned predictions are saved under `artifacts/i
 - [Imbalance report](reports/imbalance/imbalance_report.md)
 - [Matched operating points](reports/imbalance/tables/matched_operating_points.csv)
 - [Imbalance notebook](notebooks/07_class_imbalance.ipynb)
+
+## Probability calibration and threshold optimization
+
+```powershell
+python calibration_threshold.py
+python -m unittest discover -s tests -v
+```
+
+The runner reconstructs out-of-fold scores and reuses the fitted full-train estimators. Local
+checkpoints are reused when their input fingerprints match. The frozen manifest and pipelines
+are under `artifacts/calibration/`. Final evaluation is a separate stage.
+
+- [Academic report](reports/calibration/calibration_report.md)
+- [Calibration notebook](notebooks/08_calibration_threshold.ipynb)
