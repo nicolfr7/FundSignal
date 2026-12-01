@@ -1,0 +1,1429 @@
+recipe,fold,experiment,seed,scope,industry,rows_before,rows_after,issuers_before,issuers_after
+top_20,2016,under_0.5,42,all,Agriculture,52,46,50,44
+top_20,2016,under_0.5,42,all,Airlines and Airports,1,1,1,1
+top_20,2016,under_0.5,42,all,Biotechnology,407,366,362,328
+top_20,2016,under_0.5,42,all,Business Services,117,98,111,93
+top_20,2016,under_0.5,42,all,Coal Mining,5,3,4,2
+top_20,2016,under_0.5,42,all,Commercial,461,380,458,378
+top_20,2016,under_0.5,42,all,Commercial Banking,90,78,80,68
+top_20,2016,under_0.5,42,all,Computers,147,136,134,125
+top_20,2016,under_0.5,42,all,Construction,32,28,32,28
+top_20,2016,under_0.5,42,all,Electric Utilities,3,3,3,3
+top_20,2016,under_0.5,42,all,Energy Conservation,20,18,18,16
+top_20,2016,under_0.5,42,all,Environmental Services,23,19,22,18
+top_20,2016,under_0.5,42,all,Health Insurance,8,8,7,7
+top_20,2016,under_0.5,42,all,Hospitals and Physicians,47,41,46,40
+top_20,2016,under_0.5,42,all,Insurance,64,63,52,51
+top_20,2016,under_0.5,42,all,Investing,234,202,216,184
+top_20,2016,under_0.5,42,all,Investment Banking,15,13,14,12
+top_20,2016,under_0.5,42,all,Lodging and Conventions,26,20,26,20
+top_20,2016,under_0.5,42,all,Manufacturing,277,239,253,217
+top_20,2016,under_0.5,42,all,Oil and Gas,209,191,180,163
+top_20,2016,under_0.5,42,all,Other,1906,1721,1719,1545
+top_20,2016,under_0.5,42,all,Other Banking and Financial Services,140,127,109,97
+top_20,2016,under_0.5,42,all,Other Energy,176,161,153,138
+top_20,2016,under_0.5,42,all,Other Health Care,588,511,545,473
+top_20,2016,under_0.5,42,all,Other Real Estate,310,258,309,258
+top_20,2016,under_0.5,42,all,Other Technology,2095,1875,1936,1734
+top_20,2016,under_0.5,42,all,Other Travel,12,10,12,10
+top_20,2016,under_0.5,42,all,Pharmaceuticals,176,158,159,141
+top_20,2016,under_0.5,42,all,REITS and Finance,294,254,288,248
+top_20,2016,under_0.5,42,all,Residential,318,273,314,271
+top_20,2016,under_0.5,42,all,Restaurants,124,108,117,101
+top_20,2016,under_0.5,42,all,Retailing,181,162,169,151
+top_20,2016,under_0.5,42,all,Telecommunications,94,86,88,80
+top_20,2016,under_0.5,42,all,Tourism and Travel Services,9,8,9,8
+top_20,2016,under_0.5,42,majority,Agriculture,43,37,43,37
+top_20,2016,under_0.5,42,majority,Airlines and Airports,1,1,1,1
+top_20,2016,under_0.5,42,majority,Biotechnology,222,181,222,181
+top_20,2016,under_0.5,42,majority,Business Services,88,69,88,69
+top_20,2016,under_0.5,42,majority,Coal Mining,4,2,4,2
+top_20,2016,under_0.5,42,majority,Commercial,445,364,445,364
+top_20,2016,under_0.5,42,majority,Commercial Banking,71,59,71,59
+top_20,2016,under_0.5,42,majority,Computers,91,80,91,80
+top_20,2016,under_0.5,42,majority,Construction,28,24,28,24
+top_20,2016,under_0.5,42,majority,Electric Utilities,2,2,2,2
+top_20,2016,under_0.5,42,majority,Energy Conservation,11,9,11,9
+top_20,2016,under_0.5,42,majority,Environmental Services,17,13,17,13
+top_20,2016,under_0.5,42,majority,Health Insurance,4,4,4,4
+top_20,2016,under_0.5,42,majority,Hospitals and Physicians,41,35,41,35
+top_20,2016,under_0.5,42,majority,Insurance,34,33,34,33
+top_20,2016,under_0.5,42,majority,Investing,198,166,198,166
+top_20,2016,under_0.5,42,majority,Investment Banking,10,8,10,8
+top_20,2016,under_0.5,42,majority,Lodging and Conventions,24,18,24,18
+top_20,2016,under_0.5,42,majority,Manufacturing,198,160,198,160
+top_20,2016,under_0.5,42,majority,Oil and Gas,151,133,151,133
+top_20,2016,under_0.5,42,majority,Other,1257,1072,1257,1072
+top_20,2016,under_0.5,42,majority,Other Banking and Financial Services,82,69,82,69
+top_20,2016,under_0.5,42,majority,Other Energy,111,96,111,96
+top_20,2016,under_0.5,42,majority,Other Health Care,395,318,395,318
+top_20,2016,under_0.5,42,majority,Other Real Estate,298,246,298,246
+top_20,2016,under_0.5,42,majority,Other Technology,1256,1036,1256,1036
+top_20,2016,under_0.5,42,majority,Other Travel,7,5,7,5
+top_20,2016,under_0.5,42,majority,Pharmaceuticals,123,105,123,105
+top_20,2016,under_0.5,42,majority,REITS and Finance,280,240,280,240
+top_20,2016,under_0.5,42,majority,Residential,311,266,311,266
+top_20,2016,under_0.5,42,majority,Restaurants,105,89,105,89
+top_20,2016,under_0.5,42,majority,Retailing,132,113,132,113
+top_20,2016,under_0.5,42,majority,Telecommunications,60,52,60,52
+top_20,2016,under_0.5,42,majority,Tourism and Travel Services,6,5,6,5
+top_20,2016,under_0.75,42,all,Agriculture,52,31,50,29
+top_20,2016,under_0.75,42,all,Airlines and Airports,1,0,1,0
+top_20,2016,under_0.75,42,all,Biotechnology,407,306,362,269
+top_20,2016,under_0.75,42,all,Business Services,117,68,111,65
+top_20,2016,under_0.75,42,all,Coal Mining,5,3,4,2
+top_20,2016,under_0.75,42,all,Commercial,461,251,458,249
+top_20,2016,under_0.75,42,all,Commercial Banking,90,56,80,47
+top_20,2016,under_0.75,42,all,Computers,147,111,134,101
+top_20,2016,under_0.75,42,all,Construction,32,20,32,20
+top_20,2016,under_0.75,42,all,Electric Utilities,3,3,3,3
+top_20,2016,under_0.75,42,all,Energy Conservation,20,12,18,10
+top_20,2016,under_0.75,42,all,Environmental Services,23,14,22,13
+top_20,2016,under_0.75,42,all,Health Insurance,8,7,7,6
+top_20,2016,under_0.75,42,all,Hospitals and Physicians,47,30,46,30
+top_20,2016,under_0.75,42,all,Insurance,64,51,52,39
+top_20,2016,under_0.75,42,all,Investing,234,143,216,125
+top_20,2016,under_0.75,42,all,Investment Banking,15,10,14,10
+top_20,2016,under_0.75,42,all,Lodging and Conventions,26,13,26,13
+top_20,2016,under_0.75,42,all,Manufacturing,277,183,253,165
+top_20,2016,under_0.75,42,all,Oil and Gas,209,147,180,120
+top_20,2016,under_0.75,42,all,Other,1906,1392,1719,1226
+top_20,2016,under_0.75,42,all,Other Banking and Financial Services,140,103,109,73
+top_20,2016,under_0.75,42,all,Other Energy,176,130,153,109
+top_20,2016,under_0.75,42,all,Other Health Care,588,402,545,369
+top_20,2016,under_0.75,42,all,Other Real Estate,310,180,309,180
+top_20,2016,under_0.75,42,all,Other Technology,2095,1530,1936,1402
+top_20,2016,under_0.75,42,all,Other Travel,12,8,12,8
+top_20,2016,under_0.75,42,all,Pharmaceuticals,176,120,159,105
+top_20,2016,under_0.75,42,all,REITS and Finance,294,171,288,167
+top_20,2016,under_0.75,42,all,Residential,318,187,314,186
+top_20,2016,under_0.75,42,all,Restaurants,124,83,117,76
+top_20,2016,under_0.75,42,all,Retailing,181,117,169,111
+top_20,2016,under_0.75,42,all,Telecommunications,94,72,88,67
+top_20,2016,under_0.75,42,all,Tourism and Travel Services,9,7,9,7
+top_20,2016,under_0.75,42,majority,Agriculture,43,22,43,22
+top_20,2016,under_0.75,42,majority,Airlines and Airports,1,0,1,0
+top_20,2016,under_0.75,42,majority,Biotechnology,222,121,222,121
+top_20,2016,under_0.75,42,majority,Business Services,88,39,88,39
+top_20,2016,under_0.75,42,majority,Coal Mining,4,2,4,2
+top_20,2016,under_0.75,42,majority,Commercial,445,235,445,235
+top_20,2016,under_0.75,42,majority,Commercial Banking,71,37,71,37
+top_20,2016,under_0.75,42,majority,Computers,91,55,91,55
+top_20,2016,under_0.75,42,majority,Construction,28,16,28,16
+top_20,2016,under_0.75,42,majority,Electric Utilities,2,2,2,2
+top_20,2016,under_0.75,42,majority,Energy Conservation,11,3,11,3
+top_20,2016,under_0.75,42,majority,Environmental Services,17,8,17,8
+top_20,2016,under_0.75,42,majority,Health Insurance,4,3,4,3
+top_20,2016,under_0.75,42,majority,Hospitals and Physicians,41,24,41,24
+top_20,2016,under_0.75,42,majority,Insurance,34,21,34,21
+top_20,2016,under_0.75,42,majority,Investing,198,107,198,107
+top_20,2016,under_0.75,42,majority,Investment Banking,10,5,10,5
+top_20,2016,under_0.75,42,majority,Lodging and Conventions,24,11,24,11
+top_20,2016,under_0.75,42,majority,Manufacturing,198,104,198,104
+top_20,2016,under_0.75,42,majority,Oil and Gas,151,89,151,89
+top_20,2016,under_0.75,42,majority,Other,1257,743,1257,743
+top_20,2016,under_0.75,42,majority,Other Banking and Financial Services,82,45,82,45
+top_20,2016,under_0.75,42,majority,Other Energy,111,65,111,65
+top_20,2016,under_0.75,42,majority,Other Health Care,395,209,395,209
+top_20,2016,under_0.75,42,majority,Other Real Estate,298,168,298,168
+top_20,2016,under_0.75,42,majority,Other Technology,1256,691,1256,691
+top_20,2016,under_0.75,42,majority,Other Travel,7,3,7,3
+top_20,2016,under_0.75,42,majority,Pharmaceuticals,123,67,123,67
+top_20,2016,under_0.75,42,majority,REITS and Finance,280,157,280,157
+top_20,2016,under_0.75,42,majority,Residential,311,180,311,180
+top_20,2016,under_0.75,42,majority,Restaurants,105,64,105,64
+top_20,2016,under_0.75,42,majority,Retailing,132,68,132,68
+top_20,2016,under_0.75,42,majority,Telecommunications,60,38,60,38
+top_20,2016,under_0.75,42,majority,Tourism and Travel Services,6,4,6,4
+top_20,2016,under_1,42,all,Agriculture,52,25,50,23
+top_20,2016,under_1,42,all,Airlines and Airports,1,0,1,0
+top_20,2016,under_1,42,all,Biotechnology,407,274,362,240
+top_20,2016,under_1,42,all,Business Services,117,57,111,55
+top_20,2016,under_1,42,all,Coal Mining,5,2,4,1
+top_20,2016,under_1,42,all,Commercial,461,183,458,181
+top_20,2016,under_1,42,all,Commercial Banking,90,53,80,44
+top_20,2016,under_1,42,all,Computers,147,92,134,82
+top_20,2016,under_1,42,all,Construction,32,14,32,14
+top_20,2016,under_1,42,all,Electric Utilities,3,2,3,2
+top_20,2016,under_1,42,all,Energy Conservation,20,12,18,10
+top_20,2016,under_1,42,all,Environmental Services,23,12,22,11
+top_20,2016,under_1,42,all,Health Insurance,8,5,7,4
+top_20,2016,under_1,42,all,Hospitals and Physicians,47,23,46,23
+top_20,2016,under_1,42,all,Insurance,64,48,52,36
+top_20,2016,under_1,42,all,Investing,234,114,216,97
+top_20,2016,under_1,42,all,Investment Banking,15,8,14,8
+top_20,2016,under_1,42,all,Lodging and Conventions,26,9,26,9
+top_20,2016,under_1,42,all,Manufacturing,277,160,253,143
+top_20,2016,under_1,42,all,Oil and Gas,209,133,180,106
+top_20,2016,under_1,42,all,Other,1906,1192,1719,1033
+top_20,2016,under_1,42,all,Other Banking and Financial Services,140,92,109,62
+top_20,2016,under_1,42,all,Other Energy,176,110,153,89
+top_20,2016,under_1,42,all,Other Health Care,588,362,545,335
+top_20,2016,under_1,42,all,Other Real Estate,310,136,309,136
+top_20,2016,under_1,42,all,Other Technology,2095,1351,1936,1236
+top_20,2016,under_1,42,all,Other Travel,12,8,12,8
+top_20,2016,under_1,42,all,Pharmaceuticals,176,112,159,97
+top_20,2016,under_1,42,all,REITS and Finance,294,134,288,130
+top_20,2016,under_1,42,all,Residential,318,148,314,147
+top_20,2016,under_1,42,all,Restaurants,124,68,117,64
+top_20,2016,under_1,42,all,Retailing,181,96,169,90
+top_20,2016,under_1,42,all,Telecommunications,94,68,88,63
+top_20,2016,under_1,42,all,Tourism and Travel Services,9,7,9,7
+top_20,2016,under_1,42,majority,Agriculture,43,16,43,16
+top_20,2016,under_1,42,majority,Airlines and Airports,1,0,1,0
+top_20,2016,under_1,42,majority,Biotechnology,222,89,222,89
+top_20,2016,under_1,42,majority,Business Services,88,28,88,28
+top_20,2016,under_1,42,majority,Coal Mining,4,1,4,1
+top_20,2016,under_1,42,majority,Commercial,445,167,445,167
+top_20,2016,under_1,42,majority,Commercial Banking,71,34,71,34
+top_20,2016,under_1,42,majority,Computers,91,36,91,36
+top_20,2016,under_1,42,majority,Construction,28,10,28,10
+top_20,2016,under_1,42,majority,Electric Utilities,2,1,2,1
+top_20,2016,under_1,42,majority,Energy Conservation,11,3,11,3
+top_20,2016,under_1,42,majority,Environmental Services,17,6,17,6
+top_20,2016,under_1,42,majority,Health Insurance,4,1,4,1
+top_20,2016,under_1,42,majority,Hospitals and Physicians,41,17,41,17
+top_20,2016,under_1,42,majority,Insurance,34,18,34,18
+top_20,2016,under_1,42,majority,Investing,198,78,198,78
+top_20,2016,under_1,42,majority,Investment Banking,10,3,10,3
+top_20,2016,under_1,42,majority,Lodging and Conventions,24,7,24,7
+top_20,2016,under_1,42,majority,Manufacturing,198,81,198,81
+top_20,2016,under_1,42,majority,Oil and Gas,151,75,151,75
+top_20,2016,under_1,42,majority,Other,1257,543,1257,543
+top_20,2016,under_1,42,majority,Other Banking and Financial Services,82,34,82,34
+top_20,2016,under_1,42,majority,Other Energy,111,45,111,45
+top_20,2016,under_1,42,majority,Other Health Care,395,169,395,169
+top_20,2016,under_1,42,majority,Other Real Estate,298,124,298,124
+top_20,2016,under_1,42,majority,Other Technology,1256,512,1256,512
+top_20,2016,under_1,42,majority,Other Travel,7,3,7,3
+top_20,2016,under_1,42,majority,Pharmaceuticals,123,59,123,59
+top_20,2016,under_1,42,majority,REITS and Finance,280,120,280,120
+top_20,2016,under_1,42,majority,Residential,311,141,311,141
+top_20,2016,under_1,42,majority,Restaurants,105,49,105,49
+top_20,2016,under_1,42,majority,Retailing,132,47,132,47
+top_20,2016,under_1,42,majority,Telecommunications,60,34,60,34
+top_20,2016,under_1,42,majority,Tourism and Travel Services,6,4,6,4
+top_20,2017,under_0.5,42,all,Agriculture,122,99,110,87
+top_20,2017,under_0.5,42,all,Airlines and Airports,7,7,7,7
+top_20,2017,under_0.5,42,all,Biotechnology,864,755,668,577
+top_20,2017,under_0.5,42,all,Business Services,273,222,236,189
+top_20,2017,under_0.5,42,all,Coal Mining,7,6,6,5
+top_20,2017,under_0.5,42,all,Commercial,941,745,922,728
+top_20,2017,under_0.5,42,all,Commercial Banking,166,140,141,120
+top_20,2017,under_0.5,42,all,Computers,285,244,237,203
+top_20,2017,under_0.5,42,all,Construction,61,50,60,49
+top_20,2017,under_0.5,42,all,Electric Utilities,8,8,8,8
+top_20,2017,under_0.5,42,all,Energy Conservation,46,38,39,31
+top_20,2017,under_0.5,42,all,Environmental Services,47,42,42,37
+top_20,2017,under_0.5,42,all,Health Insurance,16,13,12,10
+top_20,2017,under_0.5,42,all,Hospitals and Physicians,84,66,80,63
+top_20,2017,under_0.5,42,all,Insurance,120,111,83,77
+top_20,2017,under_0.5,42,all,Investing,543,448,485,392
+top_20,2017,under_0.5,42,all,Investment Banking,25,18,21,15
+top_20,2017,under_0.5,42,all,Lodging and Conventions,50,37,50,37
+top_20,2017,under_0.5,42,all,Manufacturing,555,452,471,379
+top_20,2017,under_0.5,42,all,Oil and Gas,456,384,368,302
+top_20,2017,under_0.5,42,all,Other,4021,3478,3357,2869
+top_20,2017,under_0.5,42,all,Other Banking and Financial Services,299,262,231,195
+top_20,2017,under_0.5,42,all,Other Energy,351,297,278,235
+top_20,2017,under_0.5,42,all,Other Health Care,1233,1047,1051,884
+top_20,2017,under_0.5,42,all,Other Real Estate,715,579,704,570
+top_20,2017,under_0.5,42,all,Other Technology,4424,3811,3650,3126
+top_20,2017,under_0.5,42,all,Other Travel,26,25,24,23
+top_20,2017,under_0.5,42,all,Pharmaceuticals,343,288,292,242
+top_20,2017,under_0.5,42,all,REITS and Finance,688,546,667,525
+top_20,2017,under_0.5,42,all,Residential,668,530,660,524
+top_20,2017,under_0.5,42,all,Restaurants,290,238,270,219
+top_20,2017,under_0.5,42,all,Retailing,376,305,320,256
+top_20,2017,under_0.5,42,all,Telecommunications,196,177,155,139
+top_20,2017,under_0.5,42,all,Tourism and Travel Services,17,15,15,14
+top_20,2017,under_0.5,42,majority,Agriculture,89,66,89,66
+top_20,2017,under_0.5,42,majority,Airlines and Airports,7,7,7,7
+top_20,2017,under_0.5,42,majority,Biotechnology,466,357,466,357
+top_20,2017,under_0.5,42,majority,Business Services,197,146,197,146
+top_20,2017,under_0.5,42,majority,Coal Mining,4,3,4,3
+top_20,2017,under_0.5,42,majority,Commercial,909,713,909,713
+top_20,2017,under_0.5,42,majority,Commercial Banking,126,100,126,100
+top_20,2017,under_0.5,42,majority,Computers,183,142,183,142
+top_20,2017,under_0.5,42,majority,Construction,54,43,54,43
+top_20,2017,under_0.5,42,majority,Electric Utilities,4,4,4,4
+top_20,2017,under_0.5,42,majority,Energy Conservation,31,23,31,23
+top_20,2017,under_0.5,42,majority,Environmental Services,34,29,34,29
+top_20,2017,under_0.5,42,majority,Health Insurance,10,7,10,7
+top_20,2017,under_0.5,42,majority,Hospitals and Physicians,71,53,71,53
+top_20,2017,under_0.5,42,majority,Insurance,61,52,61,52
+top_20,2017,under_0.5,42,majority,Investing,463,368,463,368
+top_20,2017,under_0.5,42,majority,Investment Banking,16,9,16,9
+top_20,2017,under_0.5,42,majority,Lodging and Conventions,48,35,48,35
+top_20,2017,under_0.5,42,majority,Manufacturing,399,296,399,296
+top_20,2017,under_0.5,42,majority,Oil and Gas,327,255,327,255
+top_20,2017,under_0.5,42,majority,Other,2754,2211,2754,2211
+top_20,2017,under_0.5,42,majority,Other Banking and Financial Services,188,151,188,151
+top_20,2017,under_0.5,42,majority,Other Energy,236,182,236,182
+top_20,2017,under_0.5,42,majority,Other Health Care,840,654,840,654
+top_20,2017,under_0.5,42,majority,Other Real Estate,687,551,687,551
+top_20,2017,under_0.5,42,majority,Other Technology,2750,2137,2750,2137
+top_20,2017,under_0.5,42,majority,Other Travel,18,17,18,17
+top_20,2017,under_0.5,42,majority,Pharmaceuticals,233,178,233,178
+top_20,2017,under_0.5,42,majority,REITS and Finance,649,507,649,507
+top_20,2017,under_0.5,42,majority,Residential,653,515,653,515
+top_20,2017,under_0.5,42,majority,Restaurants,254,202,254,202
+top_20,2017,under_0.5,42,majority,Retailing,263,192,263,192
+top_20,2017,under_0.5,42,majority,Telecommunications,124,105,124,105
+top_20,2017,under_0.5,42,majority,Tourism and Travel Services,14,12,14,12
+top_20,2017,under_0.75,42,all,Agriculture,122,79,110,68
+top_20,2017,under_0.75,42,all,Airlines and Airports,7,5,7,5
+top_20,2017,under_0.75,42,all,Biotechnology,864,643,668,484
+top_20,2017,under_0.75,42,all,Business Services,273,173,236,144
+top_20,2017,under_0.75,42,all,Coal Mining,7,6,6,5
+top_20,2017,under_0.75,42,all,Commercial,941,513,922,501
+top_20,2017,under_0.75,42,all,Commercial Banking,166,104,141,86
+top_20,2017,under_0.75,42,all,Computers,285,200,237,165
+top_20,2017,under_0.75,42,all,Construction,61,40,60,39
+top_20,2017,under_0.75,42,all,Electric Utilities,8,5,8,5
+top_20,2017,under_0.75,42,all,Energy Conservation,46,29,39,22
+top_20,2017,under_0.75,42,all,Environmental Services,47,34,42,30
+top_20,2017,under_0.75,42,all,Health Insurance,16,9,12,6
+top_20,2017,under_0.75,42,all,Hospitals and Physicians,84,51,80,48
+top_20,2017,under_0.75,42,all,Insurance,120,91,83,60
+top_20,2017,under_0.75,42,all,Investing,543,336,485,280
+top_20,2017,under_0.75,42,all,Investment Banking,25,13,21,10
+top_20,2017,under_0.75,42,all,Lodging and Conventions,50,26,50,26
+top_20,2017,under_0.75,42,all,Manufacturing,555,359,471,299
+top_20,2017,under_0.75,42,all,Oil and Gas,456,294,368,218
+top_20,2017,under_0.75,42,all,Other,4021,2733,3357,2194
+top_20,2017,under_0.75,42,all,Other Banking and Financial Services,299,209,231,147
+top_20,2017,under_0.75,42,all,Other Energy,351,246,278,190
+top_20,2017,under_0.75,42,all,Other Health Care,1233,813,1051,688
+top_20,2017,under_0.75,42,all,Other Real Estate,715,396,704,390
+top_20,2017,under_0.75,42,all,Other Technology,4424,3084,3650,2493
+top_20,2017,under_0.75,42,all,Other Travel,26,22,24,20
+top_20,2017,under_0.75,42,all,Pharmaceuticals,343,231,292,193
+top_20,2017,under_0.75,42,all,REITS and Finance,688,380,667,362
+top_20,2017,under_0.75,42,all,Residential,668,360,660,355
+top_20,2017,under_0.75,42,all,Restaurants,290,170,270,153
+top_20,2017,under_0.75,42,all,Retailing,376,248,320,202
+top_20,2017,under_0.75,42,all,Telecommunications,196,133,155,100
+top_20,2017,under_0.75,42,all,Tourism and Travel Services,17,7,15,7
+top_20,2017,under_0.75,42,majority,Agriculture,89,46,89,46
+top_20,2017,under_0.75,42,majority,Airlines and Airports,7,5,7,5
+top_20,2017,under_0.75,42,majority,Biotechnology,466,245,466,245
+top_20,2017,under_0.75,42,majority,Business Services,197,97,197,97
+top_20,2017,under_0.75,42,majority,Coal Mining,4,3,4,3
+top_20,2017,under_0.75,42,majority,Commercial,909,481,909,481
+top_20,2017,under_0.75,42,majority,Commercial Banking,126,64,126,64
+top_20,2017,under_0.75,42,majority,Computers,183,98,183,98
+top_20,2017,under_0.75,42,majority,Construction,54,33,54,33
+top_20,2017,under_0.75,42,majority,Electric Utilities,4,1,4,1
+top_20,2017,under_0.75,42,majority,Energy Conservation,31,14,31,14
+top_20,2017,under_0.75,42,majority,Environmental Services,34,21,34,21
+top_20,2017,under_0.75,42,majority,Health Insurance,10,3,10,3
+top_20,2017,under_0.75,42,majority,Hospitals and Physicians,71,38,71,38
+top_20,2017,under_0.75,42,majority,Insurance,61,32,61,32
+top_20,2017,under_0.75,42,majority,Investing,463,256,463,256
+top_20,2017,under_0.75,42,majority,Investment Banking,16,4,16,4
+top_20,2017,under_0.75,42,majority,Lodging and Conventions,48,24,48,24
+top_20,2017,under_0.75,42,majority,Manufacturing,399,203,399,203
+top_20,2017,under_0.75,42,majority,Oil and Gas,327,165,327,165
+top_20,2017,under_0.75,42,majority,Other,2754,1466,2754,1466
+top_20,2017,under_0.75,42,majority,Other Banking and Financial Services,188,98,188,98
+top_20,2017,under_0.75,42,majority,Other Energy,236,131,236,131
+top_20,2017,under_0.75,42,majority,Other Health Care,840,420,840,420
+top_20,2017,under_0.75,42,majority,Other Real Estate,687,368,687,368
+top_20,2017,under_0.75,42,majority,Other Technology,2750,1410,2750,1410
+top_20,2017,under_0.75,42,majority,Other Travel,18,14,18,14
+top_20,2017,under_0.75,42,majority,Pharmaceuticals,233,121,233,121
+top_20,2017,under_0.75,42,majority,REITS and Finance,649,341,649,341
+top_20,2017,under_0.75,42,majority,Residential,653,345,653,345
+top_20,2017,under_0.75,42,majority,Restaurants,254,134,254,134
+top_20,2017,under_0.75,42,majority,Retailing,263,135,263,135
+top_20,2017,under_0.75,42,majority,Telecommunications,124,61,124,61
+top_20,2017,under_0.75,42,majority,Tourism and Travel Services,14,4,14,4
+top_20,2017,under_1,42,all,Agriculture,122,67,110,56
+top_20,2017,under_1,42,all,Airlines and Airports,7,4,7,4
+top_20,2017,under_1,42,all,Biotechnology,864,579,668,438
+top_20,2017,under_1,42,all,Business Services,273,152,236,127
+top_20,2017,under_1,42,all,Coal Mining,7,5,6,4
+top_20,2017,under_1,42,all,Commercial,941,384,922,373
+top_20,2017,under_1,42,all,Commercial Banking,166,92,141,75
+top_20,2017,under_1,42,all,Computers,285,174,237,142
+top_20,2017,under_1,42,all,Construction,61,30,60,30
+top_20,2017,under_1,42,all,Electric Utilities,8,5,8,5
+top_20,2017,under_1,42,all,Energy Conservation,46,26,39,20
+top_20,2017,under_1,42,all,Environmental Services,47,27,42,23
+top_20,2017,under_1,42,all,Health Insurance,16,9,12,6
+top_20,2017,under_1,42,all,Hospitals and Physicians,84,42,80,39
+top_20,2017,under_1,42,all,Insurance,120,81,83,50
+top_20,2017,under_1,42,all,Investing,543,274,485,222
+top_20,2017,under_1,42,all,Investment Banking,25,12,21,9
+top_20,2017,under_1,42,all,Lodging and Conventions,50,18,50,18
+top_20,2017,under_1,42,all,Manufacturing,555,306,471,251
+top_20,2017,under_1,42,all,Oil and Gas,456,251,368,179
+top_20,2017,under_1,42,all,Other,4021,2372,3357,1863
+top_20,2017,under_1,42,all,Other Banking and Financial Services,299,187,231,127
+top_20,2017,under_1,42,all,Other Energy,351,211,278,158
+top_20,2017,under_1,42,all,Other Health Care,1233,710,1051,594
+top_20,2017,under_1,42,all,Other Real Estate,715,306,704,301
+top_20,2017,under_1,42,all,Other Technology,4424,2728,3650,2190
+top_20,2017,under_1,42,all,Other Travel,26,18,24,17
+top_20,2017,under_1,42,all,Pharmaceuticals,343,203,292,167
+top_20,2017,under_1,42,all,REITS and Finance,688,295,667,278
+top_20,2017,under_1,42,all,Residential,668,273,660,269
+top_20,2017,under_1,42,all,Restaurants,290,136,270,121
+top_20,2017,under_1,42,all,Retailing,376,227,320,181
+top_20,2017,under_1,42,all,Telecommunications,196,112,155,82
+top_20,2017,under_1,42,all,Tourism and Travel Services,17,6,15,6
+top_20,2017,under_1,42,majority,Agriculture,89,34,89,34
+top_20,2017,under_1,42,majority,Airlines and Airports,7,4,7,4
+top_20,2017,under_1,42,majority,Biotechnology,466,181,466,181
+top_20,2017,under_1,42,majority,Business Services,197,76,197,76
+top_20,2017,under_1,42,majority,Coal Mining,4,2,4,2
+top_20,2017,under_1,42,majority,Commercial,909,352,909,352
+top_20,2017,under_1,42,majority,Commercial Banking,126,52,126,52
+top_20,2017,under_1,42,majority,Computers,183,72,183,72
+top_20,2017,under_1,42,majority,Construction,54,23,54,23
+top_20,2017,under_1,42,majority,Electric Utilities,4,1,4,1
+top_20,2017,under_1,42,majority,Energy Conservation,31,11,31,11
+top_20,2017,under_1,42,majority,Environmental Services,34,14,34,14
+top_20,2017,under_1,42,majority,Health Insurance,10,3,10,3
+top_20,2017,under_1,42,majority,Hospitals and Physicians,71,29,71,29
+top_20,2017,under_1,42,majority,Insurance,61,22,61,22
+top_20,2017,under_1,42,majority,Investing,463,194,463,194
+top_20,2017,under_1,42,majority,Investment Banking,16,3,16,3
+top_20,2017,under_1,42,majority,Lodging and Conventions,48,16,48,16
+top_20,2017,under_1,42,majority,Manufacturing,399,150,399,150
+top_20,2017,under_1,42,majority,Oil and Gas,327,122,327,122
+top_20,2017,under_1,42,majority,Other,2754,1105,2754,1105
+top_20,2017,under_1,42,majority,Other Banking and Financial Services,188,76,188,76
+top_20,2017,under_1,42,majority,Other Energy,236,96,236,96
+top_20,2017,under_1,42,majority,Other Health Care,840,317,840,317
+top_20,2017,under_1,42,majority,Other Real Estate,687,278,687,278
+top_20,2017,under_1,42,majority,Other Technology,2750,1054,2750,1054
+top_20,2017,under_1,42,majority,Other Travel,18,10,18,10
+top_20,2017,under_1,42,majority,Pharmaceuticals,233,93,233,93
+top_20,2017,under_1,42,majority,REITS and Finance,649,256,649,256
+top_20,2017,under_1,42,majority,Residential,653,258,653,258
+top_20,2017,under_1,42,majority,Restaurants,254,100,254,100
+top_20,2017,under_1,42,majority,Retailing,263,114,263,114
+top_20,2017,under_1,42,majority,Telecommunications,124,40,124,40
+top_20,2017,under_1,42,majority,Tourism and Travel Services,14,3,14,3
+l1_selected,2016,under_0.5,42,all,Agriculture,52,46,50,44
+l1_selected,2016,under_0.5,42,all,Airlines and Airports,1,1,1,1
+l1_selected,2016,under_0.5,42,all,Biotechnology,407,366,362,328
+l1_selected,2016,under_0.5,42,all,Business Services,117,98,111,93
+l1_selected,2016,under_0.5,42,all,Coal Mining,5,3,4,2
+l1_selected,2016,under_0.5,42,all,Commercial,461,380,458,378
+l1_selected,2016,under_0.5,42,all,Commercial Banking,90,78,80,68
+l1_selected,2016,under_0.5,42,all,Computers,147,136,134,125
+l1_selected,2016,under_0.5,42,all,Construction,32,28,32,28
+l1_selected,2016,under_0.5,42,all,Electric Utilities,3,3,3,3
+l1_selected,2016,under_0.5,42,all,Energy Conservation,20,18,18,16
+l1_selected,2016,under_0.5,42,all,Environmental Services,23,19,22,18
+l1_selected,2016,under_0.5,42,all,Health Insurance,8,8,7,7
+l1_selected,2016,under_0.5,42,all,Hospitals and Physicians,47,41,46,40
+l1_selected,2016,under_0.5,42,all,Insurance,64,63,52,51
+l1_selected,2016,under_0.5,42,all,Investing,234,202,216,184
+l1_selected,2016,under_0.5,42,all,Investment Banking,15,13,14,12
+l1_selected,2016,under_0.5,42,all,Lodging and Conventions,26,20,26,20
+l1_selected,2016,under_0.5,42,all,Manufacturing,277,239,253,217
+l1_selected,2016,under_0.5,42,all,Oil and Gas,209,191,180,163
+l1_selected,2016,under_0.5,42,all,Other,1906,1721,1719,1545
+l1_selected,2016,under_0.5,42,all,Other Banking and Financial Services,140,127,109,97
+l1_selected,2016,under_0.5,42,all,Other Energy,176,161,153,138
+l1_selected,2016,under_0.5,42,all,Other Health Care,588,511,545,473
+l1_selected,2016,under_0.5,42,all,Other Real Estate,310,258,309,258
+l1_selected,2016,under_0.5,42,all,Other Technology,2095,1875,1936,1734
+l1_selected,2016,under_0.5,42,all,Other Travel,12,10,12,10
+l1_selected,2016,under_0.5,42,all,Pharmaceuticals,176,158,159,141
+l1_selected,2016,under_0.5,42,all,REITS and Finance,294,254,288,248
+l1_selected,2016,under_0.5,42,all,Residential,318,273,314,271
+l1_selected,2016,under_0.5,42,all,Restaurants,124,108,117,101
+l1_selected,2016,under_0.5,42,all,Retailing,181,162,169,151
+l1_selected,2016,under_0.5,42,all,Telecommunications,94,86,88,80
+l1_selected,2016,under_0.5,42,all,Tourism and Travel Services,9,8,9,8
+l1_selected,2016,under_0.5,42,majority,Agriculture,43,37,43,37
+l1_selected,2016,under_0.5,42,majority,Airlines and Airports,1,1,1,1
+l1_selected,2016,under_0.5,42,majority,Biotechnology,222,181,222,181
+l1_selected,2016,under_0.5,42,majority,Business Services,88,69,88,69
+l1_selected,2016,under_0.5,42,majority,Coal Mining,4,2,4,2
+l1_selected,2016,under_0.5,42,majority,Commercial,445,364,445,364
+l1_selected,2016,under_0.5,42,majority,Commercial Banking,71,59,71,59
+l1_selected,2016,under_0.5,42,majority,Computers,91,80,91,80
+l1_selected,2016,under_0.5,42,majority,Construction,28,24,28,24
+l1_selected,2016,under_0.5,42,majority,Electric Utilities,2,2,2,2
+l1_selected,2016,under_0.5,42,majority,Energy Conservation,11,9,11,9
+l1_selected,2016,under_0.5,42,majority,Environmental Services,17,13,17,13
+l1_selected,2016,under_0.5,42,majority,Health Insurance,4,4,4,4
+l1_selected,2016,under_0.5,42,majority,Hospitals and Physicians,41,35,41,35
+l1_selected,2016,under_0.5,42,majority,Insurance,34,33,34,33
+l1_selected,2016,under_0.5,42,majority,Investing,198,166,198,166
+l1_selected,2016,under_0.5,42,majority,Investment Banking,10,8,10,8
+l1_selected,2016,under_0.5,42,majority,Lodging and Conventions,24,18,24,18
+l1_selected,2016,under_0.5,42,majority,Manufacturing,198,160,198,160
+l1_selected,2016,under_0.5,42,majority,Oil and Gas,151,133,151,133
+l1_selected,2016,under_0.5,42,majority,Other,1257,1072,1257,1072
+l1_selected,2016,under_0.5,42,majority,Other Banking and Financial Services,82,69,82,69
+l1_selected,2016,under_0.5,42,majority,Other Energy,111,96,111,96
+l1_selected,2016,under_0.5,42,majority,Other Health Care,395,318,395,318
+l1_selected,2016,under_0.5,42,majority,Other Real Estate,298,246,298,246
+l1_selected,2016,under_0.5,42,majority,Other Technology,1256,1036,1256,1036
+l1_selected,2016,under_0.5,42,majority,Other Travel,7,5,7,5
+l1_selected,2016,under_0.5,42,majority,Pharmaceuticals,123,105,123,105
+l1_selected,2016,under_0.5,42,majority,REITS and Finance,280,240,280,240
+l1_selected,2016,under_0.5,42,majority,Residential,311,266,311,266
+l1_selected,2016,under_0.5,42,majority,Restaurants,105,89,105,89
+l1_selected,2016,under_0.5,42,majority,Retailing,132,113,132,113
+l1_selected,2016,under_0.5,42,majority,Telecommunications,60,52,60,52
+l1_selected,2016,under_0.5,42,majority,Tourism and Travel Services,6,5,6,5
+l1_selected,2016,under_0.75,42,all,Agriculture,52,31,50,29
+l1_selected,2016,under_0.75,42,all,Airlines and Airports,1,0,1,0
+l1_selected,2016,under_0.75,42,all,Biotechnology,407,306,362,269
+l1_selected,2016,under_0.75,42,all,Business Services,117,68,111,65
+l1_selected,2016,under_0.75,42,all,Coal Mining,5,3,4,2
+l1_selected,2016,under_0.75,42,all,Commercial,461,251,458,249
+l1_selected,2016,under_0.75,42,all,Commercial Banking,90,56,80,47
+l1_selected,2016,under_0.75,42,all,Computers,147,111,134,101
+l1_selected,2016,under_0.75,42,all,Construction,32,20,32,20
+l1_selected,2016,under_0.75,42,all,Electric Utilities,3,3,3,3
+l1_selected,2016,under_0.75,42,all,Energy Conservation,20,12,18,10
+l1_selected,2016,under_0.75,42,all,Environmental Services,23,14,22,13
+l1_selected,2016,under_0.75,42,all,Health Insurance,8,7,7,6
+l1_selected,2016,under_0.75,42,all,Hospitals and Physicians,47,30,46,30
+l1_selected,2016,under_0.75,42,all,Insurance,64,51,52,39
+l1_selected,2016,under_0.75,42,all,Investing,234,143,216,125
+l1_selected,2016,under_0.75,42,all,Investment Banking,15,10,14,10
+l1_selected,2016,under_0.75,42,all,Lodging and Conventions,26,13,26,13
+l1_selected,2016,under_0.75,42,all,Manufacturing,277,183,253,165
+l1_selected,2016,under_0.75,42,all,Oil and Gas,209,147,180,120
+l1_selected,2016,under_0.75,42,all,Other,1906,1392,1719,1226
+l1_selected,2016,under_0.75,42,all,Other Banking and Financial Services,140,103,109,73
+l1_selected,2016,under_0.75,42,all,Other Energy,176,130,153,109
+l1_selected,2016,under_0.75,42,all,Other Health Care,588,402,545,369
+l1_selected,2016,under_0.75,42,all,Other Real Estate,310,180,309,180
+l1_selected,2016,under_0.75,42,all,Other Technology,2095,1530,1936,1402
+l1_selected,2016,under_0.75,42,all,Other Travel,12,8,12,8
+l1_selected,2016,under_0.75,42,all,Pharmaceuticals,176,120,159,105
+l1_selected,2016,under_0.75,42,all,REITS and Finance,294,171,288,167
+l1_selected,2016,under_0.75,42,all,Residential,318,187,314,186
+l1_selected,2016,under_0.75,42,all,Restaurants,124,83,117,76
+l1_selected,2016,under_0.75,42,all,Retailing,181,117,169,111
+l1_selected,2016,under_0.75,42,all,Telecommunications,94,72,88,67
+l1_selected,2016,under_0.75,42,all,Tourism and Travel Services,9,7,9,7
+l1_selected,2016,under_0.75,42,majority,Agriculture,43,22,43,22
+l1_selected,2016,under_0.75,42,majority,Airlines and Airports,1,0,1,0
+l1_selected,2016,under_0.75,42,majority,Biotechnology,222,121,222,121
+l1_selected,2016,under_0.75,42,majority,Business Services,88,39,88,39
+l1_selected,2016,under_0.75,42,majority,Coal Mining,4,2,4,2
+l1_selected,2016,under_0.75,42,majority,Commercial,445,235,445,235
+l1_selected,2016,under_0.75,42,majority,Commercial Banking,71,37,71,37
+l1_selected,2016,under_0.75,42,majority,Computers,91,55,91,55
+l1_selected,2016,under_0.75,42,majority,Construction,28,16,28,16
+l1_selected,2016,under_0.75,42,majority,Electric Utilities,2,2,2,2
+l1_selected,2016,under_0.75,42,majority,Energy Conservation,11,3,11,3
+l1_selected,2016,under_0.75,42,majority,Environmental Services,17,8,17,8
+l1_selected,2016,under_0.75,42,majority,Health Insurance,4,3,4,3
+l1_selected,2016,under_0.75,42,majority,Hospitals and Physicians,41,24,41,24
+l1_selected,2016,under_0.75,42,majority,Insurance,34,21,34,21
+l1_selected,2016,under_0.75,42,majority,Investing,198,107,198,107
+l1_selected,2016,under_0.75,42,majority,Investment Banking,10,5,10,5
+l1_selected,2016,under_0.75,42,majority,Lodging and Conventions,24,11,24,11
+l1_selected,2016,under_0.75,42,majority,Manufacturing,198,104,198,104
+l1_selected,2016,under_0.75,42,majority,Oil and Gas,151,89,151,89
+l1_selected,2016,under_0.75,42,majority,Other,1257,743,1257,743
+l1_selected,2016,under_0.75,42,majority,Other Banking and Financial Services,82,45,82,45
+l1_selected,2016,under_0.75,42,majority,Other Energy,111,65,111,65
+l1_selected,2016,under_0.75,42,majority,Other Health Care,395,209,395,209
+l1_selected,2016,under_0.75,42,majority,Other Real Estate,298,168,298,168
+l1_selected,2016,under_0.75,42,majority,Other Technology,1256,691,1256,691
+l1_selected,2016,under_0.75,42,majority,Other Travel,7,3,7,3
+l1_selected,2016,under_0.75,42,majority,Pharmaceuticals,123,67,123,67
+l1_selected,2016,under_0.75,42,majority,REITS and Finance,280,157,280,157
+l1_selected,2016,under_0.75,42,majority,Residential,311,180,311,180
+l1_selected,2016,under_0.75,42,majority,Restaurants,105,64,105,64
+l1_selected,2016,under_0.75,42,majority,Retailing,132,68,132,68
+l1_selected,2016,under_0.75,42,majority,Telecommunications,60,38,60,38
+l1_selected,2016,under_0.75,42,majority,Tourism and Travel Services,6,4,6,4
+l1_selected,2016,under_1,42,all,Agriculture,52,25,50,23
+l1_selected,2016,under_1,42,all,Airlines and Airports,1,0,1,0
+l1_selected,2016,under_1,42,all,Biotechnology,407,274,362,240
+l1_selected,2016,under_1,42,all,Business Services,117,57,111,55
+l1_selected,2016,under_1,42,all,Coal Mining,5,2,4,1
+l1_selected,2016,under_1,42,all,Commercial,461,183,458,181
+l1_selected,2016,under_1,42,all,Commercial Banking,90,53,80,44
+l1_selected,2016,under_1,42,all,Computers,147,92,134,82
+l1_selected,2016,under_1,42,all,Construction,32,14,32,14
+l1_selected,2016,under_1,42,all,Electric Utilities,3,2,3,2
+l1_selected,2016,under_1,42,all,Energy Conservation,20,12,18,10
+l1_selected,2016,under_1,42,all,Environmental Services,23,12,22,11
+l1_selected,2016,under_1,42,all,Health Insurance,8,5,7,4
+l1_selected,2016,under_1,42,all,Hospitals and Physicians,47,23,46,23
+l1_selected,2016,under_1,42,all,Insurance,64,48,52,36
+l1_selected,2016,under_1,42,all,Investing,234,114,216,97
+l1_selected,2016,under_1,42,all,Investment Banking,15,8,14,8
+l1_selected,2016,under_1,42,all,Lodging and Conventions,26,9,26,9
+l1_selected,2016,under_1,42,all,Manufacturing,277,160,253,143
+l1_selected,2016,under_1,42,all,Oil and Gas,209,133,180,106
+l1_selected,2016,under_1,42,all,Other,1906,1192,1719,1033
+l1_selected,2016,under_1,42,all,Other Banking and Financial Services,140,92,109,62
+l1_selected,2016,under_1,42,all,Other Energy,176,110,153,89
+l1_selected,2016,under_1,42,all,Other Health Care,588,362,545,335
+l1_selected,2016,under_1,42,all,Other Real Estate,310,136,309,136
+l1_selected,2016,under_1,42,all,Other Technology,2095,1351,1936,1236
+l1_selected,2016,under_1,42,all,Other Travel,12,8,12,8
+l1_selected,2016,under_1,42,all,Pharmaceuticals,176,112,159,97
+l1_selected,2016,under_1,42,all,REITS and Finance,294,134,288,130
+l1_selected,2016,under_1,42,all,Residential,318,148,314,147
+l1_selected,2016,under_1,42,all,Restaurants,124,68,117,64
+l1_selected,2016,under_1,42,all,Retailing,181,96,169,90
+l1_selected,2016,under_1,42,all,Telecommunications,94,68,88,63
+l1_selected,2016,under_1,42,all,Tourism and Travel Services,9,7,9,7
+l1_selected,2016,under_1,42,majority,Agriculture,43,16,43,16
+l1_selected,2016,under_1,42,majority,Airlines and Airports,1,0,1,0
+l1_selected,2016,under_1,42,majority,Biotechnology,222,89,222,89
+l1_selected,2016,under_1,42,majority,Business Services,88,28,88,28
+l1_selected,2016,under_1,42,majority,Coal Mining,4,1,4,1
+l1_selected,2016,under_1,42,majority,Commercial,445,167,445,167
+l1_selected,2016,under_1,42,majority,Commercial Banking,71,34,71,34
+l1_selected,2016,under_1,42,majority,Computers,91,36,91,36
+l1_selected,2016,under_1,42,majority,Construction,28,10,28,10
+l1_selected,2016,under_1,42,majority,Electric Utilities,2,1,2,1
+l1_selected,2016,under_1,42,majority,Energy Conservation,11,3,11,3
+l1_selected,2016,under_1,42,majority,Environmental Services,17,6,17,6
+l1_selected,2016,under_1,42,majority,Health Insurance,4,1,4,1
+l1_selected,2016,under_1,42,majority,Hospitals and Physicians,41,17,41,17
+l1_selected,2016,under_1,42,majority,Insurance,34,18,34,18
+l1_selected,2016,under_1,42,majority,Investing,198,78,198,78
+l1_selected,2016,under_1,42,majority,Investment Banking,10,3,10,3
+l1_selected,2016,under_1,42,majority,Lodging and Conventions,24,7,24,7
+l1_selected,2016,under_1,42,majority,Manufacturing,198,81,198,81
+l1_selected,2016,under_1,42,majority,Oil and Gas,151,75,151,75
+l1_selected,2016,under_1,42,majority,Other,1257,543,1257,543
+l1_selected,2016,under_1,42,majority,Other Banking and Financial Services,82,34,82,34
+l1_selected,2016,under_1,42,majority,Other Energy,111,45,111,45
+l1_selected,2016,under_1,42,majority,Other Health Care,395,169,395,169
+l1_selected,2016,under_1,42,majority,Other Real Estate,298,124,298,124
+l1_selected,2016,under_1,42,majority,Other Technology,1256,512,1256,512
+l1_selected,2016,under_1,42,majority,Other Travel,7,3,7,3
+l1_selected,2016,under_1,42,majority,Pharmaceuticals,123,59,123,59
+l1_selected,2016,under_1,42,majority,REITS and Finance,280,120,280,120
+l1_selected,2016,under_1,42,majority,Residential,311,141,311,141
+l1_selected,2016,under_1,42,majority,Restaurants,105,49,105,49
+l1_selected,2016,under_1,42,majority,Retailing,132,47,132,47
+l1_selected,2016,under_1,42,majority,Telecommunications,60,34,60,34
+l1_selected,2016,under_1,42,majority,Tourism and Travel Services,6,4,6,4
+l1_selected,2017,under_0.5,42,all,Agriculture,122,99,110,87
+l1_selected,2017,under_0.5,42,all,Airlines and Airports,7,7,7,7
+l1_selected,2017,under_0.5,42,all,Biotechnology,864,755,668,577
+l1_selected,2017,under_0.5,42,all,Business Services,273,222,236,189
+l1_selected,2017,under_0.5,42,all,Coal Mining,7,6,6,5
+l1_selected,2017,under_0.5,42,all,Commercial,941,745,922,728
+l1_selected,2017,under_0.5,42,all,Commercial Banking,166,140,141,120
+l1_selected,2017,under_0.5,42,all,Computers,285,244,237,203
+l1_selected,2017,under_0.5,42,all,Construction,61,50,60,49
+l1_selected,2017,under_0.5,42,all,Electric Utilities,8,8,8,8
+l1_selected,2017,under_0.5,42,all,Energy Conservation,46,38,39,31
+l1_selected,2017,under_0.5,42,all,Environmental Services,47,42,42,37
+l1_selected,2017,under_0.5,42,all,Health Insurance,16,13,12,10
+l1_selected,2017,under_0.5,42,all,Hospitals and Physicians,84,66,80,63
+l1_selected,2017,under_0.5,42,all,Insurance,120,111,83,77
+l1_selected,2017,under_0.5,42,all,Investing,543,448,485,392
+l1_selected,2017,under_0.5,42,all,Investment Banking,25,18,21,15
+l1_selected,2017,under_0.5,42,all,Lodging and Conventions,50,37,50,37
+l1_selected,2017,under_0.5,42,all,Manufacturing,555,452,471,379
+l1_selected,2017,under_0.5,42,all,Oil and Gas,456,384,368,302
+l1_selected,2017,under_0.5,42,all,Other,4021,3478,3357,2869
+l1_selected,2017,under_0.5,42,all,Other Banking and Financial Services,299,262,231,195
+l1_selected,2017,under_0.5,42,all,Other Energy,351,297,278,235
+l1_selected,2017,under_0.5,42,all,Other Health Care,1233,1047,1051,884
+l1_selected,2017,under_0.5,42,all,Other Real Estate,715,579,704,570
+l1_selected,2017,under_0.5,42,all,Other Technology,4424,3811,3650,3126
+l1_selected,2017,under_0.5,42,all,Other Travel,26,25,24,23
+l1_selected,2017,under_0.5,42,all,Pharmaceuticals,343,288,292,242
+l1_selected,2017,under_0.5,42,all,REITS and Finance,688,546,667,525
+l1_selected,2017,under_0.5,42,all,Residential,668,530,660,524
+l1_selected,2017,under_0.5,42,all,Restaurants,290,238,270,219
+l1_selected,2017,under_0.5,42,all,Retailing,376,305,320,256
+l1_selected,2017,under_0.5,42,all,Telecommunications,196,177,155,139
+l1_selected,2017,under_0.5,42,all,Tourism and Travel Services,17,15,15,14
+l1_selected,2017,under_0.5,42,majority,Agriculture,89,66,89,66
+l1_selected,2017,under_0.5,42,majority,Airlines and Airports,7,7,7,7
+l1_selected,2017,under_0.5,42,majority,Biotechnology,466,357,466,357
+l1_selected,2017,under_0.5,42,majority,Business Services,197,146,197,146
+l1_selected,2017,under_0.5,42,majority,Coal Mining,4,3,4,3
+l1_selected,2017,under_0.5,42,majority,Commercial,909,713,909,713
+l1_selected,2017,under_0.5,42,majority,Commercial Banking,126,100,126,100
+l1_selected,2017,under_0.5,42,majority,Computers,183,142,183,142
+l1_selected,2017,under_0.5,42,majority,Construction,54,43,54,43
+l1_selected,2017,under_0.5,42,majority,Electric Utilities,4,4,4,4
+l1_selected,2017,under_0.5,42,majority,Energy Conservation,31,23,31,23
+l1_selected,2017,under_0.5,42,majority,Environmental Services,34,29,34,29
+l1_selected,2017,under_0.5,42,majority,Health Insurance,10,7,10,7
+l1_selected,2017,under_0.5,42,majority,Hospitals and Physicians,71,53,71,53
+l1_selected,2017,under_0.5,42,majority,Insurance,61,52,61,52
+l1_selected,2017,under_0.5,42,majority,Investing,463,368,463,368
+l1_selected,2017,under_0.5,42,majority,Investment Banking,16,9,16,9
+l1_selected,2017,under_0.5,42,majority,Lodging and Conventions,48,35,48,35
+l1_selected,2017,under_0.5,42,majority,Manufacturing,399,296,399,296
+l1_selected,2017,under_0.5,42,majority,Oil and Gas,327,255,327,255
+l1_selected,2017,under_0.5,42,majority,Other,2754,2211,2754,2211
+l1_selected,2017,under_0.5,42,majority,Other Banking and Financial Services,188,151,188,151
+l1_selected,2017,under_0.5,42,majority,Other Energy,236,182,236,182
+l1_selected,2017,under_0.5,42,majority,Other Health Care,840,654,840,654
+l1_selected,2017,under_0.5,42,majority,Other Real Estate,687,551,687,551
+l1_selected,2017,under_0.5,42,majority,Other Technology,2750,2137,2750,2137
+l1_selected,2017,under_0.5,42,majority,Other Travel,18,17,18,17
+l1_selected,2017,under_0.5,42,majority,Pharmaceuticals,233,178,233,178
+l1_selected,2017,under_0.5,42,majority,REITS and Finance,649,507,649,507
+l1_selected,2017,under_0.5,42,majority,Residential,653,515,653,515
+l1_selected,2017,under_0.5,42,majority,Restaurants,254,202,254,202
+l1_selected,2017,under_0.5,42,majority,Retailing,263,192,263,192
+l1_selected,2017,under_0.5,42,majority,Telecommunications,124,105,124,105
+l1_selected,2017,under_0.5,42,majority,Tourism and Travel Services,14,12,14,12
+l1_selected,2017,under_0.75,42,all,Agriculture,122,79,110,68
+l1_selected,2017,under_0.75,42,all,Airlines and Airports,7,5,7,5
+l1_selected,2017,under_0.75,42,all,Biotechnology,864,643,668,484
+l1_selected,2017,under_0.75,42,all,Business Services,273,173,236,144
+l1_selected,2017,under_0.75,42,all,Coal Mining,7,6,6,5
+l1_selected,2017,under_0.75,42,all,Commercial,941,513,922,501
+l1_selected,2017,under_0.75,42,all,Commercial Banking,166,104,141,86
+l1_selected,2017,under_0.75,42,all,Computers,285,200,237,165
+l1_selected,2017,under_0.75,42,all,Construction,61,40,60,39
+l1_selected,2017,under_0.75,42,all,Electric Utilities,8,5,8,5
+l1_selected,2017,under_0.75,42,all,Energy Conservation,46,29,39,22
+l1_selected,2017,under_0.75,42,all,Environmental Services,47,34,42,30
+l1_selected,2017,under_0.75,42,all,Health Insurance,16,9,12,6
+l1_selected,2017,under_0.75,42,all,Hospitals and Physicians,84,51,80,48
+l1_selected,2017,under_0.75,42,all,Insurance,120,91,83,60
+l1_selected,2017,under_0.75,42,all,Investing,543,336,485,280
+l1_selected,2017,under_0.75,42,all,Investment Banking,25,13,21,10
+l1_selected,2017,under_0.75,42,all,Lodging and Conventions,50,26,50,26
+l1_selected,2017,under_0.75,42,all,Manufacturing,555,359,471,299
+l1_selected,2017,under_0.75,42,all,Oil and Gas,456,294,368,218
+l1_selected,2017,under_0.75,42,all,Other,4021,2733,3357,2194
+l1_selected,2017,under_0.75,42,all,Other Banking and Financial Services,299,209,231,147
+l1_selected,2017,under_0.75,42,all,Other Energy,351,246,278,190
+l1_selected,2017,under_0.75,42,all,Other Health Care,1233,813,1051,688
+l1_selected,2017,under_0.75,42,all,Other Real Estate,715,396,704,390
+l1_selected,2017,under_0.75,42,all,Other Technology,4424,3084,3650,2493
+l1_selected,2017,under_0.75,42,all,Other Travel,26,22,24,20
+l1_selected,2017,under_0.75,42,all,Pharmaceuticals,343,231,292,193
+l1_selected,2017,under_0.75,42,all,REITS and Finance,688,380,667,362
+l1_selected,2017,under_0.75,42,all,Residential,668,360,660,355
+l1_selected,2017,under_0.75,42,all,Restaurants,290,170,270,153
+l1_selected,2017,under_0.75,42,all,Retailing,376,248,320,202
+l1_selected,2017,under_0.75,42,all,Telecommunications,196,133,155,100
+l1_selected,2017,under_0.75,42,all,Tourism and Travel Services,17,7,15,7
+l1_selected,2017,under_0.75,42,majority,Agriculture,89,46,89,46
+l1_selected,2017,under_0.75,42,majority,Airlines and Airports,7,5,7,5
+l1_selected,2017,under_0.75,42,majority,Biotechnology,466,245,466,245
+l1_selected,2017,under_0.75,42,majority,Business Services,197,97,197,97
+l1_selected,2017,under_0.75,42,majority,Coal Mining,4,3,4,3
+l1_selected,2017,under_0.75,42,majority,Commercial,909,481,909,481
+l1_selected,2017,under_0.75,42,majority,Commercial Banking,126,64,126,64
+l1_selected,2017,under_0.75,42,majority,Computers,183,98,183,98
+l1_selected,2017,under_0.75,42,majority,Construction,54,33,54,33
+l1_selected,2017,under_0.75,42,majority,Electric Utilities,4,1,4,1
+l1_selected,2017,under_0.75,42,majority,Energy Conservation,31,14,31,14
+l1_selected,2017,under_0.75,42,majority,Environmental Services,34,21,34,21
+l1_selected,2017,under_0.75,42,majority,Health Insurance,10,3,10,3
+l1_selected,2017,under_0.75,42,majority,Hospitals and Physicians,71,38,71,38
+l1_selected,2017,under_0.75,42,majority,Insurance,61,32,61,32
+l1_selected,2017,under_0.75,42,majority,Investing,463,256,463,256
+l1_selected,2017,under_0.75,42,majority,Investment Banking,16,4,16,4
+l1_selected,2017,under_0.75,42,majority,Lodging and Conventions,48,24,48,24
+l1_selected,2017,under_0.75,42,majority,Manufacturing,399,203,399,203
+l1_selected,2017,under_0.75,42,majority,Oil and Gas,327,165,327,165
+l1_selected,2017,under_0.75,42,majority,Other,2754,1466,2754,1466
+l1_selected,2017,under_0.75,42,majority,Other Banking and Financial Services,188,98,188,98
+l1_selected,2017,under_0.75,42,majority,Other Energy,236,131,236,131
+l1_selected,2017,under_0.75,42,majority,Other Health Care,840,420,840,420
+l1_selected,2017,under_0.75,42,majority,Other Real Estate,687,368,687,368
+l1_selected,2017,under_0.75,42,majority,Other Technology,2750,1410,2750,1410
+l1_selected,2017,under_0.75,42,majority,Other Travel,18,14,18,14
+l1_selected,2017,under_0.75,42,majority,Pharmaceuticals,233,121,233,121
+l1_selected,2017,under_0.75,42,majority,REITS and Finance,649,341,649,341
+l1_selected,2017,under_0.75,42,majority,Residential,653,345,653,345
+l1_selected,2017,under_0.75,42,majority,Restaurants,254,134,254,134
+l1_selected,2017,under_0.75,42,majority,Retailing,263,135,263,135
+l1_selected,2017,under_0.75,42,majority,Telecommunications,124,61,124,61
+l1_selected,2017,under_0.75,42,majority,Tourism and Travel Services,14,4,14,4
+l1_selected,2017,under_1,42,all,Agriculture,122,67,110,56
+l1_selected,2017,under_1,42,all,Airlines and Airports,7,4,7,4
+l1_selected,2017,under_1,42,all,Biotechnology,864,579,668,438
+l1_selected,2017,under_1,42,all,Business Services,273,152,236,127
+l1_selected,2017,under_1,42,all,Coal Mining,7,5,6,4
+l1_selected,2017,under_1,42,all,Commercial,941,384,922,373
+l1_selected,2017,under_1,42,all,Commercial Banking,166,92,141,75
+l1_selected,2017,under_1,42,all,Computers,285,174,237,142
+l1_selected,2017,under_1,42,all,Construction,61,30,60,30
+l1_selected,2017,under_1,42,all,Electric Utilities,8,5,8,5
+l1_selected,2017,under_1,42,all,Energy Conservation,46,26,39,20
+l1_selected,2017,under_1,42,all,Environmental Services,47,27,42,23
+l1_selected,2017,under_1,42,all,Health Insurance,16,9,12,6
+l1_selected,2017,under_1,42,all,Hospitals and Physicians,84,42,80,39
+l1_selected,2017,under_1,42,all,Insurance,120,81,83,50
+l1_selected,2017,under_1,42,all,Investing,543,274,485,222
+l1_selected,2017,under_1,42,all,Investment Banking,25,12,21,9
+l1_selected,2017,under_1,42,all,Lodging and Conventions,50,18,50,18
+l1_selected,2017,under_1,42,all,Manufacturing,555,306,471,251
+l1_selected,2017,under_1,42,all,Oil and Gas,456,251,368,179
+l1_selected,2017,under_1,42,all,Other,4021,2372,3357,1863
+l1_selected,2017,under_1,42,all,Other Banking and Financial Services,299,187,231,127
+l1_selected,2017,under_1,42,all,Other Energy,351,211,278,158
+l1_selected,2017,under_1,42,all,Other Health Care,1233,710,1051,594
+l1_selected,2017,under_1,42,all,Other Real Estate,715,306,704,301
+l1_selected,2017,under_1,42,all,Other Technology,4424,2728,3650,2190
+l1_selected,2017,under_1,42,all,Other Travel,26,18,24,17
+l1_selected,2017,under_1,42,all,Pharmaceuticals,343,203,292,167
+l1_selected,2017,under_1,42,all,REITS and Finance,688,295,667,278
+l1_selected,2017,under_1,42,all,Residential,668,273,660,269
+l1_selected,2017,under_1,42,all,Restaurants,290,136,270,121
+l1_selected,2017,under_1,42,all,Retailing,376,227,320,181
+l1_selected,2017,under_1,42,all,Telecommunications,196,112,155,82
+l1_selected,2017,under_1,42,all,Tourism and Travel Services,17,6,15,6
+l1_selected,2017,under_1,42,majority,Agriculture,89,34,89,34
+l1_selected,2017,under_1,42,majority,Airlines and Airports,7,4,7,4
+l1_selected,2017,under_1,42,majority,Biotechnology,466,181,466,181
+l1_selected,2017,under_1,42,majority,Business Services,197,76,197,76
+l1_selected,2017,under_1,42,majority,Coal Mining,4,2,4,2
+l1_selected,2017,under_1,42,majority,Commercial,909,352,909,352
+l1_selected,2017,under_1,42,majority,Commercial Banking,126,52,126,52
+l1_selected,2017,under_1,42,majority,Computers,183,72,183,72
+l1_selected,2017,under_1,42,majority,Construction,54,23,54,23
+l1_selected,2017,under_1,42,majority,Electric Utilities,4,1,4,1
+l1_selected,2017,under_1,42,majority,Energy Conservation,31,11,31,11
+l1_selected,2017,under_1,42,majority,Environmental Services,34,14,34,14
+l1_selected,2017,under_1,42,majority,Health Insurance,10,3,10,3
+l1_selected,2017,under_1,42,majority,Hospitals and Physicians,71,29,71,29
+l1_selected,2017,under_1,42,majority,Insurance,61,22,61,22
+l1_selected,2017,under_1,42,majority,Investing,463,194,463,194
+l1_selected,2017,under_1,42,majority,Investment Banking,16,3,16,3
+l1_selected,2017,under_1,42,majority,Lodging and Conventions,48,16,48,16
+l1_selected,2017,under_1,42,majority,Manufacturing,399,150,399,150
+l1_selected,2017,under_1,42,majority,Oil and Gas,327,122,327,122
+l1_selected,2017,under_1,42,majority,Other,2754,1105,2754,1105
+l1_selected,2017,under_1,42,majority,Other Banking and Financial Services,188,76,188,76
+l1_selected,2017,under_1,42,majority,Other Energy,236,96,236,96
+l1_selected,2017,under_1,42,majority,Other Health Care,840,317,840,317
+l1_selected,2017,under_1,42,majority,Other Real Estate,687,278,687,278
+l1_selected,2017,under_1,42,majority,Other Technology,2750,1054,2750,1054
+l1_selected,2017,under_1,42,majority,Other Travel,18,10,18,10
+l1_selected,2017,under_1,42,majority,Pharmaceuticals,233,93,233,93
+l1_selected,2017,under_1,42,majority,REITS and Finance,649,256,649,256
+l1_selected,2017,under_1,42,majority,Residential,653,258,653,258
+l1_selected,2017,under_1,42,majority,Restaurants,254,100,254,100
+l1_selected,2017,under_1,42,majority,Retailing,263,114,263,114
+l1_selected,2017,under_1,42,majority,Telecommunications,124,40,124,40
+l1_selected,2017,under_1,42,majority,Tourism and Travel Services,14,3,14,3
+l1_selected,2016,under_0.75,137,all,Agriculture,52,30,50,28
+l1_selected,2016,under_0.75,137,all,Airlines and Airports,1,1,1,1
+l1_selected,2016,under_0.75,137,all,Biotechnology,407,317,362,280
+l1_selected,2016,under_0.75,137,all,Business Services,117,74,111,71
+l1_selected,2016,under_0.75,137,all,Coal Mining,5,3,4,3
+l1_selected,2016,under_0.75,137,all,Commercial,461,267,458,264
+l1_selected,2016,under_0.75,137,all,Commercial Banking,90,62,80,52
+l1_selected,2016,under_0.75,137,all,Computers,147,99,134,88
+l1_selected,2016,under_0.75,137,all,Construction,32,15,32,15
+l1_selected,2016,under_0.75,137,all,Electric Utilities,3,2,3,2
+l1_selected,2016,under_0.75,137,all,Energy Conservation,20,17,18,15
+l1_selected,2016,under_0.75,137,all,Environmental Services,23,14,22,13
+l1_selected,2016,under_0.75,137,all,Health Insurance,8,6,7,5
+l1_selected,2016,under_0.75,137,all,Hospitals and Physicians,47,26,46,26
+l1_selected,2016,under_0.75,137,all,Insurance,64,47,52,37
+l1_selected,2016,under_0.75,137,all,Investing,234,146,216,128
+l1_selected,2016,under_0.75,137,all,Investment Banking,15,11,14,10
+l1_selected,2016,under_0.75,137,all,Lodging and Conventions,26,12,26,12
+l1_selected,2016,under_0.75,137,all,Manufacturing,277,195,253,176
+l1_selected,2016,under_0.75,137,all,Oil and Gas,209,141,180,117
+l1_selected,2016,under_0.75,137,all,Other,1906,1344,1719,1177
+l1_selected,2016,under_0.75,137,all,Other Banking and Financial Services,140,104,109,74
+l1_selected,2016,under_0.75,137,all,Other Energy,176,123,153,100
+l1_selected,2016,under_0.75,137,all,Other Health Care,588,407,545,378
+l1_selected,2016,under_0.75,137,all,Other Real Estate,310,189,309,188
+l1_selected,2016,under_0.75,137,all,Other Technology,2095,1541,1936,1414
+l1_selected,2016,under_0.75,137,all,Other Travel,12,10,12,10
+l1_selected,2016,under_0.75,137,all,Pharmaceuticals,176,126,159,110
+l1_selected,2016,under_0.75,137,all,REITS and Finance,294,176,288,170
+l1_selected,2016,under_0.75,137,all,Residential,318,175,314,171
+l1_selected,2016,under_0.75,137,all,Restaurants,124,76,117,71
+l1_selected,2016,under_0.75,137,all,Retailing,181,128,169,119
+l1_selected,2016,under_0.75,137,all,Telecommunications,94,71,88,65
+l1_selected,2016,under_0.75,137,all,Tourism and Travel Services,9,6,9,6
+l1_selected,2016,under_0.75,137,majority,Agriculture,43,21,43,21
+l1_selected,2016,under_0.75,137,majority,Airlines and Airports,1,1,1,1
+l1_selected,2016,under_0.75,137,majority,Biotechnology,222,132,222,132
+l1_selected,2016,under_0.75,137,majority,Business Services,88,45,88,45
+l1_selected,2016,under_0.75,137,majority,Coal Mining,4,2,4,2
+l1_selected,2016,under_0.75,137,majority,Commercial,445,251,445,251
+l1_selected,2016,under_0.75,137,majority,Commercial Banking,71,43,71,43
+l1_selected,2016,under_0.75,137,majority,Computers,91,43,91,43
+l1_selected,2016,under_0.75,137,majority,Construction,28,11,28,11
+l1_selected,2016,under_0.75,137,majority,Electric Utilities,2,1,2,1
+l1_selected,2016,under_0.75,137,majority,Energy Conservation,11,8,11,8
+l1_selected,2016,under_0.75,137,majority,Environmental Services,17,8,17,8
+l1_selected,2016,under_0.75,137,majority,Health Insurance,4,2,4,2
+l1_selected,2016,under_0.75,137,majority,Hospitals and Physicians,41,20,41,20
+l1_selected,2016,under_0.75,137,majority,Insurance,34,17,34,17
+l1_selected,2016,under_0.75,137,majority,Investing,198,110,198,110
+l1_selected,2016,under_0.75,137,majority,Investment Banking,10,6,10,6
+l1_selected,2016,under_0.75,137,majority,Lodging and Conventions,24,10,24,10
+l1_selected,2016,under_0.75,137,majority,Manufacturing,198,116,198,116
+l1_selected,2016,under_0.75,137,majority,Oil and Gas,151,83,151,83
+l1_selected,2016,under_0.75,137,majority,Other,1257,695,1257,695
+l1_selected,2016,under_0.75,137,majority,Other Banking and Financial Services,82,46,82,46
+l1_selected,2016,under_0.75,137,majority,Other Energy,111,58,111,58
+l1_selected,2016,under_0.75,137,majority,Other Health Care,395,214,395,214
+l1_selected,2016,under_0.75,137,majority,Other Real Estate,298,177,298,177
+l1_selected,2016,under_0.75,137,majority,Other Technology,1256,702,1256,702
+l1_selected,2016,under_0.75,137,majority,Other Travel,7,5,7,5
+l1_selected,2016,under_0.75,137,majority,Pharmaceuticals,123,73,123,73
+l1_selected,2016,under_0.75,137,majority,REITS and Finance,280,162,280,162
+l1_selected,2016,under_0.75,137,majority,Residential,311,168,311,168
+l1_selected,2016,under_0.75,137,majority,Restaurants,105,57,105,57
+l1_selected,2016,under_0.75,137,majority,Retailing,132,79,132,79
+l1_selected,2016,under_0.75,137,majority,Telecommunications,60,37,60,37
+l1_selected,2016,under_0.75,137,majority,Tourism and Travel Services,6,3,6,3
+l1_selected,2016,under_0.75,293,all,Agriculture,52,31,50,29
+l1_selected,2016,under_0.75,293,all,Airlines and Airports,1,1,1,1
+l1_selected,2016,under_0.75,293,all,Biotechnology,407,304,362,271
+l1_selected,2016,under_0.75,293,all,Business Services,117,74,111,71
+l1_selected,2016,under_0.75,293,all,Coal Mining,5,3,4,3
+l1_selected,2016,under_0.75,293,all,Commercial,461,274,458,271
+l1_selected,2016,under_0.75,293,all,Commercial Banking,90,58,80,49
+l1_selected,2016,under_0.75,293,all,Computers,147,99,134,90
+l1_selected,2016,under_0.75,293,all,Construction,32,22,32,22
+l1_selected,2016,under_0.75,293,all,Electric Utilities,3,3,3,3
+l1_selected,2016,under_0.75,293,all,Energy Conservation,20,12,18,10
+l1_selected,2016,under_0.75,293,all,Environmental Services,23,15,22,14
+l1_selected,2016,under_0.75,293,all,Health Insurance,8,7,7,6
+l1_selected,2016,under_0.75,293,all,Hospitals and Physicians,47,27,46,27
+l1_selected,2016,under_0.75,293,all,Insurance,64,49,52,40
+l1_selected,2016,under_0.75,293,all,Investing,234,153,216,135
+l1_selected,2016,under_0.75,293,all,Investment Banking,15,10,14,10
+l1_selected,2016,under_0.75,293,all,Lodging and Conventions,26,11,26,11
+l1_selected,2016,under_0.75,293,all,Manufacturing,277,187,253,167
+l1_selected,2016,under_0.75,293,all,Oil and Gas,209,142,180,117
+l1_selected,2016,under_0.75,293,all,Other,1906,1346,1719,1182
+l1_selected,2016,under_0.75,293,all,Other Banking and Financial Services,140,95,109,66
+l1_selected,2016,under_0.75,293,all,Other Energy,176,127,153,105
+l1_selected,2016,under_0.75,293,all,Other Health Care,588,417,545,381
+l1_selected,2016,under_0.75,293,all,Other Real Estate,310,173,309,173
+l1_selected,2016,under_0.75,293,all,Other Technology,2095,1560,1936,1436
+l1_selected,2016,under_0.75,293,all,Other Travel,12,8,12,8
+l1_selected,2016,under_0.75,293,all,Pharmaceuticals,176,124,159,110
+l1_selected,2016,under_0.75,293,all,REITS and Finance,294,171,288,166
+l1_selected,2016,under_0.75,293,all,Residential,318,182,314,179
+l1_selected,2016,under_0.75,293,all,Restaurants,124,89,117,83
+l1_selected,2016,under_0.75,293,all,Retailing,181,122,169,112
+l1_selected,2016,under_0.75,293,all,Telecommunications,94,60,88,56
+l1_selected,2016,under_0.75,293,all,Tourism and Travel Services,9,5,9,5
+l1_selected,2016,under_0.75,293,majority,Agriculture,43,22,43,22
+l1_selected,2016,under_0.75,293,majority,Airlines and Airports,1,1,1,1
+l1_selected,2016,under_0.75,293,majority,Biotechnology,222,119,222,119
+l1_selected,2016,under_0.75,293,majority,Business Services,88,45,88,45
+l1_selected,2016,under_0.75,293,majority,Coal Mining,4,2,4,2
+l1_selected,2016,under_0.75,293,majority,Commercial,445,258,445,258
+l1_selected,2016,under_0.75,293,majority,Commercial Banking,71,39,71,39
+l1_selected,2016,under_0.75,293,majority,Computers,91,43,91,43
+l1_selected,2016,under_0.75,293,majority,Construction,28,18,28,18
+l1_selected,2016,under_0.75,293,majority,Electric Utilities,2,2,2,2
+l1_selected,2016,under_0.75,293,majority,Energy Conservation,11,3,11,3
+l1_selected,2016,under_0.75,293,majority,Environmental Services,17,9,17,9
+l1_selected,2016,under_0.75,293,majority,Health Insurance,4,3,4,3
+l1_selected,2016,under_0.75,293,majority,Hospitals and Physicians,41,21,41,21
+l1_selected,2016,under_0.75,293,majority,Insurance,34,19,34,19
+l1_selected,2016,under_0.75,293,majority,Investing,198,117,198,117
+l1_selected,2016,under_0.75,293,majority,Investment Banking,10,5,10,5
+l1_selected,2016,under_0.75,293,majority,Lodging and Conventions,24,9,24,9
+l1_selected,2016,under_0.75,293,majority,Manufacturing,198,108,198,108
+l1_selected,2016,under_0.75,293,majority,Oil and Gas,151,84,151,84
+l1_selected,2016,under_0.75,293,majority,Other,1257,697,1257,697
+l1_selected,2016,under_0.75,293,majority,Other Banking and Financial Services,82,37,82,37
+l1_selected,2016,under_0.75,293,majority,Other Energy,111,62,111,62
+l1_selected,2016,under_0.75,293,majority,Other Health Care,395,224,395,224
+l1_selected,2016,under_0.75,293,majority,Other Real Estate,298,161,298,161
+l1_selected,2016,under_0.75,293,majority,Other Technology,1256,721,1256,721
+l1_selected,2016,under_0.75,293,majority,Other Travel,7,3,7,3
+l1_selected,2016,under_0.75,293,majority,Pharmaceuticals,123,71,123,71
+l1_selected,2016,under_0.75,293,majority,REITS and Finance,280,157,280,157
+l1_selected,2016,under_0.75,293,majority,Residential,311,175,311,175
+l1_selected,2016,under_0.75,293,majority,Restaurants,105,70,105,70
+l1_selected,2016,under_0.75,293,majority,Retailing,132,73,132,73
+l1_selected,2016,under_0.75,293,majority,Telecommunications,60,26,60,26
+l1_selected,2016,under_0.75,293,majority,Tourism and Travel Services,6,2,6,2
+l1_selected,2017,under_0.75,137,all,Agriculture,122,78,110,68
+l1_selected,2017,under_0.75,137,all,Airlines and Airports,7,6,7,6
+l1_selected,2017,under_0.75,137,all,Biotechnology,864,659,668,504
+l1_selected,2017,under_0.75,137,all,Business Services,273,172,236,144
+l1_selected,2017,under_0.75,137,all,Coal Mining,7,4,6,4
+l1_selected,2017,under_0.75,137,all,Commercial,941,521,922,507
+l1_selected,2017,under_0.75,137,all,Commercial Banking,166,108,141,85
+l1_selected,2017,under_0.75,137,all,Computers,285,191,237,156
+l1_selected,2017,under_0.75,137,all,Construction,61,34,60,33
+l1_selected,2017,under_0.75,137,all,Electric Utilities,8,5,8,5
+l1_selected,2017,under_0.75,137,all,Energy Conservation,46,29,39,24
+l1_selected,2017,under_0.75,137,all,Environmental Services,47,32,42,28
+l1_selected,2017,under_0.75,137,all,Health Insurance,16,11,12,8
+l1_selected,2017,under_0.75,137,all,Hospitals and Physicians,84,46,80,43
+l1_selected,2017,under_0.75,137,all,Insurance,120,96,83,63
+l1_selected,2017,under_0.75,137,all,Investing,543,317,485,263
+l1_selected,2017,under_0.75,137,all,Investment Banking,25,18,21,15
+l1_selected,2017,under_0.75,137,all,Lodging and Conventions,50,25,50,25
+l1_selected,2017,under_0.75,137,all,Manufacturing,555,366,471,304
+l1_selected,2017,under_0.75,137,all,Oil and Gas,456,306,368,236
+l1_selected,2017,under_0.75,137,all,Other,4021,2728,3357,2202
+l1_selected,2017,under_0.75,137,all,Other Banking and Financial Services,299,202,231,139
+l1_selected,2017,under_0.75,137,all,Other Energy,351,236,278,174
+l1_selected,2017,under_0.75,137,all,Other Health Care,1233,818,1051,682
+l1_selected,2017,under_0.75,137,all,Other Real Estate,715,378,704,369
+l1_selected,2017,under_0.75,137,all,Other Technology,4424,3087,3650,2488
+l1_selected,2017,under_0.75,137,all,Other Travel,26,19,24,17
+l1_selected,2017,under_0.75,137,all,Pharmaceuticals,343,236,292,192
+l1_selected,2017,under_0.75,137,all,REITS and Finance,688,377,667,360
+l1_selected,2017,under_0.75,137,all,Residential,668,370,660,363
+l1_selected,2017,under_0.75,137,all,Restaurants,290,168,270,151
+l1_selected,2017,under_0.75,137,all,Retailing,376,251,320,204
+l1_selected,2017,under_0.75,137,all,Telecommunications,196,140,155,106
+l1_selected,2017,under_0.75,137,all,Tourism and Travel Services,17,8,15,7
+l1_selected,2017,under_0.75,137,majority,Agriculture,89,45,89,45
+l1_selected,2017,under_0.75,137,majority,Airlines and Airports,7,6,7,6
+l1_selected,2017,under_0.75,137,majority,Biotechnology,466,261,466,261
+l1_selected,2017,under_0.75,137,majority,Business Services,197,96,197,96
+l1_selected,2017,under_0.75,137,majority,Coal Mining,4,1,4,1
+l1_selected,2017,under_0.75,137,majority,Commercial,909,489,909,489
+l1_selected,2017,under_0.75,137,majority,Commercial Banking,126,68,126,68
+l1_selected,2017,under_0.75,137,majority,Computers,183,89,183,89
+l1_selected,2017,under_0.75,137,majority,Construction,54,27,54,27
+l1_selected,2017,under_0.75,137,majority,Electric Utilities,4,1,4,1
+l1_selected,2017,under_0.75,137,majority,Energy Conservation,31,14,31,14
+l1_selected,2017,under_0.75,137,majority,Environmental Services,34,19,34,19
+l1_selected,2017,under_0.75,137,majority,Health Insurance,10,5,10,5
+l1_selected,2017,under_0.75,137,majority,Hospitals and Physicians,71,33,71,33
+l1_selected,2017,under_0.75,137,majority,Insurance,61,37,61,37
+l1_selected,2017,under_0.75,137,majority,Investing,463,237,463,237
+l1_selected,2017,under_0.75,137,majority,Investment Banking,16,9,16,9
+l1_selected,2017,under_0.75,137,majority,Lodging and Conventions,48,23,48,23
+l1_selected,2017,under_0.75,137,majority,Manufacturing,399,210,399,210
+l1_selected,2017,under_0.75,137,majority,Oil and Gas,327,177,327,177
+l1_selected,2017,under_0.75,137,majority,Other,2754,1461,2754,1461
+l1_selected,2017,under_0.75,137,majority,Other Banking and Financial Services,188,91,188,91
+l1_selected,2017,under_0.75,137,majority,Other Energy,236,121,236,121
+l1_selected,2017,under_0.75,137,majority,Other Health Care,840,425,840,425
+l1_selected,2017,under_0.75,137,majority,Other Real Estate,687,350,687,350
+l1_selected,2017,under_0.75,137,majority,Other Technology,2750,1413,2750,1413
+l1_selected,2017,under_0.75,137,majority,Other Travel,18,11,18,11
+l1_selected,2017,under_0.75,137,majority,Pharmaceuticals,233,126,233,126
+l1_selected,2017,under_0.75,137,majority,REITS and Finance,649,338,649,338
+l1_selected,2017,under_0.75,137,majority,Residential,653,355,653,355
+l1_selected,2017,under_0.75,137,majority,Restaurants,254,132,254,132
+l1_selected,2017,under_0.75,137,majority,Retailing,263,138,263,138
+l1_selected,2017,under_0.75,137,majority,Telecommunications,124,68,124,68
+l1_selected,2017,under_0.75,137,majority,Tourism and Travel Services,14,5,14,5
+l1_selected,2017,under_0.75,293,all,Agriculture,122,85,110,75
+l1_selected,2017,under_0.75,293,all,Airlines and Airports,7,3,7,3
+l1_selected,2017,under_0.75,293,all,Biotechnology,864,631,668,478
+l1_selected,2017,under_0.75,293,all,Business Services,273,175,236,148
+l1_selected,2017,under_0.75,293,all,Coal Mining,7,5,6,5
+l1_selected,2017,under_0.75,293,all,Commercial,941,470,922,458
+l1_selected,2017,under_0.75,293,all,Commercial Banking,166,109,141,90
+l1_selected,2017,under_0.75,293,all,Computers,285,193,237,159
+l1_selected,2017,under_0.75,293,all,Construction,61,33,60,33
+l1_selected,2017,under_0.75,293,all,Electric Utilities,8,5,8,5
+l1_selected,2017,under_0.75,293,all,Energy Conservation,46,33,39,27
+l1_selected,2017,under_0.75,293,all,Environmental Services,47,28,42,24
+l1_selected,2017,under_0.75,293,all,Health Insurance,16,13,12,9
+l1_selected,2017,under_0.75,293,all,Hospitals and Physicians,84,51,80,48
+l1_selected,2017,under_0.75,293,all,Insurance,120,91,83,61
+l1_selected,2017,under_0.75,293,all,Investing,543,314,485,260
+l1_selected,2017,under_0.75,293,all,Investment Banking,25,16,21,14
+l1_selected,2017,under_0.75,293,all,Lodging and Conventions,50,24,50,24
+l1_selected,2017,under_0.75,293,all,Manufacturing,555,380,471,314
+l1_selected,2017,under_0.75,293,all,Oil and Gas,456,299,368,230
+l1_selected,2017,under_0.75,293,all,Other,4021,2708,3357,2174
+l1_selected,2017,under_0.75,293,all,Other Banking and Financial Services,299,213,231,151
+l1_selected,2017,under_0.75,293,all,Other Energy,351,228,278,167
+l1_selected,2017,under_0.75,293,all,Other Health Care,1233,835,1051,705
+l1_selected,2017,under_0.75,293,all,Other Real Estate,715,402,704,395
+l1_selected,2017,under_0.75,293,all,Other Technology,4424,3148,3650,2544
+l1_selected,2017,under_0.75,293,all,Other Travel,26,20,24,18
+l1_selected,2017,under_0.75,293,all,Pharmaceuticals,343,233,292,197
+l1_selected,2017,under_0.75,293,all,REITS and Finance,688,380,667,364
+l1_selected,2017,under_0.75,293,all,Residential,668,350,660,345
+l1_selected,2017,under_0.75,293,all,Restaurants,290,173,270,156
+l1_selected,2017,under_0.75,293,all,Retailing,376,262,320,213
+l1_selected,2017,under_0.75,293,all,Telecommunications,196,124,155,93
+l1_selected,2017,under_0.75,293,all,Tourism and Travel Services,17,8,15,8
+l1_selected,2017,under_0.75,293,majority,Agriculture,89,52,89,52
+l1_selected,2017,under_0.75,293,majority,Airlines and Airports,7,3,7,3
+l1_selected,2017,under_0.75,293,majority,Biotechnology,466,233,466,233
+l1_selected,2017,under_0.75,293,majority,Business Services,197,99,197,99
+l1_selected,2017,under_0.75,293,majority,Coal Mining,4,2,4,2
+l1_selected,2017,under_0.75,293,majority,Commercial,909,438,909,438
+l1_selected,2017,under_0.75,293,majority,Commercial Banking,126,69,126,69
+l1_selected,2017,under_0.75,293,majority,Computers,183,91,183,91
+l1_selected,2017,under_0.75,293,majority,Construction,54,26,54,26
+l1_selected,2017,under_0.75,293,majority,Electric Utilities,4,1,4,1
+l1_selected,2017,under_0.75,293,majority,Energy Conservation,31,18,31,18
+l1_selected,2017,under_0.75,293,majority,Environmental Services,34,15,34,15
+l1_selected,2017,under_0.75,293,majority,Health Insurance,10,7,10,7
+l1_selected,2017,under_0.75,293,majority,Hospitals and Physicians,71,38,71,38
+l1_selected,2017,under_0.75,293,majority,Insurance,61,32,61,32
+l1_selected,2017,under_0.75,293,majority,Investing,463,234,463,234
+l1_selected,2017,under_0.75,293,majority,Investment Banking,16,7,16,7
+l1_selected,2017,under_0.75,293,majority,Lodging and Conventions,48,22,48,22
+l1_selected,2017,under_0.75,293,majority,Manufacturing,399,224,399,224
+l1_selected,2017,under_0.75,293,majority,Oil and Gas,327,170,327,170
+l1_selected,2017,under_0.75,293,majority,Other,2754,1441,2754,1441
+l1_selected,2017,under_0.75,293,majority,Other Banking and Financial Services,188,102,188,102
+l1_selected,2017,under_0.75,293,majority,Other Energy,236,113,236,113
+l1_selected,2017,under_0.75,293,majority,Other Health Care,840,442,840,442
+l1_selected,2017,under_0.75,293,majority,Other Real Estate,687,374,687,374
+l1_selected,2017,under_0.75,293,majority,Other Technology,2750,1474,2750,1474
+l1_selected,2017,under_0.75,293,majority,Other Travel,18,12,18,12
+l1_selected,2017,under_0.75,293,majority,Pharmaceuticals,233,123,233,123
+l1_selected,2017,under_0.75,293,majority,REITS and Finance,649,341,649,341
+l1_selected,2017,under_0.75,293,majority,Residential,653,335,653,335
+l1_selected,2017,under_0.75,293,majority,Restaurants,254,137,254,137
+l1_selected,2017,under_0.75,293,majority,Retailing,263,149,263,149
+l1_selected,2017,under_0.75,293,majority,Telecommunications,124,52,124,52
+l1_selected,2017,under_0.75,293,majority,Tourism and Travel Services,14,5,14,5
+top_20,2016,under_0.5,137,all,Agriculture,52,42,50,40
+top_20,2016,under_0.5,137,all,Airlines and Airports,1,1,1,1
+top_20,2016,under_0.5,137,all,Biotechnology,407,378,362,334
+top_20,2016,under_0.5,137,all,Business Services,117,99,111,95
+top_20,2016,under_0.5,137,all,Coal Mining,5,4,4,3
+top_20,2016,under_0.5,137,all,Commercial,461,391,458,388
+top_20,2016,under_0.5,137,all,Commercial Banking,90,79,80,69
+top_20,2016,under_0.5,137,all,Computers,147,133,134,121
+top_20,2016,under_0.5,137,all,Construction,32,26,32,26
+top_20,2016,under_0.5,137,all,Electric Utilities,3,3,3,3
+top_20,2016,under_0.5,137,all,Energy Conservation,20,18,18,16
+top_20,2016,under_0.5,137,all,Environmental Services,23,20,22,19
+top_20,2016,under_0.5,137,all,Health Insurance,8,8,7,7
+top_20,2016,under_0.5,137,all,Hospitals and Physicians,47,37,46,36
+top_20,2016,under_0.5,137,all,Insurance,64,59,52,47
+top_20,2016,under_0.5,137,all,Investing,234,199,216,181
+top_20,2016,under_0.5,137,all,Investment Banking,15,13,14,12
+top_20,2016,under_0.5,137,all,Lodging and Conventions,26,23,26,23
+top_20,2016,under_0.5,137,all,Manufacturing,277,248,253,224
+top_20,2016,under_0.5,137,all,Oil and Gas,209,175,180,148
+top_20,2016,under_0.5,137,all,Other,1906,1708,1719,1525
+top_20,2016,under_0.5,137,all,Other Banking and Financial Services,140,126,109,95
+top_20,2016,under_0.5,137,all,Other Energy,176,162,153,139
+top_20,2016,under_0.5,137,all,Other Health Care,588,521,545,482
+top_20,2016,under_0.5,137,all,Other Real Estate,310,265,309,264
+top_20,2016,under_0.5,137,all,Other Technology,2095,1893,1936,1747
+top_20,2016,under_0.5,137,all,Other Travel,12,11,12,11
+top_20,2016,under_0.5,137,all,Pharmaceuticals,176,154,159,137
+top_20,2016,under_0.5,137,all,REITS and Finance,294,248,288,242
+top_20,2016,under_0.5,137,all,Residential,318,268,314,264
+top_20,2016,under_0.5,137,all,Restaurants,124,106,117,100
+top_20,2016,under_0.5,137,all,Retailing,181,155,169,145
+top_20,2016,under_0.5,137,all,Telecommunications,94,84,88,78
+top_20,2016,under_0.5,137,all,Tourism and Travel Services,9,8,9,8
+top_20,2016,under_0.5,137,majority,Agriculture,43,33,43,33
+top_20,2016,under_0.5,137,majority,Airlines and Airports,1,1,1,1
+top_20,2016,under_0.5,137,majority,Biotechnology,222,193,222,193
+top_20,2016,under_0.5,137,majority,Business Services,88,70,88,70
+top_20,2016,under_0.5,137,majority,Coal Mining,4,3,4,3
+top_20,2016,under_0.5,137,majority,Commercial,445,375,445,375
+top_20,2016,under_0.5,137,majority,Commercial Banking,71,60,71,60
+top_20,2016,under_0.5,137,majority,Computers,91,77,91,77
+top_20,2016,under_0.5,137,majority,Construction,28,22,28,22
+top_20,2016,under_0.5,137,majority,Electric Utilities,2,2,2,2
+top_20,2016,under_0.5,137,majority,Energy Conservation,11,9,11,9
+top_20,2016,under_0.5,137,majority,Environmental Services,17,14,17,14
+top_20,2016,under_0.5,137,majority,Health Insurance,4,4,4,4
+top_20,2016,under_0.5,137,majority,Hospitals and Physicians,41,31,41,31
+top_20,2016,under_0.5,137,majority,Insurance,34,29,34,29
+top_20,2016,under_0.5,137,majority,Investing,198,163,198,163
+top_20,2016,under_0.5,137,majority,Investment Banking,10,8,10,8
+top_20,2016,under_0.5,137,majority,Lodging and Conventions,24,21,24,21
+top_20,2016,under_0.5,137,majority,Manufacturing,198,169,198,169
+top_20,2016,under_0.5,137,majority,Oil and Gas,151,117,151,117
+top_20,2016,under_0.5,137,majority,Other,1257,1059,1257,1059
+top_20,2016,under_0.5,137,majority,Other Banking and Financial Services,82,68,82,68
+top_20,2016,under_0.5,137,majority,Other Energy,111,97,111,97
+top_20,2016,under_0.5,137,majority,Other Health Care,395,328,395,328
+top_20,2016,under_0.5,137,majority,Other Real Estate,298,253,298,253
+top_20,2016,under_0.5,137,majority,Other Technology,1256,1054,1256,1054
+top_20,2016,under_0.5,137,majority,Other Travel,7,6,7,6
+top_20,2016,under_0.5,137,majority,Pharmaceuticals,123,101,123,101
+top_20,2016,under_0.5,137,majority,REITS and Finance,280,234,280,234
+top_20,2016,under_0.5,137,majority,Residential,311,261,311,261
+top_20,2016,under_0.5,137,majority,Restaurants,105,87,105,87
+top_20,2016,under_0.5,137,majority,Retailing,132,106,132,106
+top_20,2016,under_0.5,137,majority,Telecommunications,60,50,60,50
+top_20,2016,under_0.5,137,majority,Tourism and Travel Services,6,5,6,5
+top_20,2016,under_0.5,293,all,Agriculture,52,42,50,40
+top_20,2016,under_0.5,293,all,Airlines and Airports,1,1,1,1
+top_20,2016,under_0.5,293,all,Biotechnology,407,366,362,325
+top_20,2016,under_0.5,293,all,Business Services,117,104,111,98
+top_20,2016,under_0.5,293,all,Coal Mining,5,3,4,3
+top_20,2016,under_0.5,293,all,Commercial,461,378,458,375
+top_20,2016,under_0.5,293,all,Commercial Banking,90,80,80,70
+top_20,2016,under_0.5,293,all,Computers,147,127,134,116
+top_20,2016,under_0.5,293,all,Construction,32,28,32,28
+top_20,2016,under_0.5,293,all,Electric Utilities,3,3,3,3
+top_20,2016,under_0.5,293,all,Energy Conservation,20,20,18,18
+top_20,2016,under_0.5,293,all,Environmental Services,23,18,22,17
+top_20,2016,under_0.5,293,all,Health Insurance,8,8,7,7
+top_20,2016,under_0.5,293,all,Hospitals and Physicians,47,40,46,39
+top_20,2016,under_0.5,293,all,Insurance,64,59,52,48
+top_20,2016,under_0.5,293,all,Investing,234,205,216,187
+top_20,2016,under_0.5,293,all,Investment Banking,15,11,14,11
+top_20,2016,under_0.5,293,all,Lodging and Conventions,26,19,26,19
+top_20,2016,under_0.5,293,all,Manufacturing,277,246,253,223
+top_20,2016,under_0.5,293,all,Oil and Gas,209,184,180,157
+top_20,2016,under_0.5,293,all,Other,1906,1715,1719,1534
+top_20,2016,under_0.5,293,all,Other Banking and Financial Services,140,124,109,94
+top_20,2016,under_0.5,293,all,Other Energy,176,162,153,139
+top_20,2016,under_0.5,293,all,Other Health Care,588,530,545,490
+top_20,2016,under_0.5,293,all,Other Real Estate,310,257,309,256
+top_20,2016,under_0.5,293,all,Other Technology,2095,1896,1936,1751
+top_20,2016,under_0.5,293,all,Other Travel,12,12,12,12
+top_20,2016,under_0.5,293,all,Pharmaceuticals,176,148,159,132
+top_20,2016,under_0.5,293,all,REITS and Finance,294,248,288,243
+top_20,2016,under_0.5,293,all,Residential,318,265,314,262
+top_20,2016,under_0.5,293,all,Restaurants,124,120,117,113
+top_20,2016,under_0.5,293,all,Retailing,181,162,169,150
+top_20,2016,under_0.5,293,all,Telecommunications,94,78,88,73
+top_20,2016,under_0.5,293,all,Tourism and Travel Services,9,6,9,6
+top_20,2016,under_0.5,293,majority,Agriculture,43,33,43,33
+top_20,2016,under_0.5,293,majority,Airlines and Airports,1,1,1,1
+top_20,2016,under_0.5,293,majority,Biotechnology,222,181,222,181
+top_20,2016,under_0.5,293,majority,Business Services,88,75,88,75
+top_20,2016,under_0.5,293,majority,Coal Mining,4,2,4,2
+top_20,2016,under_0.5,293,majority,Commercial,445,362,445,362
+top_20,2016,under_0.5,293,majority,Commercial Banking,71,61,71,61
+top_20,2016,under_0.5,293,majority,Computers,91,71,91,71
+top_20,2016,under_0.5,293,majority,Construction,28,24,28,24
+top_20,2016,under_0.5,293,majority,Electric Utilities,2,2,2,2
+top_20,2016,under_0.5,293,majority,Energy Conservation,11,11,11,11
+top_20,2016,under_0.5,293,majority,Environmental Services,17,12,17,12
+top_20,2016,under_0.5,293,majority,Health Insurance,4,4,4,4
+top_20,2016,under_0.5,293,majority,Hospitals and Physicians,41,34,41,34
+top_20,2016,under_0.5,293,majority,Insurance,34,29,34,29
+top_20,2016,under_0.5,293,majority,Investing,198,169,198,169
+top_20,2016,under_0.5,293,majority,Investment Banking,10,6,10,6
+top_20,2016,under_0.5,293,majority,Lodging and Conventions,24,17,24,17
+top_20,2016,under_0.5,293,majority,Manufacturing,198,167,198,167
+top_20,2016,under_0.5,293,majority,Oil and Gas,151,126,151,126
+top_20,2016,under_0.5,293,majority,Other,1257,1066,1257,1066
+top_20,2016,under_0.5,293,majority,Other Banking and Financial Services,82,66,82,66
+top_20,2016,under_0.5,293,majority,Other Energy,111,97,111,97
+top_20,2016,under_0.5,293,majority,Other Health Care,395,337,395,337
+top_20,2016,under_0.5,293,majority,Other Real Estate,298,245,298,245
+top_20,2016,under_0.5,293,majority,Other Technology,1256,1057,1256,1057
+top_20,2016,under_0.5,293,majority,Other Travel,7,7,7,7
+top_20,2016,under_0.5,293,majority,Pharmaceuticals,123,95,123,95
+top_20,2016,under_0.5,293,majority,REITS and Finance,280,234,280,234
+top_20,2016,under_0.5,293,majority,Residential,311,258,311,258
+top_20,2016,under_0.5,293,majority,Restaurants,105,101,105,101
+top_20,2016,under_0.5,293,majority,Retailing,132,113,132,113
+top_20,2016,under_0.5,293,majority,Telecommunications,60,44,60,44
+top_20,2016,under_0.5,293,majority,Tourism and Travel Services,6,3,6,3
+top_20,2017,under_0.5,137,all,Agriculture,122,105,110,94
+top_20,2017,under_0.5,137,all,Airlines and Airports,7,7,7,7
+top_20,2017,under_0.5,137,all,Biotechnology,864,775,668,597
+top_20,2017,under_0.5,137,all,Business Services,273,230,236,195
+top_20,2017,under_0.5,137,all,Coal Mining,7,5,6,5
+top_20,2017,under_0.5,137,all,Commercial,941,743,922,725
+top_20,2017,under_0.5,137,all,Commercial Banking,166,138,141,115
+top_20,2017,under_0.5,137,all,Computers,285,242,237,202
+top_20,2017,under_0.5,137,all,Construction,61,49,60,48
+top_20,2017,under_0.5,137,all,Electric Utilities,8,5,8,5
+top_20,2017,under_0.5,137,all,Energy Conservation,46,37,39,31
+top_20,2017,under_0.5,137,all,Environmental Services,47,41,42,36
+top_20,2017,under_0.5,137,all,Health Insurance,16,14,12,10
+top_20,2017,under_0.5,137,all,Hospitals and Physicians,84,65,80,62
+top_20,2017,under_0.5,137,all,Insurance,120,109,83,75
+top_20,2017,under_0.5,137,all,Investing,543,434,485,379
+top_20,2017,under_0.5,137,all,Investment Banking,25,23,21,19
+top_20,2017,under_0.5,137,all,Lodging and Conventions,50,37,50,37
+top_20,2017,under_0.5,137,all,Manufacturing,555,471,471,394
+top_20,2017,under_0.5,137,all,Oil and Gas,456,389,368,310
+top_20,2017,under_0.5,137,all,Other,4021,3450,3357,2847
+top_20,2017,under_0.5,137,all,Other Banking and Financial Services,299,254,231,188
+top_20,2017,under_0.5,137,all,Other Energy,351,296,278,229
+top_20,2017,under_0.5,137,all,Other Health Care,1233,1050,1051,884
+top_20,2017,under_0.5,137,all,Other Real Estate,715,572,704,562
+top_20,2017,under_0.5,137,all,Other Technology,4424,3790,3650,3100
+top_20,2017,under_0.5,137,all,Other Travel,26,23,24,21
+top_20,2017,under_0.5,137,all,Pharmaceuticals,343,299,292,251
+top_20,2017,under_0.5,137,all,REITS and Finance,688,554,667,536
+top_20,2017,under_0.5,137,all,Residential,668,529,660,521
+top_20,2017,under_0.5,137,all,Restaurants,290,236,270,217
+top_20,2017,under_0.5,137,all,Retailing,376,334,320,280
+top_20,2017,under_0.5,137,all,Telecommunications,196,166,155,132
+top_20,2017,under_0.5,137,all,Tourism and Travel Services,17,11,15,10
+top_20,2017,under_0.5,137,majority,Agriculture,89,72,89,72
+top_20,2017,under_0.5,137,majority,Airlines and Airports,7,7,7,7
+top_20,2017,under_0.5,137,majority,Biotechnology,466,377,466,377
+top_20,2017,under_0.5,137,majority,Business Services,197,154,197,154
+top_20,2017,under_0.5,137,majority,Coal Mining,4,2,4,2
+top_20,2017,under_0.5,137,majority,Commercial,909,711,909,711
+top_20,2017,under_0.5,137,majority,Commercial Banking,126,98,126,98
+top_20,2017,under_0.5,137,majority,Computers,183,140,183,140
+top_20,2017,under_0.5,137,majority,Construction,54,42,54,42
+top_20,2017,under_0.5,137,majority,Electric Utilities,4,1,4,1
+top_20,2017,under_0.5,137,majority,Energy Conservation,31,22,31,22
+top_20,2017,under_0.5,137,majority,Environmental Services,34,28,34,28
+top_20,2017,under_0.5,137,majority,Health Insurance,10,8,10,8
+top_20,2017,under_0.5,137,majority,Hospitals and Physicians,71,52,71,52
+top_20,2017,under_0.5,137,majority,Insurance,61,50,61,50
+top_20,2017,under_0.5,137,majority,Investing,463,354,463,354
+top_20,2017,under_0.5,137,majority,Investment Banking,16,14,16,14
+top_20,2017,under_0.5,137,majority,Lodging and Conventions,48,35,48,35
+top_20,2017,under_0.5,137,majority,Manufacturing,399,315,399,315
+top_20,2017,under_0.5,137,majority,Oil and Gas,327,260,327,260
+top_20,2017,under_0.5,137,majority,Other,2754,2183,2754,2183
+top_20,2017,under_0.5,137,majority,Other Banking and Financial Services,188,143,188,143
+top_20,2017,under_0.5,137,majority,Other Energy,236,181,236,181
+top_20,2017,under_0.5,137,majority,Other Health Care,840,657,840,657
+top_20,2017,under_0.5,137,majority,Other Real Estate,687,544,687,544
+top_20,2017,under_0.5,137,majority,Other Technology,2750,2116,2750,2116
+top_20,2017,under_0.5,137,majority,Other Travel,18,15,18,15
+top_20,2017,under_0.5,137,majority,Pharmaceuticals,233,189,233,189
+top_20,2017,under_0.5,137,majority,REITS and Finance,649,515,649,515
+top_20,2017,under_0.5,137,majority,Residential,653,514,653,514
+top_20,2017,under_0.5,137,majority,Restaurants,254,200,254,200
+top_20,2017,under_0.5,137,majority,Retailing,263,221,263,221
+top_20,2017,under_0.5,137,majority,Telecommunications,124,94,124,94
+top_20,2017,under_0.5,137,majority,Tourism and Travel Services,14,8,14,8
+top_20,2017,under_0.5,293,all,Agriculture,122,108,110,96
+top_20,2017,under_0.5,293,all,Airlines and Airports,7,6,7,6
+top_20,2017,under_0.5,293,all,Biotechnology,864,744,668,564
+top_20,2017,under_0.5,293,all,Business Services,273,230,236,196
+top_20,2017,under_0.5,293,all,Coal Mining,7,7,6,6
+top_20,2017,under_0.5,293,all,Commercial,941,751,922,736
+top_20,2017,under_0.5,293,all,Commercial Banking,166,144,141,120
+top_20,2017,under_0.5,293,all,Computers,285,240,237,195
+top_20,2017,under_0.5,293,all,Construction,61,47,60,46
+top_20,2017,under_0.5,293,all,Electric Utilities,8,8,8,8
+top_20,2017,under_0.5,293,all,Energy Conservation,46,41,39,35
+top_20,2017,under_0.5,293,all,Environmental Services,47,36,42,32
+top_20,2017,under_0.5,293,all,Health Insurance,16,15,12,11
+top_20,2017,under_0.5,293,all,Hospitals and Physicians,84,72,80,69
+top_20,2017,under_0.5,293,all,Insurance,120,106,83,72
+top_20,2017,under_0.5,293,all,Investing,543,429,485,372
+top_20,2017,under_0.5,293,all,Investment Banking,25,20,21,17
+top_20,2017,under_0.5,293,all,Lodging and Conventions,50,41,50,41
+top_20,2017,under_0.5,293,all,Manufacturing,555,472,471,397
+top_20,2017,under_0.5,293,all,Oil and Gas,456,391,368,311
+top_20,2017,under_0.5,293,all,Other,4021,3423,3357,2813
+top_20,2017,under_0.5,293,all,Other Banking and Financial Services,299,251,231,184
+top_20,2017,under_0.5,293,all,Other Energy,351,304,278,236
+top_20,2017,under_0.5,293,all,Other Health Care,1233,1048,1051,890
+top_20,2017,under_0.5,293,all,Other Real Estate,715,579,704,570
+top_20,2017,under_0.5,293,all,Other Technology,4424,3853,3650,3156
+top_20,2017,under_0.5,293,all,Other Travel,26,24,24,22
+top_20,2017,under_0.5,293,all,Pharmaceuticals,343,295,292,250
+top_20,2017,under_0.5,293,all,REITS and Finance,688,556,667,538
+top_20,2017,under_0.5,293,all,Residential,668,515,660,509
+top_20,2017,under_0.5,293,all,Restaurants,290,239,270,222
+top_20,2017,under_0.5,293,all,Retailing,376,313,320,260
+top_20,2017,under_0.5,293,all,Telecommunications,196,161,155,126
+top_20,2017,under_0.5,293,all,Tourism and Travel Services,17,14,15,12
+top_20,2017,under_0.5,293,majority,Agriculture,89,75,89,75
+top_20,2017,under_0.5,293,majority,Airlines and Airports,7,6,7,6
+top_20,2017,under_0.5,293,majority,Biotechnology,466,346,466,346
+top_20,2017,under_0.5,293,majority,Business Services,197,154,197,154
+top_20,2017,under_0.5,293,majority,Coal Mining,4,4,4,4
+top_20,2017,under_0.5,293,majority,Commercial,909,719,909,719
+top_20,2017,under_0.5,293,majority,Commercial Banking,126,104,126,104
+top_20,2017,under_0.5,293,majority,Computers,183,138,183,138
+top_20,2017,under_0.5,293,majority,Construction,54,40,54,40
+top_20,2017,under_0.5,293,majority,Electric Utilities,4,4,4,4
+top_20,2017,under_0.5,293,majority,Energy Conservation,31,26,31,26
+top_20,2017,under_0.5,293,majority,Environmental Services,34,23,34,23
+top_20,2017,under_0.5,293,majority,Health Insurance,10,9,10,9
+top_20,2017,under_0.5,293,majority,Hospitals and Physicians,71,59,71,59
+top_20,2017,under_0.5,293,majority,Insurance,61,47,61,47
+top_20,2017,under_0.5,293,majority,Investing,463,349,463,349
+top_20,2017,under_0.5,293,majority,Investment Banking,16,11,16,11
+top_20,2017,under_0.5,293,majority,Lodging and Conventions,48,39,48,39
+top_20,2017,under_0.5,293,majority,Manufacturing,399,316,399,316
+top_20,2017,under_0.5,293,majority,Oil and Gas,327,262,327,262
+top_20,2017,under_0.5,293,majority,Other,2754,2156,2754,2156
+top_20,2017,under_0.5,293,majority,Other Banking and Financial Services,188,140,188,140
+top_20,2017,under_0.5,293,majority,Other Energy,236,189,236,189
+top_20,2017,under_0.5,293,majority,Other Health Care,840,655,840,655
+top_20,2017,under_0.5,293,majority,Other Real Estate,687,551,687,551
+top_20,2017,under_0.5,293,majority,Other Technology,2750,2179,2750,2179
+top_20,2017,under_0.5,293,majority,Other Travel,18,16,18,16
+top_20,2017,under_0.5,293,majority,Pharmaceuticals,233,185,233,185
+top_20,2017,under_0.5,293,majority,REITS and Finance,649,517,649,517
+top_20,2017,under_0.5,293,majority,Residential,653,500,653,500
+top_20,2017,under_0.5,293,majority,Restaurants,254,203,254,203
+top_20,2017,under_0.5,293,majority,Retailing,263,200,263,200
+top_20,2017,under_0.5,293,majority,Telecommunications,124,89,124,89
+top_20,2017,under_0.5,293,majority,Tourism and Travel Services,14,11,14,11
+l1_selected,full_train,under_0.75,42,all,Agriculture,331,212,255,166
+l1_selected,full_train,under_0.75,42,all,Airlines and Airports,13,6,13,6
+l1_selected,full_train,under_0.75,42,all,Biotechnology,2274,1531,1446,994
+l1_selected,full_train,under_0.75,42,all,Business Services,646,412,502,309
+l1_selected,full_train,under_0.75,42,all,Coal Mining,21,14,17,11
+l1_selected,full_train,under_0.75,42,all,Commercial,2990,1490,2922,1451
+l1_selected,full_train,under_0.75,42,all,Commercial Banking,351,218,277,172
+l1_selected,full_train,under_0.75,42,all,Computers,653,444,475,322
+l1_selected,full_train,under_0.75,42,all,Construction,135,79,125,71
+l1_selected,full_train,under_0.75,42,all,Electric Utilities,28,16,24,12
+l1_selected,full_train,under_0.75,42,all,Energy Conservation,86,59,56,40
+l1_selected,full_train,under_0.75,42,all,Environmental Services,88,58,70,44
+l1_selected,full_train,under_0.75,42,all,Health Insurance,32,25,25,18
+l1_selected,full_train,under_0.75,42,all,Hospitals and Physicians,192,125,160,101
+l1_selected,full_train,under_0.75,42,all,Insurance,271,187,153,100
+l1_selected,full_train,under_0.75,42,all,Investing,1347,768,1154,604
+l1_selected,full_train,under_0.75,42,all,Investment Banking,58,39,38,24
+l1_selected,full_train,under_0.75,42,all,Lodging and Conventions,149,76,145,73
+l1_selected,full_train,under_0.75,42,all,Manufacturing,1235,763,929,545
+l1_selected,full_train,under_0.75,42,all,Oil and Gas,998,619,727,402
+l1_selected,full_train,under_0.75,42,all,Other,10158,6410,7503,4515
+l1_selected,full_train,under_0.75,42,all,Other Banking and Financial Services,738,462,520,292
+l1_selected,full_train,under_0.75,42,all,Other Energy,715,451,504,310
+l1_selected,full_train,under_0.75,42,all,Other Health Care,3251,2095,2297,1444
+l1_selected,full_train,under_0.75,42,all,Other Real Estate,2220,1105,2137,1058
+l1_selected,full_train,under_0.75,42,all,Other Technology,11750,7739,8120,5339
+l1_selected,full_train,under_0.75,42,all,Other Travel,82,55,65,41
+l1_selected,full_train,under_0.75,42,all,Pharmaceuticals,849,527,605,377
+l1_selected,full_train,under_0.75,42,all,REITS and Finance,1990,1006,1900,939
+l1_selected,full_train,under_0.75,42,all,Residential,2104,1024,2068,1001
+l1_selected,full_train,under_0.75,42,all,Restaurants,769,414,679,355
+l1_selected,full_train,under_0.75,42,all,Retailing,926,580,714,424
+l1_selected,full_train,under_0.75,42,all,Telecommunications,440,295,301,189
+l1_selected,full_train,under_0.75,42,all,Tourism and Travel Services,45,30,40,28
+l1_selected,full_train,under_0.75,42,majority,Agriculture,241,122,231,120
+l1_selected,full_train,under_0.75,42,majority,Airlines and Airports,13,6,13,6
+l1_selected,full_train,under_0.75,42,majority,Biotechnology,1345,602,1245,588
+l1_selected,full_train,under_0.75,42,majority,Business Services,463,229,447,224
+l1_selected,full_train,under_0.75,42,majority,Coal Mining,14,7,14,7
+l1_selected,full_train,under_0.75,42,majority,Commercial,2914,1414,2910,1412
+l1_selected,full_train,under_0.75,42,majority,Commercial Banking,269,136,261,134
+l1_selected,full_train,under_0.75,42,majority,Computers,435,226,415,220
+l1_selected,full_train,under_0.75,42,majority,Construction,120,64,120,64
+l1_selected,full_train,under_0.75,42,majority,Electric Utilities,21,9,21,9
+l1_selected,full_train,under_0.75,42,majority,Energy Conservation,57,30,53,29
+l1_selected,full_train,under_0.75,42,majority,Environmental Services,66,36,64,34
+l1_selected,full_train,under_0.75,42,majority,Health Insurance,21,14,21,14
+l1_selected,full_train,under_0.75,42,majority,Hospitals and Physicians,151,84,148,83
+l1_selected,full_train,under_0.75,42,majority,Insurance,150,66,139,64
+l1_selected,full_train,under_0.75,42,majority,Investing,1133,554,1121,552
+l1_selected,full_train,under_0.75,42,majority,Investment Banking,35,16,34,16
+l1_selected,full_train,under_0.75,42,majority,Lodging and Conventions,143,70,142,70
+l1_selected,full_train,under_0.75,42,majority,Manufacturing,884,412,855,400
+l1_selected,full_train,under_0.75,42,majority,Oil and Gas,712,333,699,328
+l1_selected,full_train,under_0.75,42,majority,Other,7004,3256,6775,3207
+l1_selected,full_train,under_0.75,42,majority,Other Banking and Financial Services,488,212,475,207
+l1_selected,full_train,under_0.75,42,majority,Other Energy,487,223,468,221
+l1_selected,full_train,under_0.75,42,majority,Other Health Care,2215,1059,2085,1027
+l1_selected,full_train,under_0.75,42,majority,Other Real Estate,2135,1020,2124,1015
+l1_selected,full_train,under_0.75,42,majority,Other Technology,7606,3595,7183,3508
+l1_selected,full_train,under_0.75,42,majority,Other Travel,58,31,57,30
+l1_selected,full_train,under_0.75,42,majority,Pharmaceuticals,570,248,541,243
+l1_selected,full_train,under_0.75,42,majority,REITS and Finance,1896,912,1891,910
+l1_selected,full_train,under_0.75,42,majority,Residential,2061,981,2058,980
+l1_selected,full_train,under_0.75,42,majority,Restaurants,669,314,658,311
+l1_selected,full_train,under_0.75,42,majority,Retailing,672,326,651,320
+l1_selected,full_train,under_0.75,42,majority,Telecommunications,279,134,273,134
+l1_selected,full_train,under_0.75,42,majority,Tourism and Travel Services,36,21,36,21

@@ -1,0 +1,3 @@
+model,reference,target_recall,intervention_precision,intervention_fp,intervention_fn,standard_threshold,standard_recall,standard_precision,standard_fpr,standard_fp,standard_fn,standard_tp,standard_tn
+top_20_rebalanced,top_20_tuned,0.32894492861116265,0.5656887755102041,1362,3619,0.446072906255722,0.32894492861116265,0.56768,0.0775634401194167,1351.0,3619.0,1774.0,16067.0
+l1_selected_rebalanced,l1_selected_tuned,0.7023919896161691,0.4217323535960811,5194,1605,0.3187738060951233,0.7023919896161691,0.42557016065610603,0.2935469055000574,5113.0,1605.0,3788.0,12305.0

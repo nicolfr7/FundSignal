@@ -1,0 +1,12 @@
+{
+  "seed": 42,
+  "repeat_seeds": [137, 293],
+  "fold_years": [2016, 2017],
+  "class_weights": [1.0, 1.25, 1.5, 2.0, 2.5, 3.0, 4.0],
+  "sampling_ratios": [0.5, 0.75, 1.0],
+  "near_tie_ap": 0.001,
+  "recall_targets": [0.3, 0.5, 0.7, 0.8, 0.9],
+  "precision_targets": [0.3, 0.4, 0.5, 0.6],
+  "cost_ratios": [1, 2, 5, 10],
+  "bootstrap_replicates": 300
+}

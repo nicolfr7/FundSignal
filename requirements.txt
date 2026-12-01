@@ -12,3 +12,4 @@ joblib==1.6.0
 xgboost==3.4.1
 shap==0.54.1
 optuna==5.1.0
+imbalanced-learn==0.14.2

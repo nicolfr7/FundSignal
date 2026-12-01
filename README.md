@@ -124,3 +124,21 @@ The fitted inference pipeline is stored at `payload["pipeline"]` in each tuned j
 - [Tuning report](reports/tuning/tuning_report.md)
 - [Before-and-after comparison](reports/tuning/tables/model_comparison.csv)
 - [Tuning notebook](notebooks/06_hyperparameter_tuning.ipynb)
+
+## Class imbalance optimization
+
+Run the fixed-parameter comparisons after generating the tuning artifacts.
+
+```powershell
+python -m pip install -r requirements.txt
+python class_imbalance.py
+python -m unittest discover -s tests -v
+```
+
+The script resumes compatible experiment checkpoints. Only internal training folds are resampled
+during candidate selection. Final intervention fits use the full 2013–2017 train after decisions
+are frozen. Model pipelines and aligned predictions are saved under `artifacts/imbalance/`.
+
+- [Imbalance report](reports/imbalance/imbalance_report.md)
+- [Matched operating points](reports/imbalance/tables/matched_operating_points.csv)
+- [Imbalance notebook](notebooks/07_class_imbalance.ipynb)
