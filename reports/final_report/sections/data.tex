@@ -1,0 +1,57 @@
+\section{Introduction and financial context}
+Private capital connects firms seeking funding with investors who must evaluate opportunities from incomplete disclosures. Equity issuances can finance operating growth, but subsequent offerings vary in timing, structure and purpose. An analyst working with an intake queue may therefore benefit from ranking filings by the likelihood of another observable financing notice. SEC Form D provides structured information on exempt offerings and a reproducible public basis for screening \cite{secdata,secform}.
+
+\textbf{Research question.} Can financial, structural and historical funding characteristics predict whether an issuer will report a new equity funding operation within the next 24 months? We operationalize this as a filing-level binary classification task. The endpoint is a subsequent eligible SEC notice as defined below. Stock returns, commercial success and progression to a named financing stage are outside this endpoint. The project combines financial interpretation of disclosures with data engineering, supervised learning and temporal evaluation, the three components needed to turn regulatory records into a defensible decision aid.
+
+The investigation asks whether nonlinear classifiers improve ranking over an additive model, whether a smaller feature set retains that signal, and whether the resulting scores can support a limited review budget. These questions require separate measurements of ranking, probability quality and the decisions made at fixed thresholds.
+
+\section{Dataset construction}
+\label{sec:data}
+\subsection{Archives, screening and unit of observation}
+The data pipeline reads 67 consecutive quarterly SEC releases from 2010 Q1 through 2026 Q3. The acquisition script merges structured submission, offering, issuer and related-person data, with related records aggregated before joining to a filing. It records quarterly file counts and origins. Accession identifies a filing; the primary Central Index Key (CIK) identifies an issuer; the primary CIK plus filing number identifies an offering for deduplication. Identity fields and the exact filing date support joining and auditing and are excluded from predictors.
+
+Eligible events are initial Form D notices with an equity flag, a positive reported amount sold, identifiable issuer and offering, and a valid first-sale date no later than filing. Fund groups and investment-fund flags, business combinations and sales still to occur are excluded. Offerings that also report other security types can enter through the equity condition. Real estate is retained in the main population. After sorting by filing date and accession, only the earliest eligible filing for each CIK--file-number pair is kept. Same-day multiple offerings remain in the event stream for history and outcomes, while days with multiple eligible filings for one CIK are excluded as prediction anchors. Consequently, a row is an eligible filing anchor, and several anchors can belong to one issuer or correspond to related economic activity.
+
+\subsection{Point-in-time history and exact target}
+Let $\mathcal{D}_c$ be the set of distinct dates of eligible events for issuer $c$ after offering deduplication. For a retained anchor $(c,t)$, define $d^+(c,t)=\min\{d\in\mathcal{D}_c:d>t\}$, with $\min\varnothing=+\infty$. The implemented label is
+\begin{equation}
+ Y_{c,t}=\mathbf{1}\{d^+(c,t)\leq t\oplus24\text{ calendar months}\},
+ \qquad t\oplus24\text{ months}\leq C .
+ \label{eq:target}
+\end{equation}
+Here $C$ is the conservative observation end. The lower bound is strict and the horizon endpoint is inclusive. Calendar month arithmetic preserves dates where possible and handles month ends. The anchor must also be at least three years after the start of archive coverage. Follow-up completeness makes an observed negative an absence of an eligible future filing in the window. An unreported or separately reported financing can still have occurred.
+
+History uses only dates $d<t$. Cumulative counts and reported amounts exclude all same-day filings. The most recent daily aggregate provides a previous single-offering amount only if one event occurred on that day. Earlier reported amounts describe initial filings and can differ from final proceeds. These choices separate features known at the anchor from the future search in Equation~\ref{eq:target}. The 2010 warm-up reduces left truncation, although activity before coverage or outside this source remains unobserved.
+
+\begin{table}[!htbp]\centering
+\caption{Full modelling corpus and column inventory. These are aggregate construction totals.}
+\label{tab:corpus}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Corpus & Filings & Unique CIKs & Positive & Negative\\\midrule
+All eligible anchors &121,302&86,137&28,213&93,089\\
+\midrule
+Column inventory & Total & Candidates & Reference & Target\\
+ &49&44&4&1\\\bottomrule
+\end{tabular}
+\end{table}
+
+The builder checks continuous archive quarters, source counts, accession uniqueness and dates. The evaluation verifies the source digest, checks a 24-month follow-up for all 7,006 test anchors, and replays the seven history variables from raw filings, including quarter-truncated runs. The latest anchor was 27 September 2024, maturing 27 September 2026. The conservative cutoff was 29 September 2026. The dataset appendix lists the 49 published columns.
+
+\section{Exploratory evidence}
+The corpus prevalence is 23.26\%, while the training and development validation prevalences are 26.23\% and 23.64\%. Under this imbalance, accuracy can remain high even when a classifier flags no positive filings. Development-only supervised summaries reveal variation by company structure, industry and funding history. Strong associations are visible for reported past funding and recency (Figure~\ref{fig:historyeda}). Figure~\ref{fig:balance} shows the development class distribution. Across the development sample, binned follow-up rates range from 25.6\% for the displayed long-recency bin (1,168--4,276 days) to 65.1\% for the shortest bin (1--84 days). This is a comparison of observed groups with potentially different issuer mixes.
+
+Amounts and investor counts are right-tailed. Ratios inherit extremes from small denominators and inconsistent reporting. Missing historical recency or averages often reflects lack of observed earlier filings, whereas a missing offering amount can reflect an indefinite or unavailable declaration. A separate missingness representation preserves these distinctions. Entity type, sector, jurisdiction and reported revenue categories have uneven frequencies. In development, Pearson correlation for sales commission and commission share is approximately 0.999 and Spearman correlation for nonaccredited investor count and its share is approximately 0.999. Such correlations identify redundancy but do not establish that one variable can always replace another. These findings motivated logarithms for skewed amounts, conservative category pooling, explicit history flags and a direct no-history ablation. Nonlinear trees provide a complementary test of binned patterns and interactions suggested by the exploratory plots.
+
+\begin{figure}[!htbp]\centering
+\begin{minipage}[t]{.49\linewidth}\centering
+\includegraphics[width=\linewidth]{history_eda.png}
+\caption{Development follow-up frequency by previously observed round count. Issuer mix varies across bins.}
+\label{fig:historyeda}
+\end{minipage}\hfill
+\begin{minipage}[t]{.47\linewidth}\centering
+\includegraphics[width=\linewidth]{class_balance.png}
+\caption{Filing counts by outcome and development year.}
+\label{fig:balance}
+\end{minipage}
+\end{figure}
+

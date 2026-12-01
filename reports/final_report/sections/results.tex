@@ -1,0 +1,54 @@
+\section{Final temporal test}
+\label{sec:final}
+The reserved cohort consists of 7,006 filings by 6,719 distinct issuers. Its 1,346 positives and 5,660 negatives correspond to 19.21\% prevalence and 4.21 negatives per positive. All five models score the same aligned observations. Figures~\ref{fig:pr} and~\ref{fig:roc} show the resulting discrimination. The primary L1 and compact Top-20 roles were fixed in the manifest. The test results in Table~\ref{tab:test} are evaluated once under the frozen protocol and can be replayed from its locked score file.
+
+\begin{table}[!htbp]\centering
+\caption{Final ranking and probability metrics, January--September 2024. Higher AP and ROC-AUC are preferable. Lower Brier and log loss are preferable.}
+\label{tab:test}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Frozen model & AP & ROC-AUC & Brier & Log loss\\\midrule
+Dummy Prior & .19212 & .50000 & .16013 & .50287\\
+Logistic, Full Standard & .51522 & .79137 & .12422 & .39346\\
+XGBoost Full, without year & .54208 & .81318 & .12327 & .38506\\
+XGBoost L1, primary & .54212 & .81320 & .12339 & .38547\\
+XGBoost Top-20, compact & .54267 & .81420 & .12332 & .38651\\
+\bottomrule\end{tabular}
+\end{table}
+
+\fig{pr.png}{Reserved-test precision--recall curves. The horizontal baseline denotes the 19.21\% cohort prevalence. The legend reports step-weighted AP.}{fig:pr}{0.82}
+\fig{roc.png}{Reserved-test receiver operating characteristic curves. The diagonal is the random-ranking reference.}{fig:roc}{0.82}
+
+\subsection{Frozen decisions and change across periods}
+At 0.5, L1 flags fewer cases and achieves higher precision than under its F1 rule. The primary threshold gives 36.23\% precision, 73.48\% recall and F1 of 0.48528. It yields 989 true positives, 3,919 true negatives, 1,741 false positives and 357 false negatives. The 2,730 alerts are 39.0\% of the test queue. The two secondary rules reach 69.17\% (L1) and 70.58\% (Top-20) recall. Threshold choice therefore changes the queue substantially while leaving AP fixed. The compact model recovers more positive filings at its own F1 threshold, together with more false positives. Figure~\ref{fig:conf} and Appendix~\ref{app:results} report the operating rules.
+
+\begin{table}[!htbp]\centering
+\caption{The primary model on validation and test. Classification metrics use the unchanged F1 threshold.}
+\label{tab:valtest}
+\begin{tabular}{@{}lrrr@{}}\toprule
+Metric & Validation 2020--2021 & Test 2024 & Difference\\\midrule
+Prevalence & .23642 & .19212 & $-.04430$\\
+Average precision & .53215 & .54212 & $+.00998$\\
+ROC-AUC & .79178 & .81320 & $+.02142$\\
+Brier score & .14448 & .12339 & $-.02109$\\
+Log loss & .43500 & .38547 & $-.04953$\\
+Precision & .4165 & .3623 & $-.0542$\\
+Recall & .7419 & .7348 & $-.0071$\\
+$F_1$ & .5335 & .4853 & $-.0482$\\
+\bottomrule\end{tabular}
+\end{table}
+
+Figure~\ref{fig:valtest} compares both periods. A ranking can improve while a fixed cutoff becomes less productive. For prevalence $\pi$, precision is
+\[
+  \frac{\pi\,\mathrm{TPR}}{\pi\,\mathrm{TPR}+(1-\pi)\,\mathrm{FPR}}.
+\]
+At a given TPR and FPR, a lower $\pi$ reduces precision. Here recall remains close to validation, the false-positive burden remains substantial, and L1 overstates the cohort event rate. The higher ROC-AUC and AP describe separation across cutoffs. The lower precision and F1 describe a particular decision boundary. The observed drop in Brier also occurs for the constant baseline, so a lower absolute Brier should be interpreted alongside calibration and prevalence.
+
+\fig{confusion.png}{Observed versus predicted classes for all final thresholds. The entries are filing counts on the same test cohort.}{fig:conf}{0.75}
+
+\subsection{Paired uncertainty and temporal heterogeneity}
+We draw 1,000 bootstrap replications of CIKs with replacement and carry each sampled issuer's filings together. Both models in a contrast receive the same cluster draws, and the fitted models and thresholds stay fixed. L1 AP has a percentile 95\% interval of $[0.50578,0.57535]$. The L1 improvement over logistic AP is $+0.02691$ with interval $[+0.01313,+0.04097]$. L1 minus Top-20 is $-0.00055$ with interval $[-0.00573,+0.00507]$. The data support an AP advantage over logistic regression. The compact and full boosted contrasts leave performance ordering uncertain. No equivalence margin was tested.
+
+Issuer clustering handles observed dependence within CIK, conditional on the fitted models and this calendar window. The procedure does not propagate model selection or refitting uncertainty and cannot represent common calendar shocks with only three quarters. The reported intervals are unadjusted for multiple comparisons. L1 quarterly APs are 0.5642, 0.5268 and 0.5396. The April--June cohort has the weakest of the three results. The short evaluation period limits inference about the stability of this pattern. Additional metrics and contrasts appear in Appendix~\ref{app:results}.
+
+\fig{validation_test.png}{Performance on development validation and the later 2024 reserve for the same fitted models. The 2024 evaluation is retrospective.}{fig:valtest}{0.83}
+

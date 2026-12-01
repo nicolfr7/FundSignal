@@ -1,0 +1,44 @@
+\section{Development experiments}
+\subsection{Baseline comparison}
+Table~\ref{tab:dev} reports the same 22,811 validation filings. The stand-alone balanced tree recovers many positives at 0.5 but has weaker ranking than logistic regression. The balanced forest improves on that tree in AP. The Full standard XGBoost configuration with filing year is the best primary advanced model by AP at that stage. Its no-year sensitivity counterpart reaches 0.5326 and becomes the Full reference for later comparisons. The two values describe distinct configurations.
+
+\begin{table}[!htbp]\centering
+\caption{Selected common-cohort development results from the baseline and advanced-model stages. All thresholds are 0.5.}
+\label{tab:dev}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Model and setting & AP & ROC-AUC & Brier & $F_1$\\\midrule
+Dummy Prior & .2364 & .5000 & .1812 & .0000\\
+Logistic, Full Standard & .5060 & .7775 & .1484 & .3116\\
+Logistic, No-history Standard & .4233 & .7389 & .1573 & .1616\\
+Decision Tree, Full Balanced & .4908 & .7720 & .1930 & .5197\\
+Random Forest, Full Balanced & .5212 & .7866 & .1868 & .5249\\
+XGBoost, Full Standard with year & .5302 & .7904 & .1446 & .3514\\
+XGBoost, Full Standard without year & .5326 & .7911 & .1445 & .3654\\\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Feature selection}
+\label{sec:select}
+The assessment combines relevance and redundancy filters, embedded methods, model-based importance and subset evaluation. Filters include variance and dominant-share checks, association statistics, correlations and mutual information. Discrete and observed-value MI estimates have different biases, and published associations are descriptive under issuer dependence. Embedded L1 logistic regression can shrink an encoded coefficient to zero. Selected coefficients are converted back to source groups, keeping their full eligible representation. Native XGBoost gain and grouped permutation quantify different properties: split contribution and sensitivity after permuting a group's linked columns. Grouped SHAP describes how features contribute to model scores. Held-out permutation and SHAP diagnostics describe stability. The ranking fed to a fold-local recipe uses only that fold's fitting data.
+
+Figure~\ref{fig:selection} shows the performance of several subset sizes. Top-$K$ comparison acts as a wrapper over ranked subsets, testing whether a smaller design retains chronological AP. The no-year Full reference uses 40 groups. L1 retains 39 on the full training window and Top-20 retains 20. The shortlist reflects ranking, stability and compactness evidence. Group counts can differ across folds as training-derived recipes change. The No-history ablation achieves mean internal AP 0.4502 versus 0.5340 for the L1 recipe under the feature-selection procedure. The analogous standard logistic comparison on main validation falls from 0.5060 to 0.4233. The agreement across these distinct comparisons supports the predictive role of history. Differences in issuer mix and observation remain relevant when interpreting the ablation.
+
+\fig{selection.png}{Subset performance across the two eligible feature-selection folds. AP is compared for recipes built locally within each fold.}{fig:selection}{0.82}
+
+\subsection{Hyperparameter search}
+Separate seeded Optuna TPE studies ran 40 trials per recipe, for 80 trials across L1 and Top-20 \cite{optuna}. A trial uses both internal folds and a consistent fold-specific preprocessing design. The search covers tree count, depth, learning rate, minimum child weight, row and column sampling, split penalty and L1/L2 penalties. Its primary criterion is mean fold AP. Candidates within 0.001 AP of the best are ordered by fold AP dispersion, Brier score, total leaves, fit time and trial number. Selected parameters are reapplied to the full 2013--2017 training window. The accepted configurations are in Table~\ref{tab:params}.
+
+For L1, main-validation AP goes from 0.5314 to 0.5321 and the train--validation AP gap from 0.1147 to 0.0778. For Top-20, AP goes from 0.5289 to 0.5296 and the gap from 0.1112 to 0.0547. Figure~\ref{fig:tuning} shows the before-and-after comparison. The principal effect is reduced complexity and a smaller apparent fit gap. The AP changes are small and uncertain in main validation. Two overlapping training windows provide limited information about tuning stability.
+
+\fig{tuning.png}{Main-validation comparison before and after tuning. Distinguish the negligible AP movement from the reduction in the train--validation gap described in the text.}{fig:tuning}{0.79}
+
+\subsection{Class imbalance and operating points}
+The interventions change positive-class loss weight, duplicate observed positives through random oversampling or discard some negatives through random undersampling. Sampling and weighting occur inside the eligible fitting window. Synthetic interpolation such as SMOTE \cite{smote} was left outside the experiment because interpolation can produce implausible combinations of amounts, dates and applicability flags. SMOTENC addresses mixed categorical and continuous measurements but still lacks the joint accounting and point-in-time constraints of this design.
+
+At threshold 0.5 the selected undersampled L1 raises recall from 25.77\% to 70.24\% but reduces precision from 60.94\% to 42.17\%. L1 validation AP moves from 0.5321 to 0.5297 and Brier from 0.1445 to 0.1698. The selected Top-20 weighting raises recall from 23.42\% to 32.89\% with essentially flat AP. At common recall of 70.02\%, L1 standard has 42.66\% precision versus 42.30\% under undersampling, with 75 more false positives for the intervention. Top-20 standard has 42.28\% versus 42.22\% with weighting. These comparisons show how a standard score and a lower cutoff can recover recall without the probability penalty of resampling. The final candidates retain standard class weighting.
+
+\subsection{Calibration and frozen thresholds}
+Out-of-fold scores from 2016 and 2017 fit Platt scaling and isotonic regression \cite{calibration}. Platt estimates a logistic mapping on log-odds; isotonic estimates a nondecreasing step function and can create tied scores. The methods are checked on 2020--2021 against original scores. A reliability diagram compares mean score and observed frequency by bin. Expected calibration error (ECE) averages their absolute gap with weights proportional to bin occupancy. It depends on binning and sample size.
+
+Platt improves Brier from approximately 0.1445 to 0.1442 for L1 and 0.1447 to 0.1445 for Top-20. Both changes are below the prespecified practical gain of 0.0005. Isotonic yields worse log loss and loses ranking resolution. The candidates retain their original probabilities. The primary cutoffs maximizing development F1 were \code{0.3027580380439758} for L1 and \code{0.2911867201328277} for Top-20. The reference is 0.5 and secondary rules target recall near 70\% on development. F1 provides a reproducible precision--recall trade-off when monetary costs are unavailable. It does not encode the financial value of reviewed or missed cases. Threshold selection and the probability mapping decision were completed before the test outcomes were joined.
+

@@ -1,0 +1,56 @@
+\begingroup\small
+\begin{longtable}{@{}p{0.36\linewidth}p{0.12\linewidth}p{0.46\linewidth}@{}}
+\caption{Complete published dataset dictionary in source-column order.}\label{tab:dictionary}\\
+\toprule Field & Role & Definition\\\midrule\endfirsthead
+\toprule Field & Role & Definition\\\midrule\endhead
+\bottomrule\endfoot
+\texttt{accession\_number} & reference & Accession identifier of the initial notice.\\
+\texttt{cik} & reference & Primary issuer Central Index Key.\\
+\texttt{file\_number} & reference & SEC offering file number.\\
+\texttt{filing\_date} & reference & Calendar date of the current notice.\\
+\texttt{industry} & candidate & Reported industry group.\\
+\texttt{entity\_type} & candidate & Reported legal entity type.\\
+\texttt{state\_or\_country} & candidate & Reported state or country of the primary issuer.\\
+\texttt{incorporation\_jurisdiction} & candidate & Reported jurisdiction of incorporation.\\
+\texttt{incorporation\_age\_category} & candidate & Reported incorporation time-span category.\\
+\texttt{revenue\_range} & candidate & Reported revenue range.\\
+\texttt{offering\_amount} & candidate & Reported total amount offered, if available.\\
+\texttt{amount\_sold} & candidate & Reported amount sold at filing.\\
+\texttt{amount\_remaining} & candidate & Reported amount remaining to sell.\\
+\texttt{minimum\_investment} & candidate & Minimum investment accepted.\\
+\texttt{investor\_count} & candidate & Number of investors already participating.\\
+\texttt{nonaccredited\_investor\_count} & candidate & Number of nonaccredited investors already participating.\\
+\texttt{sales\_commission} & candidate & Reported sales commission amount.\\
+\texttt{finders\_fee} & candidate & Reported finders' fee amount.\\
+\texttt{proceeds\_for\_related\_persons} & candidate & Reported proceeds for related persons.\\
+\texttt{related\_person\_count} & candidate & Count of listed related persons.\\
+\texttt{executive\_count} & candidate & Count of related persons marked as executive officers.\\
+\texttt{director\_count} & candidate & Count of related persons marked as directors.\\
+\texttt{promoter\_count} & candidate & Count of related persons marked as promoters.\\
+\texttt{issuer\_count} & candidate & Number of issuers listed.\\
+\texttt{offering\_over\_one\_year} & candidate & Indicator for offering expected to last more than one year.\\
+\texttt{has\_nonaccredited\_investors} & candidate & Reported nonaccredited-investor indicator, including intended sales.\\
+\texttt{includes\_debt} & candidate & Offering includes debt.\\
+\texttt{includes\_options} & candidate & Offering includes options or similar acquisition rights.\\
+\texttt{includes\_acquirable\_securities} & candidate & Offering includes securities to be acquired upon exercise.\\
+\texttt{includes\_other\_securities} & candidate & Offering includes another type of security.\\
+\texttt{filing\_year} & candidate & Year of current filing.\\
+\texttt{filing\_month} & candidate & Month of current filing.\\
+\texttt{company\_age} & candidate & Filing year less reported incorporation year for valid ages.\\
+\texttt{days\_from\_first\_sale\_to\_filing} & candidate & Days between first sale and filing.\\
+\texttt{offering\_amount\_unavailable} & candidate & Indicator of unavailable offering amount.\\
+\texttt{funding\_completion\_rate} & candidate & Amount sold divided by offering amount.\\
+\texttt{average\_investment} & candidate & Amount sold divided by investor count.\\
+\texttt{nonaccredited\_investor\_share} & candidate & Nonaccredited investor count divided by investor count.\\
+\texttt{commission\_share} & candidate & Sales commission divided by amount sold.\\
+\texttt{log\_amount\_sold} & candidate & Natural logarithm of one plus amount sold.\\
+\texttt{log\_offering\_amount} & candidate & Natural logarithm of one plus offering amount.\\
+\texttt{previous\_round\_count} & candidate & Number of eligible offerings filed on earlier issuer-days.\\
+\texttt{previous\_reported\_funding} & candidate & Total amount sold across eligible earlier offerings.\\
+\texttt{previous\_average\_round\_amount} & candidate & Earlier reported amounts divided by earlier offering count.\\
+\texttt{days\_since\_last\_round} & candidate & Days between the anchor and most recent eligible earlier day.\\
+\texttt{days\_since\_first\_observed\_round} & candidate & Days since the first observed eligible issuer-day.\\
+\texttt{previous\_single\_round\_amount} & candidate & Amount from the latest earlier issuer-day if exactly one event occurred.\\
+\texttt{funding\_growth\_rate} & candidate & Current amount sold divided by the last unambiguous single amount, minus one.\\
+\texttt{target\_24m} & target & Indicator of a subsequent eligible issuer-day within 24 calendar months.\\
+\end{longtable}\endgroup

@@ -1,0 +1,111 @@
+\section{Dataset implementation and complete dictionary}
+\label{app:data}
+The acquisition script \code{prepare_sec_form_d.py} merges the filings and records an archive manifest. The dataset builder \code{build_ml_dataset.py} parses dates, normalizes CIKs, applies the eligibility and deduplication rules, aggregates strictly earlier CIK-days and builds the target in Equation~\ref{eq:target}. The raw archives support histories even when their filings are in a purge. Published ratios use valid positive denominators. Later preprocessing distinguishes structural absence from unknown inputs. Monetary fields are reported amounts. Supplementary preprocessing indicators are engineered downstream and therefore excluded from the 49-column dictionary.
+
+\input{appendices/feature_dictionary}
+
+\section{Temporal folds and frozen model recipes}
+\label{app:models}
+\begin{table}[!htbp]\centering
+\caption{Internal chronological folds used for feature selection, tuning and out-of-fold calibration. Counts cover filing anchors.}
+\label{tab:folds}
+\begin{tabular}{@{}lllll@{}}\toprule
+Fold & Fitting years & Purge years & Evaluation & Last fit label deadline\\\midrule
+2016 & 2013 (8,661) & 2014--15 (19,362) & 2016 (9,588) & 2015-12-31\\
+2017 & 2013--14 (18,323) & 2015--16 (19,288) & 2017 (10,324) & 2016-12-31\\\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!htbp]\centering
+\caption{Frozen tuning parameters and search bounds. The table rounds continuous values for display. The manifest contains the exact values.}
+\label{tab:params}
+\begin{tabular}{@{}lrrl@{}}\toprule
+Parameter & L1 & Top-20 & Search space\\\midrule
+Number of trees &179&160&100--800, integer\\
+Maximum depth &7&6&2--7, integer\\
+Learning rate &.088737&.028945&.01--.20, logarithmic\\
+Minimum child weight &11.192566&15.415834&1--30\\
+Row subsample &.853803&.690794&.50--1\\
+Column subsample &.899802&.907824&.50--1\\
+Split penalty &3.227809&3.825695&0--5\\
+L1 weight penalty &4.145996&3.447203&0--10\\
+L2 weight penalty &5.609503&.136101&.1--30, logarithmic\\\midrule
+Source groups &39&20&training-derived recipes\\
+Encoded columns &246&205&frozen preprocessing\\
+Leaves &2,514&3,651&observed fitted complexity\\
+Artifact bytes &95,149&127,099&saved bundle size\\\bottomrule
+\end{tabular}
+\end{table}
+Both configurations use the binary logistic objective, histogram tree method, training log-loss evaluation, unit positive-class weight and original probabilities. The name L1 refers to the source-selection recipe. Both tuned boosted models separately have tree weight penalties. The manifest lists groups, parameters, model digests and exact thresholds. Top-20 has fewer inputs and trees while containing more leaves and a larger saved bundle.
+
+\section{Extended results and statistical intervals}
+\label{app:results}
+\begin{table}[!htbp]\centering\small
+\caption{Frozen decision rules on 2024. The thresholds are rounded here. Precision for Dummy Prior is undefined because no positive predictions are issued.}
+\label{tab:operating}
+\begin{tabular}{@{}llrrrrrrr@{}}\toprule
+Model & Cutoff & Precision & Recall & $F_1$ & TP & TN & FP & FN\\\midrule
+L1 &.500000&.6631&.3217&.4332&433&5,440&220&913\\
+L1 &.302758&.3623&.7348&.4853&989&3,919&1,741&357\\
+L1 &.319889&.3768&.6917&.4878&931&4,120&1,540&415\\
+Top-20 &.500000&.6787&.3076&.4233&414&5,464&196&932\\
+Top-20 &.291187&.3510&.7831&.4847&1,054&3,711&1,949&292\\
+Top-20 &.323235&.3780&.7058&.4924&950&4,097&1,563&396\\
+Full XGBoost &.500000&.6600&.3172&.4285&427&5,440&220&919\\
+Logistic &.500000&.7063&.2162&.3311&291&5,539&121&1,055\\
+Dummy &.500000&--&.0000&.0000&0&5,660&0&1,346\\
+\bottomrule\end{tabular}
+\end{table}
+
+\begin{table}[!htbp]\centering
+\caption{Primary L1 point estimates and 95\% issuer-cluster percentile intervals. Precision, recall and F1 use the primary cutoff.}
+\label{tab:ci}
+\begin{tabular}{@{}lrrr@{}}\toprule
+Metric & Estimate & Lower & Upper\\\midrule
+AP &.54212&.50578&.57535\\
+ROC-AUC &.81320&.79949&.82555\\
+Brier &.12339&.11933&.12778\\
+Log loss &.38547&.37450&.39728\\
+Precision &.36227&.34336&.38284\\
+Recall &.73477&.70839&.75844\\
+F1 &.48528&.46414&.50572\\\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!htbp]\centering
+\caption{Paired AP differences and 95\% issuer-cluster percentile intervals.}
+\label{tab:contrasts}
+\begin{tabular}{@{}lrrr@{}}\toprule
+Contrast & Difference & Lower & Upper\\\midrule
+L1 less Dummy Prior &+.35000&+.31868&+.37930\\
+L1 less Logistic &+.02691&+.01313&+.04097\\
+L1 less Full XGBoost &+.00004&-.00719&+.00705\\
+L1 less Top-20 &-.00055&-.00573&+.00507\\
+Top-20 less Logistic &+.02745&+.01403&+.04156\\\bottomrule
+\end{tabular}
+\end{table}
+
+\fig{grouped_shap.png}{Leading grouped TreeSHAP importance on the 2020--2021 development validation cohort. Absolute contribution is measured in raw margin units.}{fig:groups}{0.83}
+\fig{subgroup.png}{L1 ranking by 2024 subgroup. The dot shows subgroup prevalence and the bar shows AP. Groups with insufficient support are excluded from the plot.}{fig:subgroup}{0.77}
+
+\clearpage
+\section{Reproducibility and contributions}
+\label{app:repro}
+The final evaluation was versioned in commit \code{a90959a}. Its lock records \code{ebba5b5} as the pre-evaluation reference. The L1 and Top-20 decision manifest dates to 1 December 2026. The lock binds the two manifests, review protocol, individual score file, archived source and fitted artifacts through SHA-256. It predates the individual outcome join. A replay in the original environment reproduced all 41 public evaluation outputs byte-for-byte. The existing suite reports 55 tests covering preprocessing, baselines, advanced models, selection, tuning, class imbalance, calibration, explainability and final evaluation. The final-evaluation tests include score alignment, temporal maturity, hash tampering, bootstrap determinism, confusion and review-cost arithmetic, and grouped attribution reconstruction.
+
+From a clone, aggregate CSVs and figures support auditing and the academic PDF can be rebuilt using the LaTeX sources alone. Full reevaluation requires the ignored SEC source, fitted model bundles and private prediction lock identified in the project README. In the archived environment run \code{python final_evaluation.py evaluate} to use the lock. The initial \code{prepare} phase is documented for provenance and is intentionally bound to its recorded reference commit. A fresh acquisition or refit is a separate reconstruction path that may require the original archive snapshot and software hashes. No clean-clone end-to-end rerun was performed during report preparation.
+
+\textbf{Individual contributions.} [Team members to confirm names and contribution statements.] The repository does not establish an individual attribution of tasks suitable for assessment. Git author accounts alone do not establish authorship of research, writing or analysis.
+
+
+\begin{table}[!htbp]\centering
+\caption{Coverage of the four LAB 4 assessment milestones. Weights follow the course handout.}
+\label{tab:milestones}
+\begin{tabularx}{\linewidth}{@{}p{0.31\linewidth}rX@{}}\toprule
+Milestone & Weight & Evidence in the project\\\midrule
+Project definition and dataset selection & 15\% & Financial question, inclusion rules, 24-month outcome and corpus documentation.\\
+Data preparation and baseline & 25\% & Source reconciliation, leakage audit, point-in-time encodings and statistical baselines.\\
+Model development and experiments & 30\% & Purged folds, tree comparisons, feature selection, tuning and robustness checks.\\
+Final report and presentation & 30\% & Frozen evaluation, clustered uncertainty, attribution, financial interpretation and limitations.\\
+\bottomrule\end{tabularx}
+\end{table}

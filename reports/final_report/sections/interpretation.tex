@@ -1,0 +1,53 @@
+\section{Explainable artificial intelligence}
+TreeSHAP decomposes a model's raw log-odds margin into a base value $\phi_0$ and encoded-column contributions $\phi_j(x)$ \cite{shap,treeshap}. The project calculates tree-path-dependent attributions on the same dense matrix as inference. For a source group $G$, the contribution is $\phi_G(x)=\sum_{j\in G}\phi_j(x)$ and its global importance is the mean of $|\phi_G(x)|$. Summing before taking absolute values allows cancellation within one encoded source. Applying the sigmoid to the reconstructed raw margin reproduced the frozen probabilities within the numerical audit tolerance on all 7,006 test filings.
+
+Entity type and industry are the leading L1 groups in development validation, followed by previous reported funding, director count, previous round count, previous average round amount and days since last round. Similar source groups recur in Top-20. The two largest aggregate blocks are company and sector and historical funding. Their L1 shares of grouped absolute attribution in validation are 39.59\% and 32.76\%. In the reserve they are 38.58\% and 33.40\%. Figure~\ref{fig:blocks} compares these magnitudes. Their order holds in both models, and the complete block ranking has Spearman correlation 1.00 across periods. Source-group rank correlations are 0.9981 for L1 and 0.9965 for Top-20. Shares describe relative attribution magnitude, not explained variance.
+
+\fig{shap_blocks.png}{Relative attribution magnitudes by financial block on development validation and the reserved test. The two leading blocks retain their ordering.}{fig:blocks}{0.92}
+
+Binned validation attributions (Figure~\ref{fig:shaphistory}) show nonlinear effects in the fitted score. In L1, prior reported funding has mean contribution of about $-0.25$ log-odds at zero history and approximately $+0.27$ over several positive-amount bands. The highest displayed amount band reaches approximately $+0.37$. For round count, the contribution is about $-0.10$ at zero, $+0.09$ at three and $+0.88$ at six or more. Recency contributes about $+0.32$ for 1--113 days since the previous round and $-0.38$ in the longest displayed delay bin. Dependence plots summarize different observations at different values; correlated inputs and sample composition can drive part of the pattern. A small interaction diagnostic also ranked prior reported funding with entity type among the strongest L1 pairs. These patterns describe model behavior under the attribution assumptions and do not identify causal financing effects.
+
+\fig{shap_history.png}{Validation TreeSHAP dependence for historical funding features. Lines and bands summarize binned contributions in raw log-odds and exclude unsupported bins.}{fig:shaphistory}{0.83}
+
+\section{Financial screening application}
+An illustrative workflow is to score incoming eligible notices, prioritize a capacity-limited list, group repeated issuer filings for review, and inspect details before analyst action. An analyst could use the score as one ordering input and review issuer identity, prior available records and the details of the current offering. This retrospective exercise ranks all test filings together. A prospective queue would have to enforce time-local capacity and define how to handle repeated issuers, delayed data and pending 24-month outcomes.
+
+\begin{table}[!htbp]\centering
+\caption{Primary-model review capacity in the 2024 cohort. Review counts use the ceiling of the capacity fraction times 7,006. Ties are broken by accession.}
+\label{tab:capacity}
+\begin{tabular}{@{}rrrrrrr@{}}\toprule
+Budget & Filings & CIKs & Positive & Precision & Recall & Lift\\\midrule
+1\% & 71 & 36 & 63 & 88.73\% & 4.68\% & 4.62\\
+5\% & 351 & 249 & 266 & 75.78\% & 19.76\% & 3.94\\
+10\% & 701 & 562 & 455 & 64.91\% & 33.80\% & 3.38\\
+20\% & 1,402 & 1,230 & 684 & 48.79\% & 50.82\% & 2.54\\
+30\% & 2,102 & 1,909 & 851 & 40.49\% & 63.22\% & 2.11\\
+\bottomrule\end{tabular}
+\end{table}
+
+At a 10\% budget, 701 filings from 562 distinct issuers include 455 positive anchors, one third of all positives. The result is a filing-level concentration measure. The 455 positives can contain repeated issuers and need not represent distinct future financings. Wider review has diminishing precision, as shown in Figure~\ref{fig:capacity}. Cohort prevalence is the reference for lift, so lift comparisons across periods should also report precision and recall.
+
+\fig{capacity.png}{Review-capacity trade-offs on the 2024 cohort. Test gains, lift and precision are compared across models. The recall panel also shows validation curves for the two candidates.}{fig:capacity}{0.88}
+
+The cost analysis assigns false positives one unit and false negatives 1, 2, 5 or 10 units. Under constant costs and sufficiently calibrated probabilities the theoretical cutoff is $1/(1+c_{\mathrm{FN}})$. For the ratio 5 scenario, L1 costs 0.5033 units per filing under its F1 rule and 0.4697 under the theoretical $1/6$ cutoff, compared with 0.9606 for all-negative and 0.8079 for all-positive. Rule comparisons depend on the assumed ratio. The scenarios measure hypothetical losses, and no actual profit, investment return or deployment cost was observed.
+
+\section{Critical discussion}
+\subsection{Coverage and observation bias}
+The model conditions on initial, eligible Form D filings. Issuers financing under other regimes, filings omitted or delayed, and financing activity outside coverage can all be absent. The fund and transaction exclusions narrow the inference population. Form D is a regulatory notice, with reporting conventions and amendments that can change disclosed values. Earliest-filing deduplication controls repeated notices for the same CIK and file number but cannot resolve one economic operation spread across distinct file numbers. A negative anchor means no eligible event was observed in the following 24 calendar months. Alternatives such as no financing, financing through another route and filing omissions are observationally indistinguishable.
+
+\subsection{Issuer overlap, calibration and shifts}
+L1 recall is 85.50\% with observable earlier funding and 51.06\% without it. About 64.4\% of its false negatives have no observed history. Issuers absent from training also have lower recall, 70.83\% versus 85.54\%. Observed history and prior training presence are distinct, correlated subgroup properties. Lower recall may indicate that the observable filing has insufficient context for these issuers, and subgroup case mixes also differ.
+
+L1 predicts a mean probability of 24.19\% against 19.21\% prevalence, with fixed ten-bin ECE of 0.0519. Logistic ECE is 0.0124, even as boosted models improve ranking. Figure~\ref{fig:reliability} shows the reliability curves. Capital allocation based directly on forecast probabilities would require reliability at the relevant operating range. In the archived cohort, ranking is the better-supported application. Train and test differ in feature and outcome distributions. The filing year changes by construction and the nine-month evaluation changes month frequencies. Other features, including geography and industry, also shift. Those observations cannot establish a change in the conditional financing mechanism.
+
+\fig{reliability.png}{Reliability on the 2024 cohort with ten fixed bins. The diagonal denotes agreement between predicted and observed frequencies.}{fig:reliability}{0.76}
+
+\subsection{Dependence and generalizability}
+The protocol prevents temporal overlap of training horizons and avoids feeding individual reserve labels into decisions. Nevertheless, main validation was reused and the two internal folds cover limited periods. Issuers can recur across windows. The clustered intervals account for issuer repetition within the test but omit shared shocks and retraining uncertainty. The freeze occurred in December 2026 after the test filings had occurred. The three-quarter reserve supplies a later-cohort check, while prospective performance and calibration remain open. No causal mechanism or financial value of review was identified.
+
+\section{Future research}
+A prospective evaluation should collect time-stamped queues, issuer-level reviews and observed analyst costs. External financing data and point-in-time financial and macroeconomic variables may improve coverage. More recent eligible training cohorts and repeated external temporal tests would help assess generalization. Periodic recalibration could be assessed on mature outcomes. Survival or time-to-event models could represent differing follow-up lengths and censoring, while an issuer-level policy could avoid duplicative reviews.
+
+\section{Conclusion}
+The financial, structural and historical variables available at filing contain a signal for the project's 24-month regulatory outcome. The primary XGBoost improves AP over logistic regression on 2024 data. Top-20 preserves similar ranking with fewer source groups. The top-decile result supports limited-capacity filing prioritization, and the history ablation and attribution checks explain why observed financing records matter. Probability overestimation and missed cases among issuers with little observable history limit score interpretation. The findings establish predictive performance in the defined filing population, with prospective economic utility still to be measured.
+

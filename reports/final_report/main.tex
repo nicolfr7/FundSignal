@@ -1,0 +1,73 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=23mm,bottom=24mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,booktabs,tabularx,longtable,graphicx,xcolor,caption,fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\definecolor{navy}{HTML}{143952}
+\definecolor{muted}{HTML}{435969}
+\definecolor{wash}{HTML}{E8F0F5}
+\hypersetup{colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy,pdftitle={Predicting Subsequent Equity Funding Using Machine Learning and SEC Form D Data}}
+\captionsetup{font=small,labelfont={bf,color=navy}}
+\graphicspath{{figures/}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\headheight}{15pt}
+\setlength{\floatsep}{12pt plus 3pt minus 3pt}
+\setlength{\textfloatsep}{15pt plus 3pt minus 4pt}
+\renewcommand{\topfraction}{.88}
+\renewcommand{\bottomfraction}{.75}
+\renewcommand{\textfraction}{.12}
+\renewcommand{\floatpagefraction}{.72}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{muted} ESILV \enspace / \enspace MACHINE LEARNING PROJECT}
+\fancyhead[R]{\small\color{muted} SEC FORM D}
+\fancyfoot[R]{\small\thepage}
+\newcommand{\fig}[4]{\begin{figure}[!htbp]\centering\includegraphics[width=#4\linewidth]{#1}\caption{#2}\label{#3}\end{figure}}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\sig}{\operatorname{logit}^{-1}}
+\makeatletter
+\newcommand{\compactcontents}{%
+  \begingroup\small\setlength{\parskip}{0pt}%
+  \renewcommand*\l@section{\@dottedtocline{1}{0em}{2.4em}}%
+  \setcounter{tocdepth}{1}\tableofcontents\endgroup}
+\makeatother
+\begin{document}
+\hypersetup{pageanchor=false}\begin{titlepage}
+\thispagestyle{empty}
+{\large\bfseries\color{navy} ESILV\par}
+{\large \'Ecole Sup\'erieure d'Ing\'enieurs L\'eonard de Vinci\par}
+\vspace{19mm}
+{\color{navy}\rule{\linewidth}{1.1pt}\par}
+\vspace{7mm}
+{\Huge\bfseries\color{navy} Predicting Subsequent Equity Funding\\[2pt] Using Machine Learning\\[2pt] and SEC Form D Data\par}
+\vspace{9mm}
+{\Large Machine Learning Project\par}
+{\large Year 4 \enspace / \enspace Computer Science and Finance\par}
+{\large Academic Year 2026--2027\par}
+\vfill
+\begin{tabular}{@{}ll}
+\textbf{Professor} & N\'edra Mellouli (LAB 4 course handout)\\[4pt]
+\textbf{Team members} & [Full names to be confirmed]
+\end{tabular}
+\vspace{12mm}
+\end{titlepage}\hypersetup{pageanchor=true}
+\pagenumbering{roman}
+\section*{Abstract}
+\input{sections/abstract}
+\vspace{4mm}
+\compactcontents
+\clearpage
+\pagenumbering{arabic}
+\input{sections/data}
+\input{sections/methods}
+\input{sections/development}
+\input{sections/results}
+\input{sections/interpretation}
+\par
+\phantomsection\addcontentsline{toc}{section}{References}
+\bibliographystyle{plain}
+\bibliography{references}
+\clearpage
+\appendix
+\input{appendices/technical}
+\end{document}
