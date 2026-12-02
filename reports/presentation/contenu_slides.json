@@ -1,0 +1,253 @@
+﻿[
+  [
+    "Contexte financier",
+    "Prioriser des dossiers sur les marchés privés",
+    "Financements récurrents|Les entreprises peuvent solliciter des fonds propres à plusieurs étapes de leur développement.",
+    "Information fragmentée|L’analyste doit trier des dossiers documentés de façon inégale.",
+    "Usage du score|Classer les dépôts lorsque le temps de revue est limité."
+  ],
+  [
+    "Problématique",
+    "Un nouveau dépôt dans les 24 mois ?",
+    "Question de recherche|Les caractéristiques financières, structurelles et historiques d’un émetteur permettent-elles de prédire la déclaration d’un nouveau financement en fonds propres dans les 24 mois suivants ?",
+    "Objectif scientifique|Comparer le classement d’une baseline linéaire et de modèles non linéaires sur une période réservée.",
+    "Objectif opérationnel|Mesurer les détections selon le budget de revue."
+  ],
+  [
+    "Données",
+    "Construction du jeu SEC Form D",
+    "Archives trimestrielles|2010 T1 → 2026 T3",
+    "Fusion et filtres|Dépôts initiaux éligibles",
+    "Dédoublonnage|Émetteur CIK + numéro d’offre",
+    "Historique et cible|Jours antérieurs + suivi à 24 mois",
+    "121 302|dépôts",
+    "86 137|émetteurs",
+    "49|colonnes",
+    "44|variables candidates"
+  ],
+  [
+    "Cible",
+    "Un événement réglementaire observable",
+    "Dépôt d’ancrage|15 avril 2021",
+    "Autre dépôt éligible|10 février 2022 → classe 1",
+    "Fin de l’horizon|15 avril 2023",
+    "Exemple fictif • Classe 0 si aucun dépôt éligible avec un suivi complet",
+    "Fonds propres déclarés, montant vendu positif et première vente au plus tard au dépôt. Une opération non observée échappe à la cible."
+  ],
+  [
+    "Exploration",
+    "23,26 % de dépôts positifs",
+    "28 213|positifs",
+    "93 089|négatifs",
+    "Valeurs structurelles|Sans historique, le délai depuis le dernier dépôt est inapplicable.",
+    "Montants|Distributions asymétriques et valeurs extrêmes.",
+    "Historique|Les taux de suivi varient selon le nombre de financements déjà observés."
+  ],
+  [
+    "Protocole",
+    "Deux purges de 24 mois calendaires",
+    "Entraînement|2013–2017|47 935",
+    "Purge|2018–2019|21 325",
+    "Validation|2020–2021|22 811",
+    "Purge|2022–2023|22 225",
+    "Test|Jan.–sept. 2024|7 006",
+    "Dernière échéance des labels d’entraînement • 29 déc. 2019",
+    "Dernière échéance des labels de validation • 30 déc. 2023",
+    "Gel en décembre 2026, puis évaluation rétrospective. Scores sauvegardés avant ouverture des labels individuels."
+  ],
+  [
+    "Prétraitement",
+    "Ajuster les transformations sur le train",
+    "Valeurs manquantes|Distinguer inconnu et inapplicable. Médiane du train et indicateurs dédiés.",
+    "Catégories|One-Hot Encoding. Modalités rares regroupées à partir des fréquences du train.",
+    "Montants|Logarithmes log(1+x) et standardisation pour la régression. Valeurs brutes pour les arbres.",
+    "Historique|Comptes, sommes et délais calculés uniquement sur les jours précédant le dépôt."
+  ],
+  [
+    "Modèles",
+    "XGBoost améliore le classement en validation",
+    "Modèle|AP",
+    "Dummy Prior|0,2364",
+    "Régression logistique Full|0,5060",
+    "Arbre Full équilibré|0,4908",
+    "Forêt Full équilibrée|0,5212",
+    "XGBoost Full standard, avec année|0,5302",
+    "XGBoost Full standard, sans année|0,5326",
+    "Validation commune • 22 811 dépôts."
+  ],
+  [
+    "Sélection",
+    "Un modèle compact avec 20 groupes",
+    "Full sans année|40 groupes",
+    "Sélection L1|39 groupes",
+    "Top-20|20 groupes",
+    "Filtres statistiques et information mutuelle. Sélection L1, importance native, permutation groupée et comparaison Top-K.",
+    "Ablation interne • AP moyenne de 0,4502 sans historique contre 0,5340 pour la recette L1."
+  ],
+  [
+    "Optimisation",
+    "Des gains de complexité avant le gel",
+    "Optuna|80 essais sur deux plis. Écart train–validation L1 de 0,1147 à 0,0778.",
+    "Rééquilibrage|Rappel à 0,5 en hausse, gain de classement non démontré.",
+    "Calibration|Gain de Brier de Platt inférieur à 0,0005. Probabilités originales conservées.",
+    "Seuils F1|L1 0,302758 • Top-20 0,291187. Règles choisies en validation et figées."
+  ],
+  [
+    "Test 2024",
+    "L1 dépasse la régression logistique",
+    "Modèle|AP|ROC-AUC",
+    "Dummy Prior|0,19212|0,50000",
+    "Régression logistique|0,51522|0,79137",
+    "XGBoost Full|0,54208|0,81318",
+    "XGBoost L1|0,54212|0,81320",
+    "XGBoost Top-20|0,54267|0,81420",
+    "+0,02691|gain d’AP sur la logistique",
+    "IC 95 % [0,01313 ; 0,04097]",
+    "7 006 dépôts • Rappel L1 73,48 %",
+    "F1 L1 0,5335 → 0,4853 • Score moyen 24,19 % pour 19,21 % observés",
+    "L’intervalle de l’écart L1 / Top-20 inclut zéro."
+  ],
+  [
+    "Explicabilité",
+    "Structure et historique dominent SHAP",
+    "Entreprise et secteur|38,58 %",
+    "Historique financier|33,40 %",
+    "Autres blocs|28,02 %",
+    "Type d’entité, secteur, montants historiques, nombre de financements et délai depuis le dernier.",
+    "Rangs des groupes L1, validation / test • ρ = 0,9981",
+    "Les attributions en log-odds décrivent le score du modèle."
+  ],
+  [
+    "Application",
+    "Prioriser la revue avec une capacité limitée",
+    "Budget|Précision|Lift",
+    "Top 1 %|88,73 %|4,62",
+    "Top 5 %|75,78 %|3,94",
+    "Top 10 %|64,91 %|3,38",
+    "701|dépôts examinés",
+    "562|émetteurs distincts",
+    "455|positifs détectés",
+    "33,80 % des positifs du test dans le premier décile. Classement rétrospectif des dépôts."
+  ],
+  [
+    "Conclusion",
+    "Un signal utile pour la revue des dépôts",
+    "Résultat|XGBoost améliore l’AP face à la logistique. Top-20 conserve un classement proche.",
+    "Limites|Scores moyens trop élevés. Rappel de 51,06 % sans historique observable contre 85,50 % avec historique.",
+    "Suite|Évaluer une file de revue prospective, mesurer les coûts et vérifier la calibration sur des cohortes plus récentes."
+  ],
+  [
+    "Annexe",
+    "Dictionnaire des variables",
+    "Identifiants et cible|Accession, CIK, numéro d’offre, date de dépôt et target_24m.",
+    "Structure|Secteur, type d’entité, implantation, ancienneté, gouvernance.",
+    "Offre|Montants déclaré et vendu, proportion vendue, investisseurs, commissions.",
+    "Historique|Comptes, sommes, moyennes et délais des jours antérieurs.",
+    "Dictionnaire exhaustif des 49 colonnes • annexe A du rapport académique."
+  ],
+  [
+    "Annexe",
+    "Construction détaillée de la cible",
+    "Éligibilité|Dépôt initial, fonds propres, vente positive, première vente valide et offre identifiable. Fonds et regroupements exclus.",
+    "Définition|y = 1 si la première date éligible strictement après t tombe au plus tard à t + 24 mois calendaires.",
+    "Dédoublonnage|Premier dépôt éligible par CIK–offre. Les jours à offres multiples restent dans l’historique des jours suivants.",
+    "Maturité|Dernier dépôt du test 27 sept. 2024, échéance 27 sept. 2026, couverture prudente 29 sept. 2026."
+  ],
+  [
+    "Annexe",
+    "Plis internes",
+    "Pli|Entraînement|Purge|Évaluation",
+    "2016|2013 · 8 661|2014–2015 · 19 362|2016 · 9 588",
+    "2017|2013–2014 · 18 323|2015–2016 · 19 288|2017 · 10 324",
+    "Les derniers labels de train mûrissent le 31/12/2015 et le 31/12/2016."
+  ],
+  [
+    "Annexe",
+    "Formules des métriques",
+    "Classification|Précision = VP/(VP+FP)  •  Rappel = VP/(VP+FN)  •  F1 = 2VP/(2VP+FP+FN)",
+    "Classement|AP = Σ Δrappel × précision  •  AUC = P(score positif > score négatif) + ½ P(égalité)",
+    "Probabilités|Brier = moyenne de (p−y)²  •  Log loss = moyenne de −y log p − (1−y) log(1−p)",
+    "Revue|Lift@K = précision@K / prévalence. La précision est indéfinie sans alerte."
+  ],
+  [
+    "Annexe",
+    "Mécanisme de XGBoost",
+    "Marge additive|fₘ(x) = fₘ₋₁(x) + η hₘ(x), puis p(x) = 1/(1+exp(−f(x))).",
+    "Boosting|Chaque arbre corrige les erreurs selon le gradient de la perte. XGBoost utilise aussi sa courbure.",
+    "Régularisation|Pénalités sur les feuilles et leurs poids, profondeur, sous-échantillonnage et vitesse d’apprentissage.",
+    "Contexte|Les arbres captent des interactions entre historique, structure et variables du dépôt."
+  ],
+  [
+    "Annexe",
+    "Hyperparamètres figés",
+    "Paramètre|L1|Top-20",
+    "Arbres / profondeur|179 / 7|160 / 6",
+    "Taux d’apprentissage|0,088737|0,028945",
+    "Poids minimal enfant|11,192566|15,415834",
+    "Sous-échantillonnage lignes / colonnes|0,853803 / 0,899802|0,690794 / 0,907824",
+    "Gamma|3,227809|3,825695",
+    "Pénalités α / λ|4,145996 / 5,609503|3,447203 / 0,136101",
+    "Colonnes encodées|246|205",
+    "Objectif logistique binaire, arbres histogrammes, poids positif 1. Valeurs arrondies."
+  ],
+  [
+    "Annexe",
+    "Matrices de confusion du test",
+    "Règle|VP|VN|FP|FN",
+    "L1 à 0,500000|433|5 440|220|913",
+    "L1 à 0,302758|989|3 919|1 741|357",
+    "L1 à 0,319889|931|4 120|1 540|415",
+    "Top-20 à 0,500000|414|5 464|196|932",
+    "Top-20 à 0,291187|1 054|3 711|1 949|292",
+    "Top-20 à 0,323235|950|4 097|1 563|396",
+    "XGBoost Full à 0,5|427|5 440|220|919",
+    "Logistique à 0,5|291|5 539|121|1 055",
+    "Dummy à 0,5|0|5 660|0|1 346",
+    "Toutes les règles évaluent les mêmes 7 006 dépôts."
+  ],
+  [
+    "Annexe",
+    "Courbes ROC et précision-rappel",
+    "Courbes du test 2024 à partir des scores archivés."
+  ],
+  [
+    "Annexe",
+    "Intervalles de confiance appariés",
+    "Contraste AP|Écart|IC à 95 %",
+    "L1 – Dummy|+0,35000|[+0,31868 ; +0,37930]",
+    "L1 – Logistique|+0,02691|[+0,01313 ; +0,04097]",
+    "L1 – Full|+0,00004|[−0,00719 ; +0,00705]",
+    "L1 – Top-20|−0,00055|[−0,00573 ; +0,00507]",
+    "Top-20 – Logistique|+0,02745|[+0,01403 ; +0,04156]",
+    "1 000 réplications par CIK • AP L1 [0,50578 ; 0,57535]. Intervalles non ajustés."
+  ],
+  [
+    "Annexe",
+    "Calibration en 2024",
+    "L1 24,19 % de score moyen pour 19,21 % observés • ECE 0,0519 contre 0,0124 pour la logistique."
+  ],
+  [
+    "Annexe",
+    "Sous-groupes et trimestres",
+    "Sous-groupe L1|Dépôts|AP|Rappel",
+    "Historique observé|2 351|0,6502|85,50 %",
+    "Historique absent|4 655|0,2529|51,06 %",
+    "CIK vu dans le train|539|0,7449|85,54 %",
+    "CIK absent du train|6 467|0,4858|70,83 %",
+    "AP trimestrielle L1 • T1 0,5642 • T2 0,5268 • T3 0,5396."
+  ],
+  [
+    "Annexe",
+    "Relations SHAP non linéaires",
+    "L1 • Validation 2020–2021. Une contribution explique la marge. La comparaison entre groupes de dépôts reste descriptive."
+  ],
+  [
+    "Annexe",
+    "Reproductibilité du projet",
+    "Données et préparation|prepare_sec_form_d.py → build_ml_dataset.py → prepare_training_data.py",
+    "Expériences et décision|notebooks/ • rapports d’étape • configs/frozen_decisions.json",
+    "Évaluation figée|final_evaluation.py evaluate • scores et verrou locaux ignorés par Git",
+    "Contrôles|Commit de référence 043aabd • 55 tests dans la suite archivée",
+    "L’archive locale est requise pour rejouer l’évaluation. Les tableaux publics et le rapport restent lisibles depuis le dépôt."
+  ]
+]
