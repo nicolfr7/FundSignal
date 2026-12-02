@@ -1,91 +1,91 @@
-# Final Test Evaluation
+# Évaluation finale sur la cohorte 2024
 
-Predicting Subsequent Equity Funding Using Machine Learning and SEC Form D Data
+Prédiction des financements en fonds propres ultérieurs par apprentissage automatique à partir des données SEC Form D
 
-## 1. Introduction
+## 1. Évaluation finale sur le test réservé
 
-This retrospective temporal holdout evaluates screening of SEC Form D equity filings with a 24-calendar-month follow-up.
+Cette évaluation rétrospective porte sur la présélection des dépôts SEC Form D à partir d’un suivi de 24 mois calendaires.
 
-## 2. Research Question
+## 2. Question de recherche
 
-Can filing-time financial, structural and observed funding-history characteristics predict a qualifying subsequent equity filing within 24 months?
+Les caractéristiques financières, structurelles et historiques connues au moment d’un dépôt permettent-elles de prévoir un nouveau dépôt éligible dans les 24 mois ?
 
-## 3. Final Evaluation Objectives
+## 3. Objectifs
 
-Average precision (AP), defined as the recall-weighted step average used by scikit-learn, was the primary endpoint. Secondary endpoints cover discrimination, probability quality, decision rules, uncertainty and review capacity.
+La précision moyenne (AP) est la métrique principale. scikit-learn la calcule en pondérant les précisions par les incréments de rappel. L’analyse couvre également la discrimination, les probabilités, les règles de décision, l’incertitude et la capacité de revue.
 
-## 4. Frozen Model Integrity
+## 4. Intégrité des modèles figés
 
-The two manifests and all pinned SHA-256 digests matched. Saved fitted pipelines reproduced the five validation probability series. L1 and Top-20 retained original scores, standard class weighting, exact manifest thresholds, 246 and 205 encoded columns and 179 and 160 trees. The source and five models were reverified after evaluation. Historical baseline validation predictions and the advanced run signature corroborated provenance. The logistic bundle digest was recorded at the evaluation lock. The score archive SHA-256 is `aeb6a1a77a5b7dc2c36d04dcb95daaf79e290fe782e94cbf2b1f6b1f153fe94b`.
+Les deux manifestes et toutes les empreintes SHA-256 vérifiées concordent. Les pipelines ajustés reproduisent les cinq séries de probabilités de validation. L1 et Top-20 conservent leurs scores d’origine, les poids standard et les seuils exacts. Ils utilisent respectivement 246 et 205 colonnes pour 179 et 160 arbres. La source et les cinq modèles ont de nouveau été vérifiés après évaluation. Les prédictions de validation des références et la signature du calcul des modèles avancés corroborent la provenance. L’empreinte du bundle logistique est enregistrée dans le verrou. L’empreinte SHA-256 des scores verrouillés est `aeb6a1a77a5b7dc2c36d04dcb95daaf79e290fe782e94cbf2b1f6b1f153fe94b`.
 
-## 5. Temporal Evaluation Protocol
+## 5. Protocole temporel
 
-The cohort sizes were 47,935 train, 21,325 purge, 22,811 validation, 22,225 purge and 7,006 test. Calendar follow-up in 67 consecutive local SEC quarters extends through 2026-09-29, covering the latest test maturity date, 2026-09-27. Feature-only historical replay matched the stored histories, including replays truncated at each test quarter. Development labels matured by 2023-12-30. The recorded freeze dates to 2026-12-01T10:32:59+01:00, after the test filings. Predictions and methods were locked before joining the individual outcomes in this final evaluation. Earlier EDA used aggregate dataset summaries. This is a retrospective holdout of a later filing cohort.
+Le découpage est de 47 935 dépôts d’entraînement, 21 325 pour la première purge, 22 811 en validation, 22 225 pour la seconde purge et 7 006 en test. Les 67 trimestres locaux consécutifs couvrent jusqu’au 2026-09-29, au-delà de la dernière échéance de suivi du test (2026-09-27). Le rejeu des seuls historiques retrouve les valeurs archivées, y compris avec seuil trimestrielle. Les labels de développement sont mûrs au 2023-12-30. Le gel est enregistré au 2026-12-01T10:32:59+01:00, après les dépôts de test. L’analyse exploratoire antérieure a utilisé des agrégats. Les prédictions et le protocole ont été figés avant la jointure aux labels individuels du test. Il s’agit d’une évaluation rétrospective d’une cohorte ultérieure.
 
-## 6. Test Dataset Characteristics
+## 6. Caractéristiques de la cohorte
 
-| Period | Filings | Issuers | Positives | Negatives | Prevalence | Negative Positive Ratio | Seen In Train | Observed History |
+Les [tableaux de distribution](tables/dataset_distribution.csv) détaillent mois, trimestres, secteurs et types d’entité. Les dépôts, les émetteurs et les levées économiques sont des unités distinctes.
+
+| Période | Dépôts | Émetteurs | Positifs | Négatifs | Prévalence | Négatifs / positifs | Présent en entraînement | Historique observé |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | train | 47935 | 36213 | 12572 | 35363 | 0.2623 | 2.8128 | 1.0000 | 0.3385 |
 | validation | 22811 | 19833 | 5393 | 17418 | 0.2364 | 3.2297 | 0.1501 | 0.3384 |
-| test | 7006 | 6719 | 1346 | 5660 | 0.1921 | 4.2051 | 0.0769 | 0.3356 |
+| essai | 7006 | 6719 | 1346 | 5660 | 0.1921 | 4.2051 | 0.0769 | 0.3356 |
 
-The [distribution tables](tables/dataset_distribution.csv) cover months, quarters, sectors and entity types. Filings, issuers and economic rounds are distinct units.
+## 7. Comparaison aux modèles de référence
 
-## 7. Baseline Comparison
-
-| Model | Average Precision | Roc Auc | Brier | Log Loss | Precision | Recall | F1 |
+| Modèle | AP | ROC-AUC | Brier | Perte logarithmique | Précision | Rappel | F1 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | XGBoost L1 | 0.5421 | 0.8132 | 0.1234 | 0.3855 | 0.6631 | 0.3217 | 0.4332 |
 | XGBoost Top-20 | 0.5427 | 0.8142 | 0.1233 | 0.3865 | 0.6787 | 0.3076 | 0.4233 |
-| XGBoost Full | 0.5421 | 0.8132 | 0.1233 | 0.3851 | 0.6600 | 0.3172 | 0.4285 |
-| Logistic Full | 0.5152 | 0.7914 | 0.1242 | 0.3935 | 0.7063 | 0.2162 | 0.3311 |
+| XGBoost complet | 0.5421 | 0.8132 | 0.1233 | 0.3851 | 0.6600 | 0.3172 | 0.4285 |
+| Logistique complète | 0.5152 | 0.7914 | 0.1242 | 0.3935 | 0.7063 | 0.2162 | 0.3311 |
 | Dummy Prior | 0.1921 | 0.5000 | 0.1601 | 0.5029 | 0.0000 | 0.0000 | 0.0000 |
 
-## 8. Final Discrimination Performance
+## 8. Discrimination finale
 
-L1 achieved AP 0.5421 and ROC AUC 0.8132. L1 minus dummy AP was +0.3500 (95% interval +0.3187 to +0.3793). L1 minus logistic AP was +0.0269 (95% interval +0.0131 to +0.0410). The paired interval supports higher AP for L1. L1 minus full XGBoost AP was +0.0000 (95% interval -0.0072 to +0.0071). The paired interval includes zero and leaves the direction uncertain.
+L1 atteint 0,5421 d’AP et 0,8132 de ROC-AUC. L’écart d’AP sur Dummy Prior vaut +0,3500 (IC à 95 % de +0,3187 à +0,3793). Face à la régression logistique, il vaut +0,0269 (IC à 95 % de +0,0131 à +0,0410). L’intervalle apparié soutient un avantage de L1. Face à XGBoost Full, l’écart est +0,0000 (IC à 95 % de −0,0072 à +0,0071), avec zéro dans l’intervalle.
 
-## 9. Probability Calibration Performance
+## 9. Calibration des probabilités
 
-L1 mean probability was 24.19% versus 19.21% observed, with 10-bin fixed ECE 0.0519, MCE 0.1119, calibration intercept -0.287 and slope 1.124. Brier skill relative to training-prior dummy was 0.229. Use the reliability curve and bin sensitivity when interpreting score levels. The constant dummy has unidentified intercept and slope in the two-parameter diagnostic.
+La probabilité moyenne de L1 est de 24,19 % pour 19,21 % observés. Avec dix tranches fixes, l’ECE vaut 0,0519 et la MCE 0,1119. L’ordonnée à l’origine du diagnostic de calibration vaut −0,287 et sa pente 1,124. Le gain relatif en Brier face à Dummy Prior est de 0,229. L’interprétation mobilise les courbes de fiabilité et la sensibilité aux tranches. La pente et l’ordonnée à l’origine sont indéterminées pour le score constant.
 
-## 10. Classification Performance
+## 10. Classification aux seuils figés
 
-| Model | Rule | Threshold | Precision | Recall | F1 | Tp | Tn | Fp | Fn |
+Le logiciel affiche une précision de zéro quand aucune prédiction positive n’est émise. Le tableau conserve l’indication que la précision est indéfinie dans ce cas.
+
+| Modèle | Règle | Seuil | Précision | Rappel | F1 | TP | TN | FP | FN |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| XGBoost L1 | default | 0.5000 | 0.6631 | 0.3217 | 0.4332 | 433 | 5440 | 220 | 913 |
+| XGBoost L1 | par défaut | 0.5000 | 0.6631 | 0.3217 | 0.4332 | 433 | 5440 | 220 | 913 |
 | XGBoost L1 | f1 | 0.3028 | 0.3623 | 0.7348 | 0.4853 | 989 | 3919 | 1741 | 357 |
 | XGBoost L1 | recall_0.7 | 0.3199 | 0.3768 | 0.6917 | 0.4878 | 931 | 4120 | 1540 | 415 |
-| XGBoost Top-20 | default | 0.5000 | 0.6787 | 0.3076 | 0.4233 | 414 | 5464 | 196 | 932 |
+| XGBoost Top-20 | par défaut | 0.5000 | 0.6787 | 0.3076 | 0.4233 | 414 | 5464 | 196 | 932 |
 | XGBoost Top-20 | f1 | 0.2912 | 0.3510 | 0.7831 | 0.4847 | 1054 | 3711 | 1949 | 292 |
 | XGBoost Top-20 | recall_0.7 | 0.3232 | 0.3780 | 0.7058 | 0.4924 | 950 | 4097 | 1563 | 396 |
-| XGBoost Full | default | 0.5000 | 0.6600 | 0.3172 | 0.4285 | 427 | 5440 | 220 | 919 |
-| Logistic Full | default | 0.5000 | 0.7063 | 0.2162 | 0.3311 | 291 | 5539 | 121 | 1055 |
-| Dummy Prior | default | 0.5000 | 0.0000 | 0.0000 | 0.0000 | 0 | 5660 | 0 | 1346 |
+| XGBoost complet | par défaut | 0.5000 | 0.6600 | 0.3172 | 0.4285 | 427 | 5440 | 220 | 919 |
+| Logistique complète | par défaut | 0.5000 | 0.7063 | 0.2162 | 0.3311 | 291 | 5539 | 121 | 1055 |
+| Dummy Prior | par défaut | 0.5000 | 0.0000 | 0.0000 | 0.0000 | 0 | 5660 | 0 | 1346 |
 
-Precision is reported as zero by software for a model issuing zero positive predictions, with its undefined status retained in the table.
+## 11. Comparaison entre validation et test
 
-## 11. Validation versus Test Comparison
+L’AP dépend de la prévalence. Le rapport AP sur prévalence, la ROC-AUC et les métriques probabilistes éclairent les évolutions du classement et de la généralisation. Une différence entre périodes ne suffit pas à identifier un surajustement.
 
-| Metric | Validation | Test | Difference | Relative Difference |
+| Métrique | Validation | Test | Écart | Écart relatif |
 | --- | --- | --- | --- | --- |
 | average_precision | 0.5321 | 0.5421 | 0.0100 | 0.0187 |
 | ap_over_prevalence | 2.2508 | 2.8218 | 0.5709 | 0.2537 |
 | roc_auc | 0.7918 | 0.8132 | 0.0214 | 0.0271 |
-| brier | 0.1445 | 0.1234 | -0.0211 | -0.1460 |
+| Brier | 0.1445 | 0.1234 | -0.0211 | -0.1460 |
 | log_loss | 0.4350 | 0.3855 | -0.0495 | -0.1139 |
-| precision | 0.4165 | 0.3623 | -0.0542 | -0.1301 |
-| recall | 0.7419 | 0.7348 | -0.0071 | -0.0096 |
+| précision | 0.4165 | 0.3623 | -0.0542 | -0.1301 |
+| rappel | 0.7419 | 0.7348 | -0.0071 | -0.0096 |
 | f1 | 0.5335 | 0.4853 | -0.0482 | -0.0903 |
 
-AP depends on prevalence. Compare the rate-adjusted AP ratio with ROC AUC and probability metrics before attributing changes to model ranking or generalization. Period changes alone cannot identify overfitting.
+## 12. Incertitude statistique
 
-## 12. Statistical Uncertainty
+Les intervalles percentiles proviennent de 1 000 tirages bootstrap appariés par CIK, partagés entre les modèles. Les ajustements et seuils demeurent fixes. Les seuils F1 propres à chaque modèle comparent des règles de décision complètes. Le regroupement prend en compte les émetteurs récurrents. Les chocs calendaires, les trois seuls trimestres de test et les comparaisons multiples non corrigées limitent l’inférence. Un intervalle contenant zéro ne démontre pas l’équivalence.
 
-Intervals are percentile intervals from 1,000 paired CIK-cluster draws with common random weights across models. Model settings and thresholds were fixed. Model-specific F1 thresholds compare complete decision rules, including their thresholds. Repeated issuers motivate cluster resampling. Shared calendar shocks, only three test quarters and unadjusted multiple comparisons limit inference. An interval crossing zero leaves equivalence unresolved.
-
-| Model | Reference | Difference | Ci Lower | Ci Upper |
+| Modèle | Référence | Écart | Borne basse | Borne haute |
 | --- | --- | --- | --- | --- |
 | l1_selected | dummy_prior | 0.3500 | 0.3187 | 0.3793 |
 | l1_selected | full_standard | 0.0269 | 0.0131 | 0.0410 |
@@ -93,63 +93,65 @@ Intervals are percentile intervals from 1,000 paired CIK-cluster draws with comm
 | l1_selected | top_20 | -0.0005 | -0.0057 | 0.0051 |
 | top_20 | full_standard | 0.0275 | 0.0140 | 0.0416 |
 
-## 13. Data Drift Assessment
+## 13. Dérive des données
 
-Reference numeric bins use train quantiles and missingness is an explicit bin. Unseen categories are pooled and tracked. PSI uses a small probability floor, JS uses base 2, and Wasserstein uses the recorded feature units. Changes in covariates and outcome prevalence are descriptive. Establishing a shift in the predictive relationship would require stronger evidence.
+Les tranches numériques reposent sur les quantiles d’entraînement. Les valeurs manquantes forment une tranche. Les modalités inédites sont regroupées et suivies. Le PSI applique un faible plancher de probabilité, la divergence JS utilise la base 2 et Wasserstein conserve les unités des variables. Les changements de covariables et de prévalence restent descriptifs. Établir un changement de relation prédictive demanderait d’autres éléments.
 
-| Feature | Psi | Js Divergence | Wasserstein | Train Missing | Period Missing | Unseen Rate |
+| Variable | Psi | Divergence JS | Wasserstein | Manquants en entraînement | Manquants dans la période | Part de modalités inédites |
 | --- | --- | --- | --- | --- | --- | --- |
 | filing_year | 26.0230 | 0.9999 | 8.9322 | 0.0000 | 0.0000 | — |
 | filing_month | 2.9777 | 0.1416 | 1.6008 | 0.0000 | 0.0000 | — |
 | state_or_country | 0.1526 | 0.0237 | — | 0.0000 | 0.0000 | 0.0013 |
 | incorporation_jurisdiction | 0.1311 | 0.0203 | — | 0.0002 | 0.0001 | 0.0006 |
-| industry | 0.0952 | 0.0163 | — | 0.0000 | 0.0000 | 0.0000 |
+| Industrie | 0.0952 | 0.0163 | — | 0.0000 | 0.0000 | 0.0000 |
 
-## 14. Quarterly Generalization
+## 14. Généralisation par trimestre
 
-| Group | Filings | Issuers | Positives | Prevalence | Average Precision | Roc Auc | Brier | Precision | Recall | F1 |
+| Groupe | Dépôts | Émetteurs | Positifs | Prévalence | AP | ROC-AUC | Brier | Précision | Rappel | F1 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 2024Q1 | 2432 | 2393 | 450 | 0.1850 | 0.5642 | 0.8298 | 0.1163 | 0.3736 | 0.7356 | 0.4955 |
 | 2024Q2 | 2355 | 2326 | 466 | 0.1979 | 0.5268 | 0.7927 | 0.1306 | 0.3485 | 0.7210 | 0.4699 |
 | 2024Q3 | 2219 | 2187 | 430 | 0.1938 | 0.5396 | 0.8167 | 0.1235 | 0.3659 | 0.7488 | 0.4916 |
 
-## 15. Subgroup Performance
+## 15. Performances par sous-groupe
 
-| Dimension | Group | Filings | Issuers | Positives | Prevalence | Average Precision | Roc Auc | Brier | Precision | Recall | F1 |
+Les autres secteurs et types d’entité figurent dans les [performances par sous-groupe](tables/subgroup_performance.csv). Les métriques sont masquées sous 150 dépôts ou 15 observations dans l’une des classes.
+
+| Dimension | Groupe | Dépôts | Émetteurs | Positifs | Prévalence | AP | ROC-AUC | Brier | Précision | Rappel | F1 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| issuer | Seen in train | 539 | 478 | 242 | 0.4490 | 0.7449 | 0.7731 | 0.1917 | 0.5520 | 0.8554 | 0.6710 |
-| issuer | Absent from train | 6467 | 6241 | 1104 | 0.1707 | 0.4858 | 0.8051 | 0.1177 | 0.3321 | 0.7083 | 0.4522 |
-| history | Observed | 2351 | 2152 | 876 | 0.3726 | 0.6502 | 0.7308 | 0.1971 | 0.4408 | 0.8550 | 0.5817 |
-| history | None observed | 4655 | 4655 | 470 | 0.1010 | 0.2529 | 0.7881 | 0.0862 | 0.2328 | 0.5106 | 0.3198 |
+| émetteur | Vus dans l’entraînement | 539 | 478 | 242 | 0.4490 | 0.7449 | 0.7731 | 0.1917 | 0.5520 | 0.8554 | 0.6710 |
+| émetteur | Absent de l’entraînement | 6467 | 6241 | 1104 | 0.1707 | 0.4858 | 0.8051 | 0.1177 | 0.3321 | 0.7083 | 0.4522 |
+| Historique | Observé | 2351 | 2152 | 876 | 0.3726 | 0.6502 | 0.7308 | 0.1971 | 0.4408 | 0.8550 | 0.5817 |
+| Historique | Aucune observation | 4655 | 4655 | 470 | 0.1010 | 0.2529 | 0.7881 | 0.0862 | 0.2328 | 0.5106 | 0.3198 |
 
-Additional sectors and entity types are in [subgroup performance](tables/subgroup_performance.csv). Metrics are suppressed when there are fewer than 150 filings or 15 observations of either class.
+## 16. Scénarios de décision financière
 
-## 16. Financial Decision Analysis
+Les coûts sont exprimés en unités hypothétiques. Un faux positif coûte 1. Les règles théoriques supposent des probabilités suffisamment calibrées et des coûts constants. Le tableau présente les scénarios définis avant l’évaluation. Aucun profit ni aucune perte n’a été observé.
 
-Costs are in hypothetical units with false positives costing 1. The theoretical rules assume sufficiently calibrated probabilities and constant costs. Costs do not measure observed profits or losses. The table shows prespecified scenarios.
-
-| Fn Fp Ratio | Model | Rule | Fp | Fn | Cost Per Filing |
+| Ratio FN/FP | Modèle | Règle | FP | FN | Coût par dépôt |
 | --- | --- | --- | --- | --- | --- |
 | 1 | l1_selected | f1 | 1741 | 357 | 0.2995 |
-| 1 | l1_selected | theoretical | 220 | 913 | 0.1617 |
+| 1 | l1_selected | théorique | 220 | 913 | 0.1617 |
 | 1 | all_negative | trivial | 0 | 1346 | 0.1921 |
 | 1 | all_positive | trivial | 5660 | 0 | 0.8079 |
 | 2 | l1_selected | f1 | 1741 | 357 | 0.3504 |
-| 2 | l1_selected | theoretical | 1380 | 458 | 0.3277 |
+| 2 | l1_selected | théorique | 1380 | 458 | 0.3277 |
 | 2 | all_negative | trivial | 0 | 1346 | 0.3842 |
 | 2 | all_positive | trivial | 5660 | 0 | 0.8079 |
 | 5 | l1_selected | f1 | 1741 | 357 | 0.5033 |
-| 5 | l1_selected | theoretical | 2816 | 95 | 0.4697 |
+| 5 | l1_selected | théorique | 2816 | 95 | 0.4697 |
 | 5 | all_negative | trivial | 0 | 1346 | 0.9606 |
 | 5 | all_positive | trivial | 5660 | 0 | 0.8079 |
 | 10 | l1_selected | f1 | 1741 | 357 | 0.7581 |
-| 10 | l1_selected | theoretical | 3329 | 45 | 0.5394 |
+| 10 | l1_selected | théorique | 3329 | 45 | 0.5394 |
 | 10 | all_negative | trivial | 0 | 1346 | 1.9212 |
 | 10 | all_positive | trivial | 5660 | 0 | 0.8079 |
 
-## 17. Precision@K and Lift Analysis
+## 17. Précision@K et lift
 
-| Budget | Filings | Unique Issuers | Detected | False Alerts | Precision At K | Recall At K | Lift |
+Le score détermine l’ordre, puis l’accession départage les ex æquo. La capacité est arrondie à l’entier supérieur, comme en validation. La file rétrospective peut compter plusieurs dépôts du même émetteur. Une utilisation en conditions réelles demanderait un test prospectif, avec une capacité fixée par période.
+
+| Budget | Dépôts | Émetteurs distincts | Positifs détectés | Fausses alertes | Précision@K | Rappel@K | Lift |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0.0100 | 71 | 36 | 63 | 8 | 0.8873 | 0.0468 | 4.6186 |
 | 0.0500 | 351 | 249 | 266 | 85 | 0.7578 | 0.1976 | 3.9446 |
@@ -157,66 +159,64 @@ Costs are in hypothetical units with false positives costing 1. The theoretical 
 | 0.2000 | 1402 | 1230 | 684 | 718 | 0.4879 | 0.5082 | 2.5394 |
 | 0.3000 | 2102 | 1909 | 851 | 1251 | 0.4049 | 0.6322 | 2.1073 |
 
-Ranking is by score, then accession for ties. Capacity is rounded upward, as in validation. The retrospective queue may include multiple filings for an issuer. A live queue would need prospective evaluation with time-local capacity.
+## 18. Analyse des erreurs
 
-## 18. Error Analysis
+Au seuil F1 de L1, 64,4 % des faux négatifs sont sans historique observable en 2024, contre 69,7 % en validation. Pour un faux positif, aucun dépôt ultérieur éligible n’a été observé. Les profils complets couvrent les montants, l’ancienneté, le secteur et le type d’entité pour les deux modèles. Une prédiction est proche du seuil à une distance d’au plus 0,02. Les erreurs à score extrême sont les faux positifs de score au moins 0,8 et les faux négatifs de score au plus 0,1.
 
-At the L1 F1 rule, 64.4% of false negatives lacked observed history in 2024 versus 69.7% in validation. False positives indicate that no subsequent qualifying filing was observed. The complete error profiles include amounts, age, sector, entity type and both models. Near-threshold means within 0.02. High-confidence errors are FP with score at least 0.8 or FN with score at most 0.1.
-
-| Period | Outcome | N | No History Fraction | Median Amount Sold | Median Offering Amount | Near Threshold Fraction | High Confidence Error Fraction |
+| Période | Résultat | Effectif | Part sans historique | Montant vendu médian | Montant d’offre médian | Part proche du seuil | Part des erreurs à score extrême |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| validation | TP | 4001 | 0.3182 | 2687050.0000 | 3844217.0000 | 0.0685 | — |
+| validation | Pays tiers | 4001 | 0.3182 | 2687050.0000 | 3844217.0000 | 0.0685 | — |
 | validation | TN | 11812 | 0.8811 | 1500000.0000 | 3000000.0000 | 0.0508 | — |
 | validation | FP | 5606 | 0.4356 | 3926174.0000 | 5000000.0000 | 0.1095 | 0.0061 |
 | validation | FN | 1392 | 0.6968 | 1687496.5000 | 3500000.0000 | 0.1523 | 0.1430 |
-| test | TP | 989 | 0.2427 | 1999999.0000 | 3093968.0000 | 0.0698 | — |
-| test | TN | 3919 | 0.8660 | 1250000.0000 | 3000000.0000 | 0.0536 | — |
-| test | FP | 1741 | 0.4543 | 3999997.0000 | 5000000.0000 | 0.1361 | 0.0086 |
-| test | FN | 357 | 0.6443 | 1492103.0000 | 3864618.5000 | 0.1625 | 0.1513 |
+| essai | Pays tiers | 989 | 0.2427 | 1999999.0000 | 3093968.0000 | 0.0698 | — |
+| essai | TN | 3919 | 0.8660 | 1250000.0000 | 3000000.0000 | 0.0536 | — |
+| essai | FP | 1741 | 0.4543 | 3999997.0000 | 5000000.0000 | 0.1361 | 0.0086 |
+| essai | FN | 357 | 0.6443 | 1492103.0000 | 3864618.5000 | 0.1625 | 0.1513 |
 
-## 19. SHAP Stability
+## 19. Stabilité des attributions SHAP
 
-TreeExplainer used tree-path-dependent raw log-odds on the saved dense float32 design. Encoded contributions sum to the margin and sigmoid reconstruction was checked against locked probabilities. Grouped contributions are summed within each group before computing mean absolute importance. Attribution describes the fitted models.
+TreeExplainer utilise les chemins des arbres et les log-odds bruts sur les matrices sauvegardées en float32 dense. La somme des contributions est vérifiée contre la marge et la sigmoïde contre les probabilités verrouillées. Les contributions sont sommées dans chaque groupe avant la moyenne des importances absolues. Les attributions décrivent les modèles ajustés.
 
-| Model | Granularity | Spearman |
+| Modèle | Niveau | Spearman |
 | --- | --- | --- |
 | XGBoost L1 | source_group | 0.9981 |
 | XGBoost L1 | financial_block | 1.0000 |
 | XGBoost Top-20 | source_group | 0.9965 |
 | XGBoost Top-20 | financial_block | 1.0000 |
 
-| Model | Feature | Rank Validation | Rank Test | Share Validation | Share Test |
+| Modèle | Variable | Rang en validation | Rang en test | Part en validation | Part en test |
 | --- | --- | --- | --- | --- | --- |
-| XGBoost L1 | Company and sector | 1 | 1 | 0.3959 | 0.3858 |
-| XGBoost L1 | Historical funding | 2 | 2 | 0.3276 | 0.3340 |
-| XGBoost Top-20 | Company and sector | 1 | 1 | 0.4080 | 0.3988 |
-| XGBoost Top-20 | Historical funding | 2 | 2 | 0.3477 | 0.3530 |
+| XGBoost L1 | Entreprise et secteur | 1 | 1 | 0.3959 | 0.3858 |
+| XGBoost L1 | Financement historique | 2 | 2 | 0.3276 | 0.3340 |
+| XGBoost Top-20 | Entreprise et secteur | 1 | 1 | 0.4080 | 0.3988 |
+| XGBoost Top-20 | Financement historique | 2 | 2 | 0.3477 | 0.3530 |
 
-## 20. Primary versus Compact Model
+## 20. Modèle principal et modèle compact
 
-Top-20 achieved AP 0.5427, compared with 0.5421 for L1. L1 minus Top-20 was -0.0005 (95% interval -0.0057 to +0.0051). The paired interval includes zero and leaves the direction uncertain. Probability Pearson correlation was 0.9909 and agreement at the two F1 rules was 94.02%. Timings are single-batch wall-clock measurements on this machine.
+L’AP de Top-20 vaut 0,5427 contre 0,5421 pour L1. L’écart L1 moins Top-20 est de −0,0005 (IC à 95 % de −0,0057 à +0,0051). L’ordre reste incertain. La corrélation de Pearson des probabilités vaut 0,9909 et les décisions F1 concordent à 94,02 %. Les temps correspondent à un seul lot mesuré sur la machine du projet.
 
-| Model | Source Groups | Encoded | Trees | Leaves | Bytes | Transform Seconds | Inference Seconds |
+| Modèle | Groupes sources | Colonnes encodées | Arbres | Feuilles | Octets | Transformation (s) | Inférence (s) |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | XGBoost L1 | 39.0000 | 246 | 179.0000 | 2514.0000 | 95149 | 0.2926 | 0.0228 |
 | XGBoost Top-20 | 20.0000 | 205 | 160.0000 | 3651.0000 | 127099 | 0.2790 | 0.0161 |
 
-## 21. Financial Interpretation
+## 21. Interprétation financière
 
-The top 1% contained 63 positive filings among 71 reviews, at 4.62 times the cohort prevalence. The F1 rule reached 73.5% recall with 36.2% precision. Review capacity, missed-case tolerance and probability reliability determine suitability.
+Dans le premier centile, 63 dépôts positifs figurent parmi 71 dossiers, soit 4,62 fois la prévalence. La règle F1 atteint 73,5 % de rappel pour 36,2 % de précision. La capacité de revue, la tolérance aux dossiers manqués et la fiabilité des probabilités déterminent la pertinence de l’usage.
 
-## 22. Research Question Answer
+## 22. Réponse à la question de recherche
 
-The holdout supplies evidence of predictive ranking when its primary contrast clears zero. The observed L1-to-dummy AP difference was +0.3500 (95% interval +0.3187 to +0.3793). The observed L1-to-logistic difference was +0.0269 (95% interval +0.0131 to +0.0410). Funding history and structural contributions can be evaluated directly in the SHAP and subgroup tables. The weakest L1 recall among the eligible issuer and history groups was None observed (51.1%).
+L’écart d’AP de L1 sur Dummy Prior vaut +0,3500 (IC à 95 % de +0,3187 à +0,3793). Sur la logistique, il vaut +0,0269 (IC à 95 % de +0,0131 à +0,0410). Le test soutient donc l’existence d’un signal de classement. Les tableaux SHAP et de sous-groupes détaillent les contributions historiques et structurelles. Le rappel le plus faible des sous-groupes d’émetteurs et d’historiques retenus est de 51,1 %, sans historique observable.
 
-## 23. Limitations
+## 23. Limites
 
-This is a specific SEC regulatory population. A reported filing is a proxy for a financing, one economic event may span filings, and earlier financing history may be incomplete. Issuers can recur across periods. The 24-month horizon, the long training gap and three 2024 quarters constrain generalization. Costs are hypothetical. SHAP is descriptive and associations do not establish causality. Development outcomes matured before 2024 while the documented selection occurred retrospectively.
+La population réglementaire SEC ne couvre qu’une partie des financements. Un événement économique peut correspondre à plusieurs dépôts. Les historiques peuvent être incomplets et les émetteurs se répéter. L’horizon de 24 mois, l’écart temporel avec l’entraînement et les trois trimestres de 2024 limitent la généralisation. Les coûts sont hypothétiques et les attributions descriptives. Les labels de développement sont mûrs avant 2024, mais la sélection documentée est rétrospective.
 
-## 24. Future Research
+## 24. Perspectives
 
-Evaluate a prospective time-local review queue, quantify realized review costs, validate on additional mature cohorts, and test generalization to issuers with little observed history.
+Évaluer une file de revue prospective avec une capacité fixée par période, mesurer les coûts réels, valider sur d’autres cohortes matures et tester la généralisation aux émetteurs avec peu d’historique.
 
 ## 25. Conclusion
 
-L1 delivered AP 0.5421, ROC AUC 0.8132 and a top-decile lift of 3.38. The holdout quantifies its usefulness for regulatory-filing triage and leaves deployment and probability-based financial decisions to prospective assessment. Main report and presentation figures are the precision–recall curve, paired AP intervals, reliability diagram, capacity trade-off and SHAP stability.
+L1 obtient une AP de 0,5421, une ROC-AUC de 0,8132 et un lift de 3,38 dans le premier décile. Le test documente son utilité pour la présélection réglementaire. Le déploiement et les décisions monétaires fondées sur les probabilités restent à évaluer prospectivement. Les figures prioritaires sont les courbes précision-rappel, les intervalles appariés d’AP, la fiabilité, la capacité et la stabilité SHAP.

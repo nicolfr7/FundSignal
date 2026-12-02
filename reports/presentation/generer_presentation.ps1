@@ -121,8 +121,8 @@ try {
     $s.FollowMasterBackground=0; $s.Background.Fill.ForeColor.RGB=$Navy
     Zone $s 48 72 66 3 $Sky
     Txt $s 'ESILV  /  4e ANNÉE  /  INFORMATIQUE ET FINANCE' 48 43 866 24 13 $Sky $true
-    Txt $s "Prédiction des financements en fonds propres ultérieurs par Machine Learning à partir des données SEC Form D" 48 116 846 170 43 $White $true
-    Txt $s 'Predicting Subsequent Equity Funding Using Machine Learning and SEC Form D Data' 48 312 827 55 18 $Sky
+    Txt $s "Prédiction des financements`ren fonds propres ultérieurs`rpar apprentissage automatique`rà partir des données SEC Form D" 48 110 846 212 37 $White $true
+    Txt $s 'Projet de Machine Learning' 48 332 827 35 18 $Sky
     Txt $s "Année universitaire 2026–2027  •  Enseignante : Nédra Mellouli" 48 410 856 24 15 $White
     Txt $s 'Équipe : [noms à confirmer]' 48 442 856 26 15 $White
     Pied $s '01 / 15' $true

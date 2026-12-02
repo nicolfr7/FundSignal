@@ -1,106 +1,67 @@
-# Data cleaning and preprocessing
+﻿# Nettoyage et prétraitement des données
 
-## Builder verification and split
+## Vérification de la construction et découpage
 
-The restored builder was replayed in memory from merged SEC filings and the checked archive manifest.
-It matched all 61 comparisons. The target comparison covered 70,746 development rows.
-The restricted replay generated labels only for train and validation anchor windows. The existing test
-labels were excluded at ingestion. The source CSV and raw SEC files were read-only.
+Le constructeur restauré a été rejoué en mémoire à partir des dépôts SEC fusionnés et du manifeste d’archives vérifié. Les 61 comparaisons concordent. La comparaison de la cible porte sur 70 746 lignes de développement. Le rejeu restreint génère les labels uniquement pour les ancres d’entraînement et de validation. Les labels de test sont écartés à la lecture. Le CSV source et les fichiers SEC bruts sont utilisés en lecture seule.
 
-The builder filters initial non-amended equity filings with positive sales, an eligible first-sale date,
-a primary CIK and an offering file number. It excludes funds and business combinations. It deduplicates
-by CIK and file number using the earliest filing, with accession as a same-day tie-breaker. The seven
-historical fields use preceding issuer-days. Multiple offerings on the previous day make the individual
-last amount and growth undefined. Same-day multi-offering anchors are excluded while their filings still
-contribute to later histories. The label is the next eligible issuer-day within 24 calendar months,
-inclusive, with full follow-up. Offerings during purge periods can contribute to later anchors if already filed.
+Le constructeur retient les déclarations initiales non amendées qui comportent des fonds propres, un montant vendu positif, une date de première vente valide, un CIK principal et un numéro d’offre. Il exclut les fonds et les regroupements d’entreprises. Pour un couple CIK et numéro d’offre, il conserve le premier dépôt, puis utilise l’accession pour départager les dépôts de même date. Les sept variables historiques portent sur les jours strictement antérieurs. Si le dernier jour précédent contient plusieurs offres, le montant de la dernière offre et le taux de croissance restent indéfinis. Les jours à plusieurs offres sont exclus comme ancres, mais contribuent à l’historique ultérieur. La cible recherche le prochain jour éligible dans les 24 mois calendaires, échéance incluse, avec un suivi complet. Les offres déjà déposées pendant les purges peuvent entrer dans l’historique d’une ancre ultérieure.
 
-- train | 47,935 rows | 2013-01-02 to 2017-12-29 | latest horizon ends 2019-12-29
-- purge_before_validation | 21,325 rows | 2018-01-02 to 2019-12-31 | latest horizon ends 2021-12-31
-- validation | 22,811 rows | 2020-01-02 to 2021-12-30 | latest horizon ends 2023-12-30
-- purge_before_test | 22,225 rows | 2022-01-03 to 2023-12-29 | latest horizon ends 2025-12-29
-- test | 7,006 rows | 2024-01-02 to 2024-09-27 | latest horizon ends 2026-09-27
+| Partition | Lignes | Premier dépôt | Dernier dépôt | Dernière échéance |
+|---|---:|---|---|---|
+| Entraînement | 47 935 | 2013-01-02 | 2017-12-29 | 2019-12-29 |
+| Purge avant validation | 21 325 | 2018-01-02 | 2019-12-31 | 2021-12-31 |
+| Validation | 22 811 | 2020-01-02 | 2021-12-30 | 2023-12-30 |
+| Purge avant test | 22 225 | 2022-01-03 | 2023-12-29 | 2025-12-29 |
+| Test | 7 006 | 2024-01-02 | 2024-09-27 | 2026-09-27 |
 
-The last train horizon precedes the first validation boundary. The last validation horizon precedes
-the test boundary. Duplicate full inputs, accessions, CIK and file-number pairs, and CIK and anchor-day
-pairs were checked. Each check found zero duplicates.
+Le dernier label d’entraînement arrive à maturité avant la validation. Le dernier label de validation arrive à maturité avant le test. Les contrôles ne trouvent aucun doublon de ligne complète, d’accession, de couple CIK–offre ni de couple CIK–jour d’ancre.
 
-## Domain rules
+## Règles de validité
 
-- investor_counts_inconsistent | 114 rows.
-- positive_sales_zero_investors | 1,085 rows.
-- commission_share_above_one | 695 rows.
-- amounts_inconsistent | 0 rows.
-- invalid_current_value | 114 rows.
-- invalid_history_value | 0 rows.
-- previous_day_ambiguous | 777 rows.
+| Règle | Lignes |
+|---|---:|
+| `investor_counts_inconsistent` | 114 |
+| `positive_sales_zero_investors` | 1 085 |
+| `commission_share_above_one` | 695 |
+| `amounts_inconsistent` | 0 |
+| `invalid_current_value` | 114 |
+| `invalid_history_value` | 0 |
+| `previous_day_ambiguous` | 777 |
 
-Counts are across all chronological groups, including purges, and can overlap. Detailed counts are
-available by split and rule. Negative domain values, non-finite inputs, non-integral counts, invalid
-flags, ages over 200 and inconsistent dependent counts become missing before imputation.
-The growth ratio can be negative down to -1. Numeric shares are recalculated from cleaned inputs.
-For inconsistent investor totals the nonaccredited count and derived share are treated as unknown.
-The total investor count is retained as reported. If the count contradicts the disclosure flag,
-the flag is also treated as unknown. A positive flag with a count of zero is valid because the flag
-also covers prospective sales and the count concerns investors who have already invested.
-There is no independent accredited-investor-count field.
-[SEC Form D, items 14 and 15](https://www.sec.gov/about/forms/formd.pdf)
+Ces effectifs portent sur toutes les partitions, purges comprises. Plusieurs règles peuvent concerner une même ligne. Avant imputation, les valeurs négatives hors domaine, les nombres non finis, les effectifs non entiers, les indicateurs invalides, les âges supérieurs à 200 ans et les effectifs dépendants incohérents sont rendus manquants. Le taux de croissance peut descendre jusqu’à −1. Les ratios sont recalculés à partir des entrées nettoyées.
 
-Reported positive sales with zero investors, commissions above the sold amount and conflicting offer
-amounts receive indicators. A zero investor denominator makes per-investor ratios inapplicable.
-Commissions above sales can reflect timing, so the reported commission and ratio remain available.
-An inconsistent amount balance masks the remaining amount, while a sale above the offered amount
-masks the completion ratio. Reported financial extremes are retained. Train P99 and split maxima
-are reported for review. Maximum sold and offered amounts reach USD 104,999,999,994
-and USD 640,000,790,000. They match the replayed filing values and are retained as reported.
-SEC filings measure reported capital at filing time and the economic identity
-of offerings spread across distinct file numbers remains unverified.
+En présence d’effectifs d’investisseurs incohérents, le nombre d’investisseurs non accrédités et la proportion dérivée deviennent inconnus. Le total d’investisseurs reste tel que déclaré. Si l’effectif contredit l’indicateur de présence, celui-ci devient aussi inconnu. Un indicateur positif avec un effectif nul est possible, car l’indicateur couvre aussi les ventes prévues, alors que le nombre concerne les investisseurs déjà présents. Le formulaire ne fournit aucun nombre indépendant d’investisseurs accrédités. [Form D, rubriques 14 et 15](https://www.sec.gov/about/forms/formd.pdf)
 
-## Missing values and transforms
+Les ventes positives sans investisseur, les commissions supérieures aux ventes et les montants d’offre incohérents reçoivent des indicateurs. Un nombre nul d’investisseurs rend les ratios par investisseur inapplicables. Les commissions supérieures aux ventes peuvent refléter le calendrier des opérations, donc leur montant et le ratio restent disponibles. Un solde incohérent masque le montant restant. Un montant vendu supérieur au montant offert masque le taux de réalisation. Les extrêmes déclarés restent dans les données. Le P99 d’entraînement et les maxima par partition sont documentés. Les maxima vendus et offerts atteignent respectivement 104 999 999 994 et 640 000 790 000 USD. Le rejeu les retrouve dans les dépôts. Les montants représentent les capitaux déclarés à la date du dépôt. Le dédoublonnage par numéro ne permet pas de confirmer l’identité économique des offres portant des numéros différents.
 
-Where a denominator is zero or preceding financing is absent, an inapplicable numeric field receives
-a deterministic zero and an applicability indicator. The history configuration distinguishes no observed
-prior funding, ambiguity in the last day, and otherwise unknown inputs. The previous-day ambiguity
-flag relies on the verified builder convention. Unknown numerical values use the training median on the
-working representation, including structural zeros where present. An all-missing train column receives
-zero. Unknown binary flags use a dedicated -1 value. Selected numeric fields have unknown indicators.
-Missing categories, explicit revenue refusals, pooled rare categories, and previously unseen categories
-remain distinct. Categories are normalized for whitespace and case. Variants at 1, 10, the configured
-30, and 100 training rows were assessed by category counts. The configured
-threshold is fixed using training counts and introduces no validation or outcome tuning.
+## Valeurs manquantes et transformations
 
-Linear pipelines substitute log1p for the two previously logged amounts and six assessed non-negative
-financial variables. Days since the previous round remains on its original scale because log1p did not
-reduce absolute skew on the training observations where the delay applies. The raw and log representations never coexist. Linear continuous
-features receive standardization after imputation. Indicators and encoded categories remain unscaled.
-Tree pipelines keep raw numerical values and omit scaling. The signed growth ratio is retained in its
-original representation. No winsorization, resampling, classifier training, or definitive selection was applied.
+Un dénominateur nul ou l’absence de financement antérieur rend certains champs inapplicables. Ils reçoivent un zéro déterministe et un indicateur. L’historique distingue l’absence de financement observable, l’ambiguïté du dernier jour et les autres valeurs inconnues. L’indicateur d’ambiguïté repose sur la convention vérifiée du constructeur. Les valeurs numériques inconnues sont imputées par la médiane des valeurs de travail de l’entraînement, zéros structurels compris. Une colonne totalement manquante reçoit zéro. Un indicateur binaire inconnu reçoit −1. Certaines variables numériques disposent d’un indicateur dédié.
 
-## Configurations and outputs
+Les modalités manquantes, les refus de déclaration du chiffre d’affaires, les modalités rares regroupées et les modalités inédites restent distincts. La casse et les espaces sont normalisés. Les seuils de 1, 10, 30 (configuration retenue) et 100 lignes d’entraînement ont été examinés à partir des effectifs. Le seuil ne dépend ni de la validation ni de la cible.
 
-- full, linear | 44 candidates to 66 engineered fields to 248 encoded columns.
-- full, tree | 44 candidates to 66 engineered fields to 248 encoded columns.
-- reduced, linear | 44 candidates to 60 engineered fields to 242 encoded columns.
-- reduced, tree | 44 candidates to 60 engineered fields to 242 encoded columns.
-- no_history, linear | 44 candidates to 49 engineered fields to 231 encoded columns.
-- no_history, tree | 44 candidates to 49 engineered fields to 231 encoded columns.
+Les pipelines linéaires utilisent `log1p` pour les deux montants déjà log-transformés et six autres variables financières non négatives. Le délai depuis le dernier tour reste sur l’échelle brute car `log1p` ne réduit pas l’asymétrie absolue sur les observations d’entraînement où ce délai s’applique. Les représentations brute et logarithmique d’une même variable ne coexistent pas. Les variables continues des modèles linéaires sont standardisées après imputation, tandis que les indicateurs et catégories encodées conservent leur échelle. Les arbres utilisent les valeurs brutes. Le taux de croissance reste signé. Cette étape ne plafonne pas les extrêmes, ne rééchantillonne pas, n’ajuste pas de classifieur et ne sélectionne pas définitivement de variables.
 
-With filing year enabled, full uses 42 source representations after consolidating two raw/log pairs. Added indicators capture quality and missingness.
-Reduced also drops commission share, nonaccredited investor share, and days since first observed round.
-No-history excludes all seven historical source variables and all history-derived indicators, while
-retaining current-filing signals. Filing year is included.
-All configurations exclude accession, CIK, file number, filing date and target from model inputs.
+## Configurations et sorties
 
-Each saved matrix is sparse and row-aligned to its split metadata. Test receives matrices and identifier
-metadata only. Development labels are separate from identifiers and predictors. Fit the unfitted factory
-inside each future chronological cross-validation fold. The saved artifacts use a single 2013–2017 fit
-for the declared development and test splits.
+| Variante | Mode | Candidates | Variables construites | Colonnes encodées |
+|---|---|---:|---:|---:|
+| Full | Linéaire | 44 | 66 | 248 |
+| Full | Arbres | 44 | 66 | 248 |
+| Reduced | Linéaire | 44 | 60 | 242 |
+| Reduced | Arbres | 44 | 60 | 242 |
+| No-history | Linéaire | 44 | 49 | 231 |
+| No-history | Arbres | 44 | 49 | 231 |
 
-- [Per-feature decisions](feature_configurations.csv)
-- [Ordered encoded columns](encoded_features.csv)
-- [Matrix dimensions](dimensions.csv)
-- [Cleaning rule counts](cleaning_summary.csv)
-- [Filing replay comparisons](builder_verification.csv)
-- [Extreme values by split](financial_extremes.csv)
-- [Training transformation diagnostics](feature_transformations.csv)
-- [Training-only rarity analysis](rare_categories.csv)
+Avec l’année de dépôt, Full emploie 42 représentations sources après regroupement de deux couples brut–log. Les indicateurs supplémentaires décrivent la qualité et les valeurs manquantes. Reduced retire la part des commissions, la part d’investisseurs non accrédités et le délai depuis le premier tour. No-history retire les sept variables historiques et tous leurs indicateurs. Les informations du dépôt courant et l’année restent disponibles. L’accession, le CIK, le numéro d’offre, la date exacte et la cible sont exclus des entrées des modèles.
+
+Les matrices creuses sont alignées sur les métadonnées de partition. Le test fournit les matrices et métadonnées. En développement, les labels, identifiants et prédicteurs sont séparés. En validation croisée chronologique, le pipeline doit être ajusté au sein de chaque pli. Les artefacts de ce rapport utilisent un seul ajustement sur 2013–2017 pour les partitions de développement et de test.
+
+- [Décisions par variable](feature_configurations.csv)
+- [Ordre des colonnes encodées](encoded_features.csv)
+- [Dimensions des matrices](dimensions.csv)
+- [Effectifs par règle de nettoyage](cleaning_summary.csv)
+- [Comparaisons du rejeu](builder_verification.csv)
+- [Valeurs extrêmes par partition](financial_extremes.csv)
+- [Diagnostic des transformations d’entraînement](feature_transformations.csv)
+- [Rareté des modalités en entraînement](rare_categories.csv)

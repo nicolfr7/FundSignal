@@ -1,57 +1,56 @@
-\section{Introduction and financial context}
-Private capital connects firms seeking funding with investors who must evaluate opportunities from incomplete disclosures. Equity issuances can finance operating growth, but subsequent offerings vary in timing, structure and purpose. An analyst working with an intake queue may therefore benefit from ranking filings by the likelihood of another observable financing notice. SEC Form D provides structured information on exempt offerings and a reproducible public basis for screening \cite{secdata,secform}.
+﻿\section{Introduction et contexte financier}
+Les marchés privés mettent en relation des entreprises en quête de financement et des investisseurs qui doivent évaluer les opportunités à partir d'informations incomplètes. Les émissions de titres de capital peuvent financer le développement de l'activité. Les offres ultérieures varient toutefois par leur calendrier, leur structure et leur objet. Lorsqu'un analyste reçoit de nombreux dossiers, il peut être utile de classer les dépôts selon la probabilité d'observer une autre déclaration de financement. Le formulaire D de la SEC fournit des informations structurées sur les offres exemptées et constitue une source publique reproductible pour cette présélection \cite{secdata,secform}.
 
-\textbf{Research question.} Can financial, structural and historical funding characteristics predict whether an issuer will report a new equity funding operation within the next 24 months? We operationalize this as a filing-level binary classification task. The endpoint is a subsequent eligible SEC notice as defined below. Stock returns, commercial success and progression to a named financing stage are outside this endpoint. The project combines financial interpretation of disclosures with data engineering, supervised learning and temporal evaluation, the three components needed to turn regulatory records into a defensible decision aid.
+\textbf{Question de recherche.} Les caractéristiques financières, structurelles et historiques d'un émetteur permettent-elles de prévoir la déclaration d'un nouveau financement en fonds propres dans les 24 mois suivants ? Nous formulons cette question comme une classification binaire au niveau du dépôt. L'événement étudié est une déclaration ultérieure éligible auprès de la SEC, selon les critères définis ci-dessous. Le rendement boursier, la réussite commerciale et le passage à un stade de financement nommé sont hors du périmètre de la cible. Le projet associe l'interprétation financière des déclarations, l'ingénierie des données et l'évaluation temporelle de modèles supervisés.
 
-The investigation asks whether nonlinear classifiers improve ranking over an additive model, whether a smaller feature set retains that signal, and whether the resulting scores can support a limited review budget. These questions require separate measurements of ranking, probability quality and the decisions made at fixed thresholds.
+Nous cherchons à savoir si les modèles non linéaires améliorent le classement face à un modèle additif, si une sélection plus restreinte conserve le signal et si les scores aident à choisir des dossiers lorsque la capacité de revue est limitée. Le classement, la qualité des probabilités et les décisions prises à un seuil fixe sont évalués séparément.
 
-\section{Dataset construction}
+\section{Construction du jeu de données}
 \label{sec:data}
-\subsection{Archives, screening and unit of observation}
-The data pipeline reads 67 consecutive quarterly SEC releases from 2010 Q1 through 2026 Q3. The acquisition script merges structured submission, offering, issuer and related-person data, with related records aggregated before joining to a filing. It records quarterly file counts and origins. Accession identifies a filing; the primary Central Index Key (CIK) identifies an issuer; the primary CIK plus filing number identifies an offering for deduplication. Identity fields and the exact filing date support joining and auditing and are excluded from predictors.
+\subsection{Archives, filtres et unité d'observation}
+Le pipeline lit 67 publications trimestrielles consécutives de la SEC, du T1 2010 au T3 2026. Le script d'acquisition fusionne les informations structurées de la déclaration, de l'offre, de l'émetteur et des personnes liées. Les données relatives à ces personnes sont agrégées avant la jointure au dépôt. Le script enregistre la provenance et les effectifs de chaque trimestre. L'identifiant d'accession désigne un dépôt. Le CIK principal désigne un émetteur. Le couple formé par ce CIK et le numéro de dossier identifie une offre pour le dédoublonnage. Les identifiants et la date exacte permettent les jointures et les vérifications, puis sont exclus des variables prédictives.
 
-Eligible events are initial Form D notices with an equity flag, a positive reported amount sold, identifiable issuer and offering, and a valid first-sale date no later than filing. Fund groups and investment-fund flags, business combinations and sales still to occur are excluded. Offerings that also report other security types can enter through the equity condition. Real estate is retained in the main population. After sorting by filing date and accession, only the earliest eligible filing for each CIK--file-number pair is kept. Same-day multiple offerings remain in the event stream for history and outcomes, while days with multiple eligible filings for one CIK are excluded as prediction anchors. Consequently, a row is an eligible filing anchor, and several anchors can belong to one issuer or correspond to related economic activity.
+Les événements éligibles sont des déclarations initiales Form D qui indiquent une composante en fonds propres, un montant vendu positif, un émetteur et une offre identifiables, ainsi qu'une date de première vente valide et au plus tard égale à la date du dépôt. Les fonds, les regroupements d'entreprises et les ventes à venir sont exclus. Une offre peut comporter d'autres titres si elle satisfait le critère de fonds propres. L'immobilier reste dans la population principale. Après tri par date et accession, seul le premier dépôt éligible de chaque couple CIK et numéro d'offre est conservé. Lorsqu'un même émetteur compte plusieurs offres le même jour, les événements restent dans l'historique et servent à construire les labels, mais ce jour est écarté comme ancre de prédiction. Une ligne correspond à un dépôt d'ancrage éligible. Plusieurs lignes peuvent concerner un même émetteur ou des opérations économiquement liées.
 
-\subsection{Point-in-time history and exact target}
-Let $\mathcal{D}_c$ be the set of distinct dates of eligible events for issuer $c$ after offering deduplication. For a retained anchor $(c,t)$, define $d^+(c,t)=\min\{d\in\mathcal{D}_c:d>t\}$, with $\min\varnothing=+\infty$. The implemented label is
+\subsection{Historique disponible à la date du dépôt et cible}
+Soit $\mathcal{D}_c$ l'ensemble des dates distinctes d'événements éligibles de l'émetteur $c$ après dédoublonnage. Pour une ancre conservée $(c,t)$, on définit $d^+(c,t)=\min\{d\in\mathcal{D}_c:d>t\}$, avec $\min\varnothing=+\infty$. Le label est défini par
 \begin{equation}
- Y_{c,t}=\mathbf{1}\{d^+(c,t)\leq t\oplus24\text{ calendar months}\},
- \qquad t\oplus24\text{ months}\leq C .
+ Y_{c,t}=\mathbf{1}\{d^+(c,t)\leq t\oplus24\text{ mois calendaires}\},
+ \qquad t\oplus24\text{ mois}\leq C .
  \label{eq:target}
 \end{equation}
-Here $C$ is the conservative observation end. The lower bound is strict and the horizon endpoint is inclusive. Calendar month arithmetic preserves dates where possible and handles month ends. The anchor must also be at least three years after the start of archive coverage. Follow-up completeness makes an observed negative an absence of an eligible future filing in the window. An unreported or separately reported financing can still have occurred.
+La date $C$ est la fin prudente de la période d'observation. La borne inférieure est stricte et l'échéance est incluse. Le calcul en mois calendaires préserve le jour lorsque c'est possible et gère les fins de mois. L'ancre doit aussi se situer au moins trois ans après le début de la couverture des archives. Avec un suivi complet, un label négatif signifie qu'aucun dépôt éligible n'a été observé dans la fenêtre. Un financement non déclaré ou déclaré ailleurs peut toutefois avoir eu lieu.
 
-History uses only dates $d<t$. Cumulative counts and reported amounts exclude all same-day filings. The most recent daily aggregate provides a previous single-offering amount only if one event occurred on that day. Earlier reported amounts describe initial filings and can differ from final proceeds. These choices separate features known at the anchor from the future search in Equation~\ref{eq:target}. The 2010 warm-up reduces left truncation, although activity before coverage or outside this source remains unobserved.
+L'historique utilise uniquement les dates $d<t$. Les compteurs cumulés et les montants déclarés excluent tous les dépôts du jour courant. Le montant de la dernière offre est disponible seulement si un événement unique a été observé ce jour-là. Les montants des déclarations initiales peuvent différer des fonds finalement encaissés. Ces règles séparent les informations disponibles à l'ancre de la recherche d'événements futurs dans l'équation~\ref{eq:target}. La période de constitution de l'historique débute en 2010 pour limiter la troncature à gauche. Les événements antérieurs à la couverture ou hors de cette source restent inobservables.
 
 \begin{table}[!htbp]\centering
-\caption{Full modelling corpus and column inventory. These are aggregate construction totals.}
+\caption{Corpus complet de modélisation et répartition des colonnes. Les effectifs sont agrégés.}
 \label{tab:corpus}
 \begin{tabular}{@{}lrrrr@{}}\toprule
-Corpus & Filings & Unique CIKs & Positive & Negative\\\midrule
-All eligible anchors &121,302&86,137&28,213&93,089\\
+Corpus & Dépôts & CIK distincts & Positifs & Négatifs\\\midrule
+Ancres éligibles &121,302&86,137&28,213&93,089\\
 \midrule
-Column inventory & Total & Candidates & Reference & Target\\
+Colonnes & Total & Candidates & Référence & Cible\\
  &49&44&4&1\\\bottomrule
 \end{tabular}
 \end{table}
 
-The builder checks continuous archive quarters, source counts, accession uniqueness and dates. The evaluation verifies the source digest, checks a 24-month follow-up for all 7,006 test anchors, and replays the seven history variables from raw filings, including quarter-truncated runs. The latest anchor was 27 September 2024, maturing 27 September 2026. The conservative cutoff was 29 September 2026. The dataset appendix lists the 49 published columns.
+La construction vérifie la continuité des trimestres, les effectifs par source, l'unicité des accessions et les dates. À l'évaluation, l'empreinte du fichier source est contrôlée et la couverture de 24 mois est vérifiée pour les 7,006 ancres de test. Les sept variables historiques sont recalculées depuis les dépôts bruts, y compris avec des coupures trimestrielles. La dernière ancre est le 27 septembre 2024 et son label arrive à maturité le 27 septembre 2026. La date de couverture prudente est le 29 septembre 2026. L'annexe consacrée aux données décrit les 49 colonnes publiées.
 
-\section{Exploratory evidence}
-The corpus prevalence is 23.26\%, while the training and development validation prevalences are 26.23\% and 23.64\%. Under this imbalance, accuracy can remain high even when a classifier flags no positive filings. Development-only supervised summaries reveal variation by company structure, industry and funding history. Strong associations are visible for reported past funding and recency (Figure~\ref{fig:historyeda}). Figure~\ref{fig:balance} shows the development class distribution. Across the development sample, binned follow-up rates range from 25.6\% for the displayed long-recency bin (1,168--4,276 days) to 65.1\% for the shortest bin (1--84 days). This is a comparison of observed groups with potentially different issuer mixes.
+\section{Analyse exploratoire}
+La prévalence atteint 23.26\% dans le corpus, 26.23\% dans l'entraînement et 23.64\% en validation. Dans ce contexte déséquilibré, l'exactitude peut être élevée même si le modèle ne signale aucun positif. L'analyse supervisée du seul jeu de développement montre que le taux de dépôt ultérieur varie selon la structure de l'entreprise, son secteur et l'historique de financement observé. Les montants antérieurs et la récence sont fortement associés à la cible (figure~\ref{fig:historyeda}). La figure~\ref{fig:balance} décrit la répartition des classes en développement. Le taux de dépôt ultérieur est de 25.6\% dans la plage de délais la plus longue (1,168--4,276 jours), contre 65.1\% dans la plus courte (1--84 jours). Ces groupes peuvent avoir des compositions différentes.
 
-Amounts and investor counts are right-tailed. Ratios inherit extremes from small denominators and inconsistent reporting. Missing historical recency or averages often reflects lack of observed earlier filings, whereas a missing offering amount can reflect an indefinite or unavailable declaration. A separate missingness representation preserves these distinctions. Entity type, sector, jurisdiction and reported revenue categories have uneven frequencies. In development, Pearson correlation for sales commission and commission share is approximately 0.999 and Spearman correlation for nonaccredited investor count and its share is approximately 0.999. Such correlations identify redundancy but do not establish that one variable can always replace another. These findings motivated logarithms for skewed amounts, conservative category pooling, explicit history flags and a direct no-history ablation. Nonlinear trees provide a complementary test of binned patterns and interactions suggested by the exploratory plots.
+Les montants et les nombres d'investisseurs ont des distributions asymétriques à droite. Des dénominateurs faibles ou des déclarations incohérentes produisent des ratios extrêmes. L'absence de délai ou de moyenne historique traduit souvent l'absence de dépôt antérieur observé. L'absence d'un montant d'offre peut signaler une valeur indéterminée ou indisponible. Des indicateurs distinguent ces cas. Les fréquences varient selon le type d'entité, le secteur, la juridiction et la catégorie de chiffre d'affaires. Dans le développement, la corrélation de Pearson entre commission de vente et part de commission est proche de 0.999, tout comme la corrélation de Spearman entre le nombre d'investisseurs non accrédités et leur proportion. Ces associations signalent des redondances possibles sans établir qu'une variable peut toujours remplacer l'autre. Elles ont motivé la transformation logarithmique des montants asymétriques, le regroupement prudent des modalités, les indicateurs d'historique et l'ablation des variables historiques. Les arbres donnent aussi un moyen de tester les interactions et non-linéarités suggérées par les figures.
 
 \begin{figure}[!htbp]\centering
 \begin{minipage}[t]{.49\linewidth}\centering
 \includegraphics[width=\linewidth]{history_eda.png}
-\caption{Development follow-up frequency by previously observed round count. Issuer mix varies across bins.}
+\caption{Fréquence de dépôt ultérieur selon le nombre de financements déjà observés en développement. La composition des groupes varie.}
 \label{fig:historyeda}
 \end{minipage}\hfill
 \begin{minipage}[t]{.47\linewidth}\centering
 \includegraphics[width=\linewidth]{class_balance.png}
-\caption{Filing counts by outcome and development year.}
+\caption{Nombre de dépôts par classe et année de développement.}
 \label{fig:balance}
 \end{minipage}
 \end{figure}
-

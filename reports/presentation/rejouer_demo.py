@@ -85,8 +85,14 @@ def portable_demo():
     print(f"Format du pipeline figé : {matrix.shape[1]} colonnes, {matrix.dtype}")
     print(f"Score L1 : {score:.6f} | seuil F1 : {cut!r} | classe : {int(score >= cut)}")
     print(f"Marge de référence SHAP : {contributions[-1]:+.5f}")
+    labels = {
+        "previous_reported_funding": "Fonds historiquement déclarés",
+        "days_since_last_round": "Délai depuis le dernier financement",
+        "entity_type": "Type d’entité",
+        "previous_average_round_amount": "Montant moyen historique",
+    }
     for group in top_groups:
-        print(f"  {group} : {group_contributions[group]:+.5f} log-odds")
+        print(f"  {labels.get(group, group)} : {group_contributions[group]:+.5f} log-odds")
     print(f"Marge reconstruite, tous groupes : {margin:+.5f}")
     print("Usage : prioriser la revue. Les contributions expliquent le score du modèle.")
 

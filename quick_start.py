@@ -1,4 +1,4 @@
-﻿"""Run offline inference with the published, hash-verified model bundles."""
+"""Run offline inference with the published, hash-verified model bundles."""
 import argparse
 import json
 from pathlib import Path
@@ -26,9 +26,9 @@ WINDOWS = (
 
 def verify(path, expected):
     if not path.is_file():
-        raise FileNotFoundError(f"Required publication file is missing: {path}")
+        raise FileNotFoundError(f"Fichier requis absent : {path}")
     if sha256(path) != expected:
-        raise ValueError(f"SHA-256 mismatch: {path}")
+        raise ValueError(f"Empreinte SHA-256 différente : {path}")
 
 
 def load_release(root=ROOT):
@@ -52,7 +52,7 @@ def load_release(root=ROOT):
                 or list(bundle["groups"]) != decision["groups"] or list(mask.groups) != decision["groups"]
                 or mask.include_year or params["scale_pos_weight"] != 1
                 or any(params.get(k) != v for k, v in decision["parameters"].items())):
-            raise ValueError(f"Frozen decision mismatch: {recipe}")
+            raise ValueError(f"Décision figée incohérente : {recipe}")
         models[recipe] = (pipeline, decision["thresholds"]["f1"])
     frame = pd.read_csv(root / DATA, dtype={k: str for k in (*ID[:3], *CATEGORICAL)},
                         parse_dates=["filing_date"])
@@ -61,10 +61,10 @@ def load_release(root=ROOT):
             or frame[ID].isna().any().any() or frame.accession_number.duplicated().any()
             or not frame.filing_date.is_monotonic_increasing or frame[TARGET].isna().any()
             or set(frame[TARGET]) != {0, 1} or int(frame[TARGET].sum()) != 28213):
-        raise ValueError("Unexpected dataset schema or counts.")
+        raise ValueError("Le schéma ou les effectifs du jeu de données sont inattendus.")
     for start, stop, count in WINDOWS:
         if frame.filing_date.between(start, stop, inclusive="left").sum() != count:
-            raise ValueError(f"Unexpected temporal partition: {start} through {stop}")
+            raise ValueError(f"Partition temporelle inattendue : {start} à {stop}")
     return frame, models
 
 
@@ -91,7 +91,7 @@ def evaluate_holdout(frame, models, root=ROOT):
         result = metrics(cohort[TARGET].to_numpy(), scores, cut)
         if reference is not None:
             np.testing.assert_allclose([result[k] for k in keys], reference.loc[recipe, list(keys)].astype(float),
-                                       rtol=0, atol=1e-8, err_msg=f"Archived metric mismatch: {recipe}")
+                                       rtol=0, atol=1e-8, err_msg=f"La métrique diffère de la référence archivée : {recipe}")
             np.testing.assert_array_equal([result[k] for k in ("tp", "tn", "fp", "fn")],
                                           reference.loc[recipe, ["tp", "tn", "fp", "fn"]].astype(int))
         rows.append({"model": recipe, "threshold": cut, **{k: result[k] for k in keys}})
@@ -99,24 +99,24 @@ def evaluate_holdout(frame, models, root=ROOT):
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--evaluate", action="store_true", help="Recompute frozen candidate metrics on 2024.")
+    parser = argparse.ArgumentParser(description="Exécuter hors ligne les modèles figés dont les empreintes ont été vérifiées.")
+    parser.add_argument("--evaluate", action="store_true", help="Recalculer les métriques des deux modèles figés sur la cohorte 2024.")
     args = parser.parse_args()
     frame, models = load_release()
-    print(f"SHA-256 verified. {len(frame):,} filings, {frame.cik.nunique():,} issuers, {frame.shape[1]} columns.")
-    print(f"Positive filings: {frame[TARGET].sum():,} ({frame[TARGET].mean():.2%}).")
+    print(f"Empreintes SHA-256 vérifiées. {len(frame):,} dépôts, {frame.cik.nunique():,} émetteurs, {frame.shape[1]} colonnes.")
+    print(f"Dépôts positifs : {frame[TARGET].sum():,} ({frame[TARGET].mean():.2%}).")
     sample = predictors(validation_sample(frame))
-    print("Deterministic validation sample (seed 42, identities omitted):")
+    print("Échantillon reproductible de validation (graine 42, identifiants omis).")
     for recipe, (pipeline, cut) in models.items():
         p = pipeline.predict_proba(sample)[:, 1]
-        print(f"  {recipe}, frozen F1 threshold {cut!r}")
+        print(f"  {recipe}, seuil F1 figé {cut!r}")
         for i, value in enumerate(p, 1):
-            print(f"    sample {i}: score={value:.6f}, predicted={int(value >= cut)}")
+            print(f"    observation {i} : score={value:.6f}, classe prédite={int(value >= cut)}")
     if args.evaluate:
         n, positives, results, verified = evaluate_holdout(frame, models)
-        print(f"\nJanuary–September 2024: {n:,} filings, {positives:,} positives.")
-        print(results.to_string(index=False, float_format=lambda x: f"{x:.8f}"))
-        print("Archived aggregates match." if verified else "Archived aggregate reference is absent.")
+        print(f"\nJanvier à septembre 2024 : {n:,} dépôts, {positives:,} positifs.")
+        print(results.rename(columns={"model":"Modèle", "threshold":"Seuil", "average_precision":"AP", "roc_auc":"ROC-AUC", "brier":"Brier", "f1":"F1", "recall":"Rappel", "precision":"Précision"}).to_string(index=False, float_format=lambda x: f"{x:.8f}"))
+        print("Les métriques correspondent aux résultats archivés." if verified else "La référence agrégée archivée est absente.")
 
 
 if __name__ == "__main__":

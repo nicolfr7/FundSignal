@@ -1,12 +1,13 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage[margin=24mm,top=23mm,bottom=24mm]{geometry}
 \usepackage[T1]{fontenc}
+\usepackage[french]{babel}
 \usepackage{lmodern,microtype,amsmath,amssymb,booktabs,tabularx,longtable,graphicx,xcolor,caption,fancyhdr}
 \usepackage[hidelinks]{hyperref}
 \definecolor{navy}{HTML}{143952}
 \definecolor{muted}{HTML}{435969}
 \definecolor{wash}{HTML}{E8F0F5}
-\hypersetup{colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy,pdftitle={Predicting Subsequent Equity Funding Using Machine Learning and SEC Form D Data}}
+\hypersetup{colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy,pdftitle={Prédiction des financements en fonds propres ultérieurs par apprentissage automatique à partir des données SEC Form D}}
 \captionsetup{font=small,labelfont={bf,color=navy}}
 \graphicspath{{figures/}}
 \setlength{\parindent}{0pt}
@@ -19,7 +20,7 @@
 \renewcommand{\textfraction}{.12}
 \renewcommand{\floatpagefraction}{.72}
 \pagestyle{fancy}\fancyhf{}
-\fancyhead[L]{\small\color{muted} ESILV \enspace / \enspace MACHINE LEARNING PROJECT}
+\fancyhead[L]{\small\color{muted} ESILV \enspace / \enspace PROJET DE MACHINE LEARNING}
 \fancyhead[R]{\small\color{muted} SEC FORM D}
 \fancyfoot[R]{\small\thepage}
 \newcommand{\fig}[4]{\begin{figure}[!htbp]\centering\includegraphics[width=#4\linewidth]{#1}\caption{#2}\label{#3}\end{figure}}
@@ -39,20 +40,20 @@
 \vspace{19mm}
 {\color{navy}\rule{\linewidth}{1.1pt}\par}
 \vspace{7mm}
-{\Huge\bfseries\color{navy} Predicting Subsequent Equity Funding\\[2pt] Using Machine Learning\\[2pt] and SEC Form D Data\par}
+{\huge\bfseries\color{navy} Prédiction des financements en fonds propres ultérieurs par apprentissage automatique à partir des données SEC Form D\par}
 \vspace{9mm}
-{\Large Machine Learning Project\par}
-{\large Year 4 \enspace / \enspace Computer Science and Finance\par}
-{\large Academic Year 2026--2027\par}
+{\Large Projet de Machine Learning\par}
+{\large 4e année \enspace / \enspace Informatique et Finance\par}
+{\large Année universitaire 2026--2027\par}
 \vfill
 \begin{tabular}{@{}ll}
-\textbf{Professor} & N\'edra Mellouli (LAB 4 course handout)\\[4pt]
-\textbf{Team members} & [Full names to be confirmed]
+\textbf{Enseignante} & N\'edra Mellouli (support de cours LAB 4)\\[4pt]
+\textbf{Équipe} & [Noms complets à confirmer]
 \end{tabular}
 \vspace{12mm}
 \end{titlepage}\hypersetup{pageanchor=true}
 \pagenumbering{roman}
-\section*{Abstract}
+\section*{Résumé}
 \input{sections/abstract}
 \vspace{4mm}
 \compactcontents
@@ -64,9 +65,9 @@
 \input{sections/results}
 \input{sections/interpretation}
 \par
-\phantomsection\addcontentsline{toc}{section}{References}
+\phantomsection\addcontentsline{toc}{section}{Références}
 \bibliographystyle{plain}
-\bibliography{references}
+\begingroup\footnotesize\bibliography{references}\endgroup
 \clearpage
 \appendix
 \input{appendices/technical}

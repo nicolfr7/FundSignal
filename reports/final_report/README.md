@@ -1,10 +1,10 @@
-# Academic report
+# Rapport académique
 
-The final report synthesizes the completed ESILV Machine Learning project. The PDF contains aggregate results only. The cover and contributions appendix mark the unconfirmed team information. Nédra Mellouli is identified on the local LAB 4 course handout.
+Le rapport synthétise le projet de Machine Learning de l’ESILV à partir des résultats agrégés. La couverture et l’annexe des contributions signalent les informations d’équipe à confirmer. Nédra Mellouli est indiquée dans le support local du LAB 4.
 
-## Compile from source
+## Compiler à partir de la source
 
-From this directory, using pdfLaTeX and BibTeX (MiKTeX or TeX Live):
+À partir de ce répertoire, en utilisant pdfLaTeX et BibTeX (MiKTeX ou TeX Live):
 
 ```powershell
 pdflatex -interaction=nonstopmode -halt-on-error -jobname=Final_Report main.tex
@@ -13,16 +13,16 @@ pdflatex -interaction=nonstopmode -halt-on-error -jobname=Final_Report main.tex
 pdflatex -interaction=nonstopmode -halt-on-error -jobname=Final_Report main.tex
 ```
 
-`main.tex` defines the document and layout. `sections/` contains the narrative, `appendices/` contains the complete 49-field dictionary and supporting tables, and `references.bib` contains the bibliography. The figures are copies of public plots produced during the project. The temporal split diagram is typeset in LaTeX from the verified cohort counts. The PDF build requires neither SEC archives nor model artifacts.
+`main.tex` définit le document et la mise en page. `sections/` contient les sections, `appendices/` contient le dictionnaire des 49 colonnes et les tableaux complémentaires, et `references.bib` contient la bibliographie. Les figures sont des figures du projet composées en français. Le schéma du découpage temporel est composé en LaTeX à partir des effectifs vérifiés. La compilation ne nécessite ni les archives SEC ni les modèles.
 
-## Evidence map
+## Sources des résultats
 
-| Report content | Repository evidence |
+| Contenu du rapport | Sources dans le dépôt |
 |---|---|
-| Corpus, data definitions and split | [EDA tables](../eda/tables), [builder audit](../preprocessing/builder_verification.csv), [temporal split](../final_evaluation/tables/temporal_split.csv) |
-| Baselines and model selection | [Advanced comparison](../advanced_models/tables/model_comparison.csv), [feature selection](../feature_selection/feature_selection_report.md), [tuning results](../tuning/tables/model_comparison.csv) |
-| Resampling and calibration | [Matched operating points](../imbalance/tables/matched_operating_points.csv), [calibration report](../calibration/calibration_report.md), [frozen manifest](../../configs/frozen_decisions.json) |
-| Final discrimination and uncertainty | [Model comparison](../final_evaluation/tables/model_comparison.csv), [period comparison](../final_evaluation/tables/validation_test_comparison.csv), [paired uncertainty](../final_evaluation/tables/pairwise_comparisons.csv) |
-| Attribution and financial application | [SHAP stability](../final_evaluation/tables/shap_stability.csv), [capacity and lift](../final_evaluation/tables/lift_analysis.csv), [hypothetical costs](../final_evaluation/tables/cost_scenarios.csv) |
+| Corpus, définitions des données et répartition | [tableaux exploratoires](../eda/tables), [audit de construction](../preprocessing/builder_verification.csv), [découpage temporel](../final_evaluation/tables/temporal_split.csv) |
+| Données de référence et sélection des modèles | [Comparaison avancée](../advanced_models/tables/model_comparison.csv), [sélection des caractéristiques](../feature_selection/feature_selection_report.md), [résultats du réglage](../tuning/tables/model_comparison.csv) |
+| Rééchantillonnage et étalonnage | [Points d'exploitation correspondants](../imbalance/tables/matched_operating_points.csv), [rapport d'étalonnage](../calibration/calibration_report.md), [manifeste figé](../../configs/frozen_decisions.json) |
+| Discrimination et incertitude finales | [Comparaison de modèles](../final_evaluation/tables/model_comparison.csv), [comparaison de périodes](../final_evaluation/tables/validation_test_comparison.csv), [incertitude paire](../final_evaluation/tables/pairwise_comparisons.csv) |
+| Attribution et application financière | [stabilité SHAP](../final_evaluation/tables/shap_stability.csv), [capacité et lift](../final_evaluation/tables/lift_analysis.csv), [coûts hypothétiques](../final_evaluation/tables/cost_scenarios.csv) |
 
-The two full XGBoost validation APs, 0.5302 and 0.5326, apply to the with-year and without-year recipes respectively. Feature selection and tuning tables report different versions of the L1 and Top-20 models. Fixed-threshold and development F1 results also use different rules. Review the cohort, recipe and threshold before comparing numbers.
+Les deux AP de validation XGBoost complète, 0.5302 et 0.5326, s'appliquent respectivement aux configurations avec et sans année. Les tableaux de sélection et de réglage des fonctions indiquent différentes versions des modèles L1 et Top-20. Les résultats à seuil fixe et le développement F1 utilisent également des règles différentes.

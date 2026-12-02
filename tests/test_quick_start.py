@@ -1,4 +1,4 @@
-﻿"""Integration checks for the public inference release."""
+"""Integration checks for the public inference release."""
 import tempfile
 import unittest
 from pathlib import Path
@@ -31,7 +31,7 @@ class QuickStartTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "tampered.joblib"
             path.write_bytes(b"tampered")
-            with self.assertRaisesRegex(ValueError, "SHA-256 mismatch"):
+            with self.assertRaisesRegex(ValueError, "Empreinte SHA-256 différente"):
                 verify(path, "0" * 64)
 
 

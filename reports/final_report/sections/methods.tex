@@ -1,58 +1,56 @@
-﻿\section{Temporal validation and leakage prevention}
+﻿\section{Validation temporelle et prévention des fuites}
 \label{sec:time}
-Random row splits allow later filings to influence models used on earlier filings. They also mix recurring issuers across arbitrary partitions and can place training anchors whose labels require observations from the evaluation period. For a held-out window beginning at $s$, the fitting set admits only anchors with $t\oplus24\text{ months}<s$. Otherwise, the label at $t$ can depend on events at or after $s$. The split therefore discards two calendar years of \emph{anchors} before each held-out window. The corresponding filings can still contribute to history once their filing dates precede an anchor.
+Un découpage aléatoire peut faire intervenir des dépôts tardifs dans un modèle évalué sur des dépôts antérieurs. Il mélange aussi les émetteurs récurrents et peut inclure dans l'entraînement des ancres dont le label dépend de la période d'évaluation. Pour une fenêtre réservée débutant à $s$, l'entraînement admet uniquement les ancres telles que $t\oplus24\text{ mois}<s$. Sinon, le label à $t$ peut dépendre d'événements survenant à partir de $s$. Le découpage écarte ainsi deux années calendaires d'\emph{ancres} avant chaque période réservée. Les dépôts correspondants restent utilisables dans l'historique d'une ancre ultérieure.
 
 \begin{figure}[!htbp]\centering
-\setlength{\tabcolsep}{6pt}
-\small
+\setlength{\tabcolsep}{6pt}\small
 \begin{tabular}{ccccc}
-\colorbox{wash}{Train} & \colorbox{wash}{Purge} & \colorbox{wash}{Validation} &
-\colorbox{wash}{Purge} & \colorbox{wash}{Reserved test}\\
-2013--2017 & 2018--2019 & 2020--2021 & 2022--2023 & Jan--Sep 2024\\
+\colorbox{wash}{Entraînement} & \colorbox{wash}{Purge} & \colorbox{wash}{Validation} &
+\colorbox{wash}{Purge} & \colorbox{wash}{Test réservé}\\
+2013--2017 & 2018--2019 & 2020--2021 & 2022--2023 & Janv.--sept. 2024\\
 47,935 & 21,325 & 22,811 & 22,225 & 7,006\\
-\multicolumn{5}{c}{\rule{0pt}{4ex}$\text{Fit}\ \longrightarrow\ \text{mature train outcomes}\ \longrightarrow\
-\text{develop}\ \longrightarrow\ \text{mature development outcomes}\ \longrightarrow\ \text{evaluate}$}
+\multicolumn{5}{c}{\rule{0pt}{4ex}$\text{Ajustement}\ \longrightarrow\ \text{labels mûrs}\ \longrightarrow\
+\text{développement}\ \longrightarrow\ \text{labels mûrs}\ \longrightarrow\ \text{évaluation}$}
 \end{tabular}
-\caption{Main chronological split by anchor date. The last training and validation label deadlines were 29 December 2019 and 30 December 2023. The diagram shows information windows. The actual decision freeze was in December 2026.}
+\caption{Découpage chronologique principal par date d'ancre. Les dernières échéances sont le 29 décembre 2019 pour les labels d'entraînement et le 30 décembre 2023 pour ceux de validation. Le gel effectif des décisions date de décembre 2026.}
 \label{fig:time}
 \end{figure}
 
-Figure~\ref{fig:time} gives the main split. The two internal folds train on 2013 for validation in 2016, and on 2013--2014 for validation in 2017, with intervening purges. Preprocessing, feature ranking and shortlist construction use eligible fitting observations. The main validation window was used repeatedly to check finalists, probability mappings and operating thresholds. Its performance estimates therefore describe development, with possible selection optimism.
+La figure~\ref{fig:time} présente le découpage principal. Les deux plis internes entraînent respectivement sur 2013 et sur 2013--2014, puis valident en 2016 et en 2017 après les purges intermédiaires. Le prétraitement, le classement des variables et la présélection utilisent uniquement les observations admissibles à l'ajustement. La validation principale a servi à comparer les finalistes, les méthodes de calibration et les seuils de décision. Les performances associées décrivent le développement et peuvent être optimistes du fait de la sélection.
 
-EDA had access to previously published corpus-wide totals and such aggregate summaries as coverage and data-quality counts. Supervised relationships used development outcomes. At final evaluation, the two manifests and source and model fingerprints were checked, five validation probability series were reproduced, and 2024 predictions were hashed before their individual outcomes were joined. Earlier aggregate visibility and retrospective development distinguish this design from prospective deployment. Issuer overlap is allowed by design because score use includes returning and previously unseen issuers. Accession, issuer and offering identifiers are unavailable to the classifier.
+L'analyse exploratoire disposait de totaux déjà publiés pour le corpus et d'agrégats sur la couverture et la qualité des données. Les analyses supervisées utilisent les labels de développement. Lors de l'évaluation finale, les deux manifestes et les empreintes des données et des modèles ont été vérifiés. Cinq séries de probabilités de validation ont été reproduites. Les scores de 2024 ont été hachés avant la jointure aux labels individuels. L'accès préalable aux agrégats et le développement rétrospectif distinguent ce protocole d'un déploiement prospectif. Un même émetteur peut figurer dans plusieurs périodes puisque le score s'applique aux émetteurs récurrents et à ceux jamais vus. Le modèle ne reçoit ni accession, ni identifiant d'émetteur, ni numéro d'offre.
 
-\section{Data preparation}
-A shared rules layer validates domains and separates inapplicable values from missing reports. Inapplicable ratios and history quantities receive deterministic working zeros with indicators of applicability. Unknown quantities use training medians, with zero used when a training column is entirely missing. Unknown binary flags receive a dedicated value of $-1$. Domain checks flag inconsistent investor disclosures, zero investors with positive sales, inconsistent amounts and ambiguous latest history. Some inconsistencies mask dependent quantities. Reported financial extremes are retained. The preprocessing replay traced a maximum sold amount above USD 104 billion to the source records, illustrating why successful parsing does not establish economic accuracy.
+\section{Préparation des données}
+Des règles communes vérifient les domaines de validité et distinguent valeurs inapplicables et valeurs inconnues. Les ratios et quantités historiques inapplicables reçoivent un zéro de travail et un indicateur d'applicabilité. Les valeurs inconnues sont imputées par la médiane de l'entraînement. Une colonne entièrement manquante dans l'entraînement reçoit zéro. Un indicateur binaire inconnu reçoit la valeur $-1$. Les contrôles signalent des informations incohérentes sur les investisseurs, des ventes positives sans investisseur déclaré, des montants incohérents et un dernier jour historique ambigu. Certaines incohérences conduisent à masquer des variables dérivées. Les valeurs extrêmes déclarées sont conservées. Le rejeu du prétraitement a retrouvé dans les déclarations sources un montant vendu supérieur à 104 milliards de dollars. Une lecture correcte du fichier ne garantit donc pas l'exactitude économique du montant.
 
-Categorical values are normalized then one-hot encoded. Missing values, revenue refusals, unseen categories and pooled rare training categories remain distinct. The rare-category cutoff is 30 fitting rows. Linear models standardize continuous inputs after imputation and apply \(\log(1+x)\) to the assessed nonnegative amounts. Tree pipelines use raw numerical scales and preserve signed growth. Each raw/log pair has one working representation. The preprocessing matrices are sparse. XGBoost receives a dense \texttt{float32} design so zeros retain their intended meaning. Scaling, imputation statistics, category mappings and column masks are determined from training data.
+Les modalités sont normalisées puis encodées par indicatrices. Les valeurs manquantes, les refus de déclaration du chiffre d'affaires, les catégories inédites et les catégories rares regroupées restent distinctes. Le seuil de rareté est fixé à 30 lignes d'entraînement. Les modèles linéaires standardisent les variables continues après imputation et appliquent \(\log(1+x)\) à certains montants non négatifs. Les arbres utilisent les échelles brutes et conservent les taux de croissance signés. Chaque paire brute/log fournit une seule représentation de travail. Les matrices de prétraitement sont creuses. XGBoost reçoit une matrice dense \texttt{float32} pour préserver le sens des zéros. Les statistiques d'imputation et de standardisation, l'encodage et la sélection des colonnes sont déterminés sur l'entraînement.
 
 \begin{table}[!htbp]\centering
-\caption{Preprocessing configurations with filing year enabled. Engineered fields precede encoding. Final XGBoost feature groups use the separate selection recipe without filing year.}
+\caption{Configurations de prétraitement avec année de dépôt. La sélection des groupes XGBoost définitifs se fait séparément, sans l'année.}
 \label{tab:prep}
 \begin{tabularx}{\linewidth}{@{}lrrX@{}}\toprule
-Variant & Engineered & Encoded & Changes relative to Full\\\midrule
-Full &66&248& Consolidates two raw/log source pairs.\\
-Reduced &60&242& Drops commission share, nonaccredited-investor share and days since first observed round, with their associated indicators.\\
-No-history &49&231& Removes all seven historical inputs and their derived indicators.\\
+Variante & Variables construites & Colonnes encodées & Changements par rapport à Full\\\midrule
+Full &66&248& Regroupe deux paires de représentations brutes et logarithmiques.\\
+Réduite &60&242& Retire la part des commissions, la part d'investisseurs non accrédités et le délai depuis le premier tour observé, ainsi que leurs indicateurs.\\
+Sans historique &49&231& Retire les sept variables historiques et les indicateurs qui en dérivent.\\
 \bottomrule\end{tabularx}
 \end{table}
 
-The input field, engineered field and encoded column are different units. An industry source group can carry many indicator columns, and a numerical source group can carry a missingness flag in addition to its value. Table~\ref{tab:prep} describes preprocessing variants with year enabled. The feature-selection accounting in Section~\ref{sec:select} groups related representations under the selectable source groups.
+Une variable d'entrée, une variable construite et une colonne encodée sont trois unités distinctes. Le secteur peut donner plusieurs colonnes indicatrices. Un groupe numérique peut comporter un indicateur de valeur manquante en plus de la valeur. Le tableau~\ref{tab:prep} décrit les variantes avec l'année. La section~\ref{sec:select} regroupe les représentations apparentées en groupes sources sélectionnables.
 
-\section{Models and evaluation measures}
-\subsection{Models}
-The majority and stratified dummy classifiers establish decision references. The ultimate Dummy Prior reference assigns the 2013--2017 prevalence to every filing. It produces no discrimination and supplies a probability benchmark. Logistic regression uses an L2 penalty with $C=1$ in the baseline, a common sparse-encoded design and probability $p(x)=\sig(\beta_0+x^\top\beta)$. It is a useful benchmark for additive log-odds \cite{hastie}. For predicted probability $p$ and binary outcome $y$, the data-fit loss is $\ell(y,p)=-y\log p-(1-y)\log(1-p)$.
+\section{Modèles et métriques}
+\subsection{Modèles}
+Les classifieurs naïfs majoritaire et stratifié servent de références pour les décisions. Le Dummy Prior attribue à chaque dépôt la prévalence de 2013--2017. Son score constant fournit une référence probabiliste. La régression logistique de référence utilise la pénalisation L2 avec $C=1$, une représentation creuse commune et la probabilité $p(x)=\sig(\beta_0+x^\top\beta)$. Elle sert de référence pour une marge additive en log-odds \cite{hastie}. Pour une probabilité $p$ et un label binaire $y$, la perte d'ajustement est $\ell(y,p)=-y\log p-(1-y)\log(1-p)$.
 
-The decision tree recursively reduces Gini impurity, $1-\sum_k p_k^2$, by splits. The evaluated tree is capped at depth 8, with a minimum leaf size of 25. Random forests reduce individual-tree variability by aggregating probabilities, $\hat p(x)=B^{-1}\sum_{b=1}^{B}\hat p_b(x)$, from bootstrapped trees with random feature subsets \cite{breiman}. The evaluated forest uses 300 trees, depth at most 15 and square-root feature sampling. Gradient boosting adds trees sequentially along the loss gradient \cite{friedman}. XGBoost uses an additive margin $f_m=f_{m-1}+\eta h_m$ and the sigmoid to obtain a probability. Its regularized training objective takes the form
+L'arbre de décision réduit récursivement l'impureté de Gini, $1-\sum_k p_k^2$, par des séparations. Sa profondeur maximale est 8 et une feuille contient au minimum 25 observations. La forêt aléatoire réduit la variabilité d'un arbre en moyennant les probabilités $\hat p(x)=B^{-1}\sum_{b=1}^{B}\hat p_b(x)$ d'arbres ajustés sur des échantillons bootstrap avec des sous-ensembles aléatoires de variables \cite{breiman}. La forêt évaluée compte 300 arbres de profondeur maximale 15 et choisit un nombre de variables égal à la racine carrée de leur effectif. Le gradient boosting ajoute séquentiellement des arbres à partir du gradient de la perte \cite{friedman}. XGBoost utilise une marge additive $f_m=f_{m-1}+\eta h_m$ puis applique la sigmoïde. Son objectif régularisé est
 \[
   \sum_i \ell(y_i,\sig(f(x_i))) +
   \sum_m \left(\gamma T_m+\tfrac{\lambda}{2}\lVert w_m\rVert_2^2
   +\alpha\lVert w_m\rVert_1\right),
 \]
-where $T_m$ and $w_m$ are a tree's leaf count and weights \cite{xgboost}. Shrinkage, sampling, leaf constraints and regularization help control flexibility. Splits can represent sector-specific amount effects and interactions with observed financing history.
+où $T_m$ et $w_m$ désignent le nombre de feuilles de l'arbre et leurs poids \cite{xgboost}. Le taux d'apprentissage, le sous-échantillonnage, les contraintes sur les feuilles et la régularisation limitent la flexibilité. Les séparations peuvent représenter des effets de montant propres à un secteur ou des interactions avec l'historique.
 
-\subsection{Metrics}
-At cutoff $c$, a filing is flagged if $p\geq c$. The confusion matrix counts true positives (TP), false positives (FP), true negatives (TN) and false negatives (FN). Accuracy is $(TP+TN)/n$, precision is $TP/(TP+FP)$, recall is $TP/(TP+FN)$, and $F_1=2TP/(2TP+FP+FN)$. At 19.21\% test prevalence, an all-negative rule attains 80.79\% accuracy with zero recall.
+\subsection{Métriques}
+Au seuil $c$, le dépôt est signalé si $p\geq c$. La matrice de confusion compte les vrais positifs (TP), faux positifs (FP), vrais négatifs (TN) et faux négatifs (FN). L'exactitude vaut $(TP+TN)/n$, la précision $TP/(TP+FP)$, le rappel $TP/(TP+FN)$ et $F_1=2TP/(2TP+FP+FN)$. Avec une prévalence de test de 19.21\%, une règle toujours négative atteint 80.79\% d'exactitude et un rappel nul.
 
-ROC-AUC measures the probability that a positive outranks a negative, assigning half credit to ties. Average precision (AP) is $\sum_j(R_j-R_{j-1})P_j$ over score cutoffs, with precision $P_j$ and recall $R_j$. This step-weighted average differs from trapezoidal area under the precision--recall curve. AP is primary because it measures how well the ranking concentrates the positive minority and reflects the precision cost of pursuing more cases \cite{saito}. A constant score has AP equal to prevalence. The Brier score averages $(y-p)^2$ and log loss averages $\ell(y,p)$, attaching a larger cost to confident errors. Lift at review budget $K$ divides precision among the top $K$ by cohort prevalence.
-
+La ROC-AUC mesure la probabilité qu'un positif soit mieux classé qu'un négatif, avec un demi-crédit en cas d'égalité. La précision moyenne (AP) vaut $\sum_j(R_j-R_{j-1})P_j$ sur les seuils de score, où $P_j$ et $R_j$ sont la précision et le rappel. Cette somme pondérée diffère de l'aire trapézoïdale sous la courbe précision--rappel. L'AP est prioritaire car elle mesure la concentration des positifs et la précision perdue lorsqu'on élargit la revue \cite{saito}. Pour un score constant, l'AP vaut la prévalence. Le Brier est la moyenne de $(y-p)^2$. La perte logarithmique est la moyenne de $\ell(y,p)$ et pénalise davantage les erreurs confiantes. Le lift à un budget de $K$ rapporte la précision des $K$ premiers à la prévalence.

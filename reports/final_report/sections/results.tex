@@ -1,54 +1,58 @@
-\section{Final temporal test}
+\section{Test temporel final}
 \label{sec:final}
-The reserved cohort consists of 7,006 filings by 6,719 distinct issuers. Its 1,346 positives and 5,660 negatives correspond to 19.21\% prevalence and 4.21 negatives per positive. All five models score the same aligned observations. Figures~\ref{fig:pr} and~\ref{fig:roc} show the resulting discrimination. The primary L1 and compact Top-20 roles were fixed in the manifest. The test results in Table~\ref{tab:test} are evaluated once under the frozen protocol and can be replayed from its locked score file.
+La cohorte réservée comprend 7,006 dépôts de 6,719 émetteurs distincts. Elle compte 1,346 positifs et 5,660 négatifs, soit une prévalence de 19.21\% et 4.21 négatifs par positif. Les cinq modèles sont évalués sur les mêmes observations. Les figures~\ref{fig:pr} et~\ref{fig:roc} présentent leur discrimination. Le manifeste désigne L1 comme modèle principal et Top-20 comme modèle compact. Les résultats du tableau~\ref{tab:test} sont évalués sous le protocole figé et peuvent être reproduits à partir des scores verrouillés.
 
 \begin{table}[!htbp]\centering
-\caption{Final ranking and probability metrics, January--September 2024. Higher AP and ROC-AUC are preferable. Lower Brier and log loss are preferable.}
+\caption{Métriques finales de classement et de probabilité de janvier à septembre 2024. Une AP et une ROC-AUC plus élevées sont préférables. Un Brier et une perte logarithmique plus faibles sont préférables.}
 \label{tab:test}
 \begin{tabular}{@{}lrrrr@{}}\toprule
-Frozen model & AP & ROC-AUC & Brier & Log loss\\\midrule
+Modèle figé & AP & ROC-AUC & Brier & Perte logarithmique\\\midrule
 Dummy Prior & .19212 & .50000 & .16013 & .50287\\
-Logistic, Full Standard & .51522 & .79137 & .12422 & .39346\\
-XGBoost Full, without year & .54208 & .81318 & .12327 & .38506\\
-XGBoost L1, primary & .54212 & .81320 & .12339 & .38547\\
+Régression logistique Full Standard & .51522 & .79137 & .12422 & .39346\\
+XGBoost Full sans année & .54208 & .81318 & .12327 & .38506\\
+XGBoost L1, principal & .54212 & .81320 & .12339 & .38547\\
 XGBoost Top-20, compact & .54267 & .81420 & .12332 & .38651\\
 \bottomrule\end{tabular}
 \end{table}
 
-\fig{pr.png}{Reserved-test precision--recall curves. The horizontal baseline denotes the 19.21\% cohort prevalence. The legend reports step-weighted AP.}{fig:pr}{0.82}
-\fig{roc.png}{Reserved-test receiver operating characteristic curves. The diagonal is the random-ranking reference.}{fig:roc}{0.82}
+\fig{pr.png}{Courbes précision--rappel sur la cohorte réservée. La ligne horizontale indique sa prévalence de 19.21\%. La légende présente l'AP pondérée par les incréments de rappel.}{fig:pr}{0.82}
+\fig{roc.png}{Courbes ROC sur la cohorte réservée. La diagonale correspond à un classement aléatoire.}{fig:roc}{0.82}
 
-\subsection{Frozen decisions and change across periods}
-At 0.5, L1 flags fewer cases and achieves higher precision than under its F1 rule. The primary threshold gives 36.23\% precision, 73.48\% recall and F1 of 0.48528. It yields 989 true positives, 3,919 true negatives, 1,741 false positives and 357 false negatives. The 2,730 alerts are 39.0\% of the test queue. The two secondary rules reach 69.17\% (L1) and 70.58\% (Top-20) recall. Threshold choice therefore changes the queue substantially while leaving AP fixed. The compact model recovers more positive filings at its own F1 threshold, together with more false positives. Figure~\ref{fig:conf} and Appendix~\ref{app:results} report the operating rules.
+\subsection{Seuils figés et évolution entre périodes}
+Au seuil de 0.5, L1 signale moins de dépôts et obtient une meilleure précision qu'avec sa règle F1. Le seuil principal atteint 36.23\% de précision, 73.48\% de rappel et un F1 de 0.48528. Il donne 989 vrais positifs, 3,919 vrais négatifs, 1,741 faux positifs et 357 faux négatifs. Les 2,730 alertes représentent 39.0\% de la file. Les deux règles secondaires atteignent 69.17\% (L1) et 70.58\% (Top-20) de rappel. Le seuil modifie la file de revue sans modifier l'AP. Au seuil F1 qui lui est propre, le modèle compact retrouve davantage de positifs et produit davantage de faux positifs. La figure~\ref{fig:conf} et l'annexe~\ref{app:results} présentent les règles.
 
 \begin{table}[!htbp]\centering
-\caption{The primary model on validation and test. Classification metrics use the unchanged F1 threshold.}
+\caption{Modèle principal en validation et en test. Les métriques de classification utilisent le même seuil F1.}
 \label{tab:valtest}
 \begin{tabular}{@{}lrrr@{}}\toprule
-Metric & Validation 2020--2021 & Test 2024 & Difference\\\midrule
-Prevalence & .23642 & .19212 & $-.04430$\\
-Average precision & .53215 & .54212 & $+.00998$\\
+Métrique & Validation 2020--2021 & Test 2024 & Écart\\\midrule
+Prévalence & .23642 & .19212 & $-.04430$\\
+Précision moyenne & .53215 & .54212 & $+.00998$\\
 ROC-AUC & .79178 & .81320 & $+.02142$\\
-Brier score & .14448 & .12339 & $-.02109$\\
-Log loss & .43500 & .38547 & $-.04953$\\
-Precision & .4165 & .3623 & $-.0542$\\
-Recall & .7419 & .7348 & $-.0071$\\
+Score de Brier & .14448 & .12339 & $-.02109$\\
+Perte logarithmique & .43500 & .38547 & $-.04953$\\
+Précision & .4165 & .3623 & $-.0542$\\
+Rappel & .7419 & .7348 & $-.0071$\\
 $F_1$ & .5335 & .4853 & $-.0482$\\
 \bottomrule\end{tabular}
 \end{table}
 
-Figure~\ref{fig:valtest} compares both periods. A ranking can improve while a fixed cutoff becomes less productive. For prevalence $\pi$, precision is
+La figure~\ref{fig:valtest} compare les deux périodes. Le classement peut s'améliorer alors qu'un seuil fixe devient moins efficace. Pour une prévalence $\pi$, la précision vaut
 \[
   \frac{\pi\,\mathrm{TPR}}{\pi\,\mathrm{TPR}+(1-\pi)\,\mathrm{FPR}}.
 \]
-At a given TPR and FPR, a lower $\pi$ reduces precision. Here recall remains close to validation, the false-positive burden remains substantial, and L1 overstates the cohort event rate. The higher ROC-AUC and AP describe separation across cutoffs. The lower precision and F1 describe a particular decision boundary. The observed drop in Brier also occurs for the constant baseline, so a lower absolute Brier should be interpreted alongside calibration and prevalence.
+À taux de vrais et de faux positifs constants, une baisse de $\pi$ réduit la précision. Ici, le rappel reste proche de celui de validation, les faux positifs restent nombreux et L1 surestime la fréquence de l'événement. Les hausses de ROC-AUC et d'AP décrivent la séparation sur l'ensemble des seuils. Les baisses de précision et de F1 décrivent une décision à seuil fixe. Le Brier baisse aussi pour le modèle constant. Il doit donc être interprété avec la calibration et la prévalence.
 
-\fig{confusion.png}{Observed versus predicted classes for all final thresholds. The entries are filing counts on the same test cohort.}{fig:conf}{0.75}
+\fig{confusion.png}{Classes observées et prédites aux seuils finaux. Les cases comptent les dépôts de la même cohorte réservée.}{fig:conf}{0.75}
 
-\subsection{Paired uncertainty and temporal heterogeneity}
-We draw 1,000 bootstrap replications of CIKs with replacement and carry each sampled issuer's filings together. Both models in a contrast receive the same cluster draws, and the fitted models and thresholds stay fixed. L1 AP has a percentile 95\% interval of $[0.50578,0.57535]$. The L1 improvement over logistic AP is $+0.02691$ with interval $[+0.01313,+0.04097]$. L1 minus Top-20 is $-0.00055$ with interval $[-0.00573,+0.00507]$. The data support an AP advantage over logistic regression. The compact and full boosted contrasts leave performance ordering uncertain. No equivalence margin was tested.
+\subsection{Incertitude appariée et hétérogénéité temporelle}
+\begin{sloppypar}
+Nous réalisons 1,000 réplications bootstrap en tirant des CIK avec remise. Tous les dépôts d'un émetteur tiré sont conservés ensemble. Les modèles d'une comparaison reçoivent les mêmes tirages et ni les ajustements ni les seuils ne changent. L'intervalle percentile à 95\% de l'AP de L1 est $[0.50578,0.57535]$. Le gain d'AP sur la logistique vaut $+0.02691$ avec un intervalle $[+0.01313,+0.04097]$. L'écart entre L1 et Top-20 vaut $-0.00055$ avec un intervalle
+$[-0.00573,+0.00507]$.
+\end{sloppypar}
 
-Issuer clustering handles observed dependence within CIK, conditional on the fitted models and this calendar window. The procedure does not propagate model selection or refitting uncertainty and cannot represent common calendar shocks with only three quarters. The reported intervals are unadjusted for multiple comparisons. L1 quarterly APs are 0.5642, 0.5268 and 0.5396. The April--June cohort has the weakest of the three results. The short evaluation period limits inference about the stability of this pattern. Additional metrics and contrasts appear in Appendix~\ref{app:results}.
+Les données soutiennent un avantage d'AP sur la logistique. Les comparaisons entre modèles XGBoost laissent leur ordre incertain. Aucune marge d'équivalence n'a été testée.
 
-\fig{validation_test.png}{Performance on development validation and the later 2024 reserve for the same fitted models. The 2024 evaluation is retrospective.}{fig:valtest}{0.83}
+Le regroupement tient compte de la dépendance au sein d'un CIK, conditionnellement aux modèles ajustés et à la période. Il n'intègre pas l'incertitude de sélection ou de réajustement et ne peut pas représenter les chocs calendaires partagés avec seulement trois trimestres. Les intervalles ne sont pas corrigés pour les comparaisons multiples. L'AP de L1 vaut 0.5642, 0.5268 et 0.5396 par trimestre. D'avril à juin, elle est la plus faible. La brièveté du test limite l'interprétation de cette tendance. D'autres métriques et comparaisons figurent à l'annexe~\ref{app:results}.
 
+\fig{validation_test.png}{Performances de validation et de test 2024 pour les mêmes modèles ajustés. L'évaluation 2024 est rétrospective.}{fig:valtest}{0.83}

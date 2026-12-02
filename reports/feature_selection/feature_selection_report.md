@@ -1,16 +1,16 @@
-# Feature selection for subsequent SEC Form D funding
+# Sélection des variables
 
 ## 1. Introduction
 
-The task is to estimate whether a qualifying issuer will report another eligible equity financing within 24 calendar months. This is a filing outcome. It can miss private financings outside SEC Form D coverage or represent separate filings within one economic financing.
+La tâche consiste à prévoir si un émetteur déclarera un autre financement en fonds propres éligible dans les 24 mois calendaires. La cible porte sur les dépôts. Elle peut manquer des financements privés hors SEC Form D ou compter des déclarations distinctes pour une même opération économique.
 
-## 2. Feature Selection Objectives
+## 2. Objectifs de sélection des fonctions
 
-The analysis tests whether a smaller source design preserves validation average precision (AP), improves probability quality, or reduces computation and the train–validation gap. AP is the primary ranking criterion. ROC-AUC and Brier score provide complementary evidence. Classification metrics use 0.5.
+L’analyse cherche à déterminer si un ensemble de variables plus compact préserve l’AP de validation, améliore les probabilités ou réduit les coûts de calcul et l’écart entraînement–validation. L’AP est le critère principal, complétée par la ROC-AUC et le Brier. Les métriques de classification utilisent le seuil de 0,5.
 
-## 3. Temporal Validation Methodology
+## 3. Méthode de validation temporelle
 
-| fold | partition | rows | first_date | last_date | last_label_end | positive_rate |
+| Pli | Partition | lignes | Première date | Dernière date | Dernière échéance des labels | Prévalence |
 | --- | --- | --- | --- | --- | --- | --- |
 | 2016 | train | 8661 | 2013-01-02 00:00:00 | 2013-12-31 00:00:00 | 2015-12-31 00:00:00 | 0.2950 |
 | 2016 | purge | 19362 | 2014-01-02 00:00:00 | 2015-12-31 00:00:00 | 2017-12-31 00:00:00 | 0.2584 |
@@ -19,36 +19,36 @@ The analysis tests whether a smaller source design preserves validation average 
 | 2017 | purge | 19288 | 2015-01-02 00:00:00 | 2016-12-30 00:00:00 | 2018-12-30 00:00:00 | 0.2523 |
 | 2017 | validation | 10324 | 2017-01-03 00:00:00 | 2017-12-29 00:00:00 | 2019-12-29 00:00:00 | 0.2464 |
 
-For each fold, the last training label deadline precedes the first validation filing. Source masking, imputation, scaling and category encoding are fit using only fold training records. All ranking inputs used to evaluate a recipe in a fold came from its training rows. Held-out permutation and validation SHAP describe stability and do not feed the candidate evaluated in that window. The selected recipe is applied again using the full 2013–2017 train. The 2020–2021 outcomes enter only after the shortlisting decision. The 2024 labels remain sealed. A validation AP mean weights the two years equally.
+Pour chaque pli, la dernière date limite de l'étiquette de formation précède le premier dépôt de validation. Le masquage des sources, l'imputation, la mise à l'échelle et l'encodage de catégorie sont adaptés à l'aide seulement des dossiers de formation de pli. Toutes les entrées de classement utilisées pour évaluer une recette dans un pli provenaient de ses lignes d'entraînement. Held-out permutation et validation SHAP décrivent la stabilité et ne alimentent pas le candidat évalué dans cette fenêtre. La recette sélectionnée est appliquée à nouveau en utilisant l’entraînement 2013–2017 complet. Les résultats 2020–2021 entrent seulement après la décision de présélection. Les labels 2024 restent scellées. Une validation AP donne un poids égal aux deux années.
 
-## 4. Feature Group Definition
+## 4. Définition du groupe de variables
 
-The 44 candidate columns map to 40 admissible canonical groups. Filing year is excluded from subset experiments. Two existing log columns and the offering-availability indicator are grouped with their underlying amount fields. All levels of a selected categorical variable travel together. Prior-financing presence maps to prior-round count. The mapping explicitly records additional sources for ratios and joint quality indicators. Ranking budgets add prerequisite groups together when they fit. In reduced experiments excluded sources are masked before cleaning, and residual dependent columns are omitted. Aggregate quality flags are computed on the available inputs. Counts of original groups and encoded columns are reported independently.
+La carte des colonnes candidates 44 pour les groupes canoniques admissibles 40. L'année de dépôt est exclue des expériences sous-ensembles. Deux colonnes log existantes et l'indicateur offering-availability sont groupés avec leurs champs de montant sous-jacents. Tous les niveaux d'une variable de voyage sélectionnée ensemble. Les cartes de présence Prior-financing vers le nombre prior-round. La cartographie enregistre explicitement des sources supplémentaires pour les ratios et les indicateurs de qualité conjoints. Le classement des budgets ajoute des groupes préalables lorsqu'ils sont en place. Dans les expériences réduites, les sources exclues sont masquées avant le nettoyage, et les colonnes dépendantes résiduelles sont omises. Les drapeaux de qualité agrégés sont calculés sur les entrées disponibles. Les comptes de groupes originaux et les colonnes codées sont déclarés indépendamment.
 
-## 5. Filter Methods
+## 5. Méthodes de filtrage
 
-Each fold reports numeric variance, dominant share, raw and structural missingness, Pearson and Spearman correlations, mutual information and point-biserial or Cramer's V associations. Numeric MI combines missingness MI with the observed-data nearest-neighbor estimate. Discrete MI is empirical and can favor higher cardinality. P-values are descriptive and ignore within-issuer dependence. High correlation or structural absence is not a deletion rule.
+Chaque pli indique la variance numérique, la part dominante, l'absence brute et structurelle, les corrélations Pearson et Spearman, l'information mutuelle et les associations point-biserial ou Cramer's V. Le MI numérique combine le MI manquant avec l'estimation observed-data nearest-neighbor. Le MI discret est empirique et peut favoriser une cardinalité plus élevée. P-values sont descriptifs et ignorent la dépendance within-issuer. Une corrélation élevée ou une absence structurelle n'est pas une règle de suppression.
 
-| fold | method | left | right | corr |
+| Pli | Méthode | Gauche | Droite | Corrélation |
 | --- | --- | --- | --- | --- |
-| 2017 | pearson | sales_commission | commission_share | 0.9999 |
-| 2017 | pearson | nonaccredited_investor_count | nonaccredited_investor_share | 0.9990 |
-| 2017 | spearman | nonaccredited_investor_count | nonaccredited_investor_share | 0.9989 |
-| 2017 | spearman | sales_commission | commission_share | 0.9975 |
-| 2017 | spearman | previous_round_count | days_since_first_observed_round | 0.9752 |
-| 2017 | spearman | previous_round_count | previous_reported_funding | 0.9663 |
-| 2017 | spearman | previous_reported_funding | days_since_first_observed_round | 0.9631 |
-| 2017 | pearson | previous_average_round_amount | previous_single_round_amount | 0.9511 |
-| 2017 | pearson | offering_amount | amount_sold | 0.9454 |
-| 2016 | spearman | previous_average_round_amount | previous_single_round_amount | 0.9386 |
-| 2016 | spearman | previous_reported_funding | previous_average_round_amount | 0.9310 |
-| 2017 | spearman | amount_remaining | funding_completion_rate | -0.9092 |
+| 2017 | Poiréon | sales_commission | commission_share | 0.9999 |
+| 2017 | Poiréon | nonaccredited_investor_count | nonaccredited_investor_share | 0.9990 |
+| 2017 | Spearman | nonaccredited_investor_count | nonaccredited_investor_share | 0.9989 |
+| 2017 | Spearman | sales_commission | commission_share | 0.9975 |
+| 2017 | Spearman | previous_round_count | days_since_first_observed_round | 0.9752 |
+| 2017 | Spearman | previous_round_count | previous_reported_funding | 0.9663 |
+| 2017 | Spearman | previous_reported_funding | days_since_first_observed_round | 0.9631 |
+| 2017 | Poiréon | previous_average_round_amount | previous_single_round_amount | 0.9511 |
+| 2017 | Poiréon | offering_amount | amount_sold | 0.9454 |
+| 2016 | Spearman | previous_average_round_amount | previous_single_round_amount | 0.9386 |
+| 2016 | Spearman | previous_reported_funding | previous_average_round_amount | 0.9310 |
+| 2017 | Spearman | amount_remaining | funding_completion_rate | -0.9092 |
 
-## 6. L1 Regularization
+## 6. Régularisation L1
 
-Sparse standardized designs use liblinear with L1 penalty, a fixed seed and five C values. The predeclared L1 candidate uses C=0.1. The path assesses stability and sparsity within the folds. The final ranking refits only the fixed C on the full training window. Across folds, encoded levels and coefficients are compared by name.
+Les modèles standardisés Sparse utilisent la liblinéaire avec la pénalité L1, une graine fixe et cinq valeurs C. Le candidat prédéclaré L1 utilise C=0.1. Le sentier évalue la stabilité et la sparsité dans les plis. Le classement final ne refait que le C fixe sur la fenêtre d'entraînement complète. À travers les plis, les niveaux et coefficients encodés sont comparés par nom.
 
-| fold | C | nonzero_coefficients | selected_groups | average_precision | iterations |
+| Pli | C | Coefficients non nuls | Groupes retenus | AP | Itérations |
 | --- | --- | --- | --- | --- | --- |
 | 2016 | 0.0010 | 1 | 1 | 0.3882 | 6 |
 | 2016 | 0.0100 | 10 | 10 | 0.5012 | 18 |
@@ -61,50 +61,50 @@ Sparse standardized designs use liblinear with L1 penalty, a fixed seed and five
 | 2017 | 1.0000 | 157 | 39 | 0.5271 | 49 |
 | 2017 | 10.0000 | 181 | 40 | 0.5239 | 78 |
 
-## 7. XGBoost Feature Importance
+## 7. Importance de la fonctionnalité XGBoost
 
-The standard model is fitted with and without filing year on each fold. Total gain and split count are additive over encoded columns. Gain and cover are averaged with split-count weights. Correlated substitutes and multiple split opportunities can affect native importance.
+Le modèle standard est équipé avec et sans année de classement sur chaque pli. Le gain total et le nombre de fractions sont des colonnes additives sur des colonnes codées. Le gain et la couverture sont moyens avec les poids partition-count. Les substituts corrélés et les multiples possibilités de partage peuvent avoir une incidence sur l'importance autochtone.
 
-| filing_year | importance | fold_spearman |
+| Année de dépôt | Importance | Spearman entre plis |
 | --- | --- | --- |
-| False | gain | 0.8541 |
-| False | total_gain | 0.9545 |
-| False | weight | 0.9902 |
-| False | cover | 0.7293 |
-| True | gain | 0.8706 |
-| True | total_gain | 0.9535 |
-| True | weight | 0.9778 |
-| True | cover | 0.7821 |
+| Faux | gain | 0.8541 |
+| Faux | total_gain | 0.9545 |
+| Faux | Poids | 0.9902 |
+| Faux | couverture | 0.7293 |
+| Vrai | gain | 0.8706 |
+| Vrai | total_gain | 0.9535 |
+| Vrai | Poids | 0.9778 |
+| Vrai | couverture | 0.7821 |
 
-## 8. Grouped Permutation Importance
+## 8. Importance de la permutation groupée
 
-Each held-out year uses up to 1,500 rows and 3 fixed-seed repetitions per block. Financial amounts, investor disclosure fields and historical source records are shuffled in coherent blocks. The preprocessor recalculates current derived ratios and indicators, and historical mean and growth are rebuilt from their source fields. Individual rankings inside a joint block are therefore assessed using other evidence. Negative effects can arise from sampling variation, redundancy or an unstable signal.
+Chaque année held-out utilise jusqu'à 1,500 lignes et 3 fixed-seed répétitions par bloc. Les montants financiers, les champs d'information des investisseurs et les dossiers de sources historiques sont regroupés en blocs cohérents. Le préprocesseur recalcule les ratios et indicateurs dérivés actuels, et la moyenne historique et la croissance sont reconstruites à partir de leurs champs sources. Les classements individuels à l'intérieur d'un bloc commun sont donc évalués à l'aide d'autres éléments de preuve. Les effets négatifs peuvent résulter de la variation de l'échantillonnage, de la redondance ou d'un signal instable.
 
-| fold | block | ap_loss | ap_sd | auc_loss | brier_increase |
+| Pli | Bloc | Perte d’AP | Écart-type de l’AP | Perte d’AUC | Hausse du Brier |
 | --- | --- | --- | --- | --- | --- |
 | 2017 | funding_history | 0.1651 | 0.0169 | 0.0827 | 0.0264 |
 | 2016 | funding_history | 0.1206 | 0.0101 | 0.0736 | 0.0216 |
 | 2017 | investor_disclosures | 0.0180 | 0.0083 | 0.0077 | 0.0027 |
 | 2017 | offering_amounts | 0.0166 | 0.0047 | 0.0100 | 0.0026 |
 | 2017 | entity_type | 0.0157 | 0.0034 | 0.0208 | 0.0053 |
-| 2017 | industry | 0.0146 | 0.0063 | 0.0167 | 0.0039 |
+| 2017 | Industrie | 0.0146 | 0.0063 | 0.0167 | 0.0039 |
 | 2016 | entity_type | 0.0142 | 0.0054 | 0.0258 | 0.0057 |
 | 2016 | offering_amounts | 0.0101 | 0.0047 | 0.0148 | 0.0032 |
 | 2016 | state_or_country | 0.0082 | 0.0023 | 0.0041 | 0.0012 |
 | 2016 | days_from_first_sale_to_filing | 0.0076 | 0.0034 | 0.0055 | 0.0012 |
 
-## 9. SHAP-based Analysis
+## 9. Analyse SHAP
 
-TreeExplainer explained up to 500 rows per model and partition. Per-row additivity was verified against the XGBoost raw margin. Group values are summed across encoded columns for each row before computing their mean absolute magnitude. They describe the raw log-odds margin under the tree-path-dependent formulation. The method is sensitive to correlations and does not establish causality. [TreeExplainer documentation](https://shap.readthedocs.io/en/latest/generated/shap.TreeExplainer.html)
+TreeExplainer a expliqué jusqu'à 500 lignes par modèle et partition. L'additivité de Per-row a été vérifiée par rapport à la marge brute de XGBoost. Les valeurs de groupe sont additionnées à travers les colonnes codées pour chaque ligne avant de calculer leur magnitude absolue moyenne. Ils décrivent la marge brute log-odds sous la formulation tree-path-dependent. La méthode est sensible aux corrélations et ne permet pas d'établir la causalité. [Documentation de l'EreeExplainer](https://shap.readthedocs.io/en/latest/generated/shap.TreeExplainer.html)
 
-## 10. Feature Selection Experiments
+## 10. Expériences de sélection des variables
 
-There are 22 chronological XGBoost recipe evaluations across two folds. Full, Reduced, No-history, six Top-K sizes, L1 support and consensus are compared. Top-K uses training total gain. Consensus averages training-only MI, L1, total-gain and available training SHAP ranks. Chronological held-out permutation is a diagnostic. The budget was limited to eleven recipes per fold with fixed XGBoost settings. Their measured classifier fit time totals 30.0 seconds. The Top-K series replaces a sequential elimination search in this protocol.
+Il existe des évaluations chronologiques de la recette 22 XGBoost sur deux plis. Complet, réduit, No-history, six tailles Top-K, le support L1 et le consensus sont comparés. Top-K utilise le gain total de formation. Les moyennes de consensus sur l’entraînement seulement MI, L1, total-gain et la formation disponible SHAP rangent. La permutation chronologique held-out est un diagnostic. Le budget était limité à onze recettes par pli avec des paramètres XGBoost fixes. Leur classificateur mesuré correspond au temps d'ajustement total de 30.0 secondes. La série Top-K remplace une recherche d'élimination séquentielle dans ce protocole.
 
-| fold | configuration | group_count | encoded_count | average_precision | roc_auc | brier | ap_gap |
+| Pli | Configuration | Nombre de groupes | Colonnes encodées | AP | ROC-AUC | Brier | Écart d’AP entraînement–validation |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 2016 | full | 40 | 188 | 0.5249 | 0.7743 | 0.1584 | 0.3076 |
-| 2016 | reduced | 37 | 181 | 0.5272 | 0.7758 | 0.1584 | 0.3012 |
+| 2016 | pleine | 40 | 188 | 0.5249 | 0.7743 | 0.1584 | 0.3076 |
+| 2016 | réduit | 37 | 181 | 0.5272 | 0.7758 | 0.1584 | 0.3012 |
 | 2016 | no_history | 33 | 171 | 0.4441 | 0.7465 | 0.1661 | 0.3569 |
 | 2016 | top_10 | 10 | 53 | 0.5151 | 0.7657 | 0.1612 | 0.2675 |
 | 2016 | top_15 | 15 | 62 | 0.5212 | 0.7728 | 0.1597 | 0.2962 |
@@ -114,8 +114,8 @@ There are 22 chronological XGBoost recipe evaluations across two folds. Full, Re
 | 2016 | top_35 | 35 | 183 | 0.5242 | 0.7739 | 0.1585 | 0.3052 |
 | 2016 | l1_selected | 32 | 167 | 0.5267 | 0.7742 | 0.1586 | 0.3031 |
 | 2016 | consensus | 20 | 146 | 0.5217 | 0.7733 | 0.1591 | 0.2934 |
-| 2017 | full | 40 | 216 | 0.5349 | 0.7861 | 0.1498 | 0.2087 |
-| 2017 | reduced | 37 | 209 | 0.5388 | 0.7879 | 0.1496 | 0.1972 |
+| 2017 | pleine | 40 | 216 | 0.5349 | 0.7861 | 0.1498 | 0.2087 |
+| 2017 | réduit | 37 | 209 | 0.5388 | 0.7879 | 0.1496 | 0.1972 |
 | 2017 | no_history | 33 | 199 | 0.4563 | 0.7573 | 0.1576 | 0.2468 |
 | 2017 | top_10 | 10 | 56 | 0.5255 | 0.7808 | 0.1515 | 0.1677 |
 | 2017 | top_15 | 15 | 65 | 0.5301 | 0.7798 | 0.1512 | 0.1947 |
@@ -126,14 +126,14 @@ There are 22 chronological XGBoost recipe evaluations across two folds. Full, Re
 | 2017 | l1_selected | 37 | 211 | 0.5414 | 0.7887 | 0.1489 | 0.1968 |
 | 2017 | consensus | 20 | 174 | 0.5352 | 0.7866 | 0.1496 | 0.1876 |
 
-## 11. Feature Stability
+## 11. Stabilité des caractéristiques
 
-The stability table shows funding-history and filing characteristics by mean consensus rank, rank standard deviation, two-fold L1 selection frequency and Top-20 frequency. The prior-funding flag shares the prior-round-count group. Two windows give only three possible selection-frequency values. Correlation of ranks, Jaccard overlap and sign agreement provide complementary checks.
+Le tableau de stabilité montre funding-history et les caractéristiques de classement par degré de consensus moyen, écart-type de classement, fréquence de sélection two-fold L1 et fréquence Top-20. Le drapeau prior-funding partage le groupe prior-round-count. Deux fenêtres ne donnent que trois valeurs possibles de selection-frequency. Corrélation des grades, le chevauchement de Jaccard et l'accord de signature fournissent des contrôles complémentaires.
 
-| group | mean_consensus_rank | consensus_rank_sd | l1_selection_frequency | top_20_frequency |
+| Groupe | Rang moyen du consensus | Écart-type du rang du consensus | Fréquence de sélection L1 | Fréquence Top-20 |
 | --- | --- | --- | --- | --- |
 | previous_round_count | 2.5000 | 0.0000 | 1.0000 | 1.0000 |
-| industry | 3.8750 | 0.5303 | 1.0000 | 1.0000 |
+| Industrie | 3.8750 | 0.5303 | 1.0000 | 1.0000 |
 | days_since_last_round | 6.7500 | 0.7071 | 1.0000 | 1.0000 |
 | director_count | 7.7500 | 2.1213 | 1.0000 | 1.0000 |
 | previous_reported_funding | 12.1875 | 0.9723 | 0.0000 | 1.0000 |
@@ -143,7 +143,7 @@ The stability table shows funding-history and filing characteristics by mean con
 | funding_completion_rate | 15.3750 | 3.7123 | 1.0000 | 1.0000 |
 | previous_average_round_amount | 17.6875 | 7.5130 | 0.0000 | 0.5000 |
 
-| measure | comparison | value |
+| Mesure | Comparaison | Valeur |
 | --- | --- | --- |
 | rank_spearman | rank_mutual_information | 0.9456 |
 | rank_spearman | rank_total_gain | 0.9274 |
@@ -151,8 +151,8 @@ The stability table shows funding-history and filing characteristics by mean con
 | rank_spearman | rank_mean_abs_shap | 0.8550 |
 | rank_spearman | consensus_rank | 0.9094 |
 | rank_spearman | rank_top_k | 0.9274 |
-| group_jaccard | full | 1.0000 |
-| group_jaccard | reduced | 1.0000 |
+| group_jaccard | pleine | 1.0000 |
+| group_jaccard | réduit | 1.0000 |
 | group_jaccard | no_history | 1.0000 |
 | group_jaccard | top_10 | 0.6667 |
 | group_jaccard | top_15 | 0.7647 |
@@ -170,11 +170,11 @@ The stability table shows funding-history and filing characteristics by mean con
 | rank_spearman | held_out_permutation_blocks | 0.3415 |
 | rank_spearman | held_out_grouped_shap | 0.9090 |
 
-## 12. Model Performance Comparison
+## 12. Comparaison des performances du modèle
 
-The reproduced Full model yields AP 0.5326 on the main validation. Only the shortlisted recipes and the Full references were fitted for this comparison. Remaining configurations are reported on the internal windows. Logistic regression uses the same group list with its original linear preprocessor.
+Le modèle Full reproduit donne AP 0.5326 sur la validation principale. Seules les recettes présélectionnées et les références complètes ont été adaptées pour cette comparaison. Les configurations restantes sont signalées sur les fenêtres internes. La régression logistique utilise la même liste de groupes avec son préprocesseur linéaire original.
 
-| model | group_count | encoded_count | train_average_precision | average_precision | delta_average_precision | roc_auc | brier | ap_gap |
+| Modèle | Nombre de groupes | Colonnes encodées | AP en entraînement | AP | Δ AP | ROC-AUC | Brier | Écart d’AP entraînement–validation |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | xgboost_full | 40 | 247 | 0.6507 | 0.5326 | 0.0000 | 0.7911 | 0.1445 | 0.1180 |
 | xgboost_l1_selected | 39 | 246 | 0.6461 | 0.5314 | -0.0012 | 0.7910 | 0.1446 | 0.1147 |
@@ -183,104 +183,99 @@ The reproduced Full model yields AP 0.5326 on the main validation. Only the shor
 | logistic_l1_selected | 39 | 246 | 0.5466 | 0.5050 | -0.0276 | 0.7771 | 0.1486 | 0.0415 |
 | logistic_top_20 | 20 | 205 | 0.5440 | 0.5032 | -0.0294 | 0.7762 | 0.1489 | 0.0408 |
 
-## 13. Complexity and Pareto Analysis
+## 13. Complexité et analyse pareto
 
-The nondominated set maximizes mean internal AP while minimizing source groups, Brier, total leaves, fit time and AP range across folds. Among nondominated fits within the AP tolerance, the simpler option must also have fold AP range within 0.010 of the leader's range. The tolerances are operational limits and do not establish statistical equivalence.
+L'ensemble non dominé maximise la moyenne interne AP tout en minimisant les groupes sources, Brier, les feuilles totales, le temps d'ajustement et la gamme AP à travers les plis. Parmi les ajustements non dominés dans la tolérance AP, l'option plus simple doit également avoir la plage de pli AP dans 0.010 de la gamme leader. Les tolérances sont des limites opérationnelles et n'établissent pas d'équivalence statistique.
 
-| configuration | groups | encoded | average_precision | roc_auc | brier | fit_seconds | leaves | fold_ap_range | gap | pareto |
+| Configuration | Groupes | Colonnes encodées | AP | ROC-AUC | Brier | Ajustement (s) | Feuilles | Étendue de l’AP entre plis | Écart | pareto |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| l1_selected | 34.5000 | 189.0000 | 0.5340 | 0.7815 | 0.1537 | 1.5250 | 6950.5000 | 0.0147 | 0.2499 | True |
-| reduced | 37.0000 | 195.0000 | 0.5330 | 0.7818 | 0.1540 | 1.4618 | 6868.0000 | 0.0117 | 0.2492 | True |
-| top_35 | 35.0000 | 197.0000 | 0.5319 | 0.7811 | 0.1539 | 1.5115 | 6919.0000 | 0.0154 | 0.2543 | True |
-| top_30 | 30.0000 | 189.0000 | 0.5305 | 0.7796 | 0.1542 | 1.5180 | 7036.5000 | 0.0087 | 0.2589 | True |
-| full | 40.0000 | 202.0000 | 0.5299 | 0.7802 | 0.1541 | 1.5699 | 6961.0000 | 0.0099 | 0.2582 | True |
-| top_20 | 20.0000 | 159.5000 | 0.5295 | 0.7793 | 0.1546 | 1.3439 | 7142.5000 | 0.0140 | 0.2509 | True |
-| top_25 | 25.0000 | 173.0000 | 0.5292 | 0.7797 | 0.1545 | 1.4212 | 7116.5000 | 0.0143 | 0.2592 | True |
-| consensus | 20.0000 | 160.0000 | 0.5285 | 0.7800 | 0.1543 | 1.2692 | 6922.0000 | 0.0135 | 0.2405 | True |
-| top_15 | 15.0000 | 63.5000 | 0.5256 | 0.7763 | 0.1554 | 1.0185 | 7581.0000 | 0.0089 | 0.2455 | True |
-| top_10 | 10.0000 | 54.5000 | 0.5203 | 0.7732 | 0.1564 | 0.8927 | 7186.5000 | 0.0105 | 0.2176 | True |
-| no_history | 33.0000 | 185.0000 | 0.4502 | 0.7519 | 0.1619 | 1.4532 | 6850.5000 | 0.0122 | 0.3018 | True |
+| l1_selected | 34.5000 | 189.0000 | 0.5340 | 0.7815 | 0.1537 | 1.5250 | 6950.5000 | 0.0147 | 0.2499 | Vrai |
+| réduit | 37.0000 | 195.0000 | 0.5330 | 0.7818 | 0.1540 | 1.4618 | 6868.0000 | 0.0117 | 0.2492 | Vrai |
+| top_35 | 35.0000 | 197.0000 | 0.5319 | 0.7811 | 0.1539 | 1.5115 | 6919.0000 | 0.0154 | 0.2543 | Vrai |
+| top_30 | 30.0000 | 189.0000 | 0.5305 | 0.7796 | 0.1542 | 1.5180 | 7036.5000 | 0.0087 | 0.2589 | Vrai |
+| pleine | 40.0000 | 202.0000 | 0.5299 | 0.7802 | 0.1541 | 1.5699 | 6961.0000 | 0.0099 | 0.2582 | Vrai |
+| top_20 | 20.0000 | 159.5000 | 0.5295 | 0.7793 | 0.1546 | 1.3439 | 7142.5000 | 0.0140 | 0.2509 | Vrai |
+| top_25 | 25.0000 | 173.0000 | 0.5292 | 0.7797 | 0.1545 | 1.4212 | 7116.5000 | 0.0143 | 0.2592 | Vrai |
+| consensus | 20.0000 | 160.0000 | 0.5285 | 0.7800 | 0.1543 | 1.2692 | 6922.0000 | 0.0135 | 0.2405 | Vrai |
+| top_15 | 15.0000 | 63.5000 | 0.5256 | 0.7763 | 0.1554 | 1.0185 | 7581.0000 | 0.0089 | 0.2455 | Vrai |
+| top_10 | 10.0000 | 54.5000 | 0.5203 | 0.7732 | 0.1564 | 0.8927 | 7186.5000 | 0.0105 | 0.2176 | Vrai |
+| no_history | 33.0000 | 185.0000 | 0.4502 | 0.7519 | 0.1619 | 1.4532 | 6850.5000 | 0.0122 | 0.3018 | Vrai |
 
-| tolerance | ap_leader | parsimonious_choice | ap_difference |
+| Tolérance | Meilleure AP | Choix parcimonieux | Écart d’AP |
 | --- | --- | --- | --- |
 | 0.0020 | l1_selected | l1_selected | 0.0000 |
 | 0.0050 | l1_selected | top_20 | 0.0045 |
 | 0.0100 | l1_selected | top_15 | 0.0084 |
 
-## 14. Statistical Uncertainty
+## 14. Incertitude statistique
 
-There are 300 paired bootstrap replicates at the issuer level. Each draw retains all records of a sampled CIK. These percentile intervals condition on the fixed predictions and model choices. They do not account for common time shocks, refitting, or prior development use of 2020–2021. An interval covering zero does not establish equivalence.
+Il y a des répliques de bootstrap appariées 300 au niveau de l'émetteur. Chaque tirage conserve tous les enregistrements d'un échantillon CIK. Ces intervalles percentiles condition sur les prédictions fixes et les choix du modèle. Ils ne tiennent pas compte des chocs temporels communs, du réaménagement ou de l'utilisation antérieure de 2020–2021. Un intervalle couvrant zéro n'établit pas l'équivalence.
 
-| model_or_contrast | metric | ci_lower | ci_upper |
+| Modèle ou contraste | Métrique | Borne basse | Borne haute |
 | --- | --- | --- | --- |
-| xgboost_l1_selected minus xgboost_full_standard_no_year | roc_auc | -0.0013 | 0.0010 |
-| xgboost_l1_selected minus xgboost_full_standard_no_year | average_precision | -0.0031 | 0.0008 |
-| xgboost_l1_selected minus xgboost_full_standard_no_year | brier | -0.0001 | 0.0004 |
-| xgboost_top_20 minus xgboost_full_standard_no_year | roc_auc | -0.0028 | 0.0001 |
-| xgboost_top_20 minus xgboost_full_standard_no_year | average_precision | -0.0065 | -0.0012 |
-| xgboost_top_20 minus xgboost_full_standard_no_year | brier | 0.0001 | 0.0008 |
-| logistic_full minus xgboost_full_standard_no_year | roc_auc | -0.0174 | -0.0099 |
-| logistic_full minus xgboost_full_standard_no_year | average_precision | -0.0345 | -0.0204 |
-| logistic_full minus xgboost_full_standard_no_year | brier | 0.0031 | 0.0050 |
-| logistic_l1_selected minus xgboost_full_standard_no_year | roc_auc | -0.0174 | -0.0099 |
-| logistic_l1_selected minus xgboost_full_standard_no_year | average_precision | -0.0344 | -0.0203 |
-| logistic_l1_selected minus xgboost_full_standard_no_year | brier | 0.0031 | 0.0050 |
-| logistic_top_20 minus xgboost_full_standard_no_year | roc_auc | -0.0185 | -0.0106 |
-| logistic_top_20 minus xgboost_full_standard_no_year | average_precision | -0.0367 | -0.0223 |
-| logistic_top_20 minus xgboost_full_standard_no_year | brier | 0.0035 | 0.0053 |
+| xgboost_l1_selected moins xgboost_full_standard_no_year | roc_auc | -0.0013 | 0.0010 |
+| xgboost_l1_selected moins xgboost_full_standard_no_year | average_precision | -0.0031 | 0.0008 |
+| xgboost_l1_selected moins xgboost_full_standard_no_year | Brier | -0.0001 | 0.0004 |
+| xgboost_top_20 moins xgboost_full_standard_no_year | roc_auc | -0.0028 | 0.0001 |
+| xgboost_top_20 moins xgboost_full_standard_no_year | average_precision | -0.0065 | -0.0012 |
+| xgboost_top_20 moins xgboost_full_standard_no_year | Brier | 0.0001 | 0.0008 |
+| logistic_full moins xgboost_full_standard_no_year | roc_auc | -0.0174 | -0.0099 |
+| logistic_full moins xgboost_full_standard_no_year | average_precision | -0.0345 | -0.0204 |
+| logistic_full moins xgboost_full_standard_no_year | Brier | 0.0031 | 0.0050 |
+| logistic_l1_selected moins xgboost_full_standard_no_year | roc_auc | -0.0174 | -0.0099 |
+| logistic_l1_selected moins xgboost_full_standard_no_year | average_precision | -0.0344 | -0.0203 |
+| logistic_l1_selected moins xgboost_full_standard_no_year | Brier | 0.0031 | 0.0050 |
+| logistic_top_20 moins xgboost_full_standard_no_year | roc_auc | -0.0185 | -0.0106 |
+| logistic_top_20 moins xgboost_full_standard_no_year | average_precision | -0.0367 | -0.0223 |
+| logistic_top_20 moins xgboost_full_standard_no_year | Brier | 0.0035 | 0.0053 |
 
-## 15. Financial Interpretation
+## 15. Interprétation financière
 
-The difference between Full and No-history in mean internal AP is +0.0797. Recurrence of earlier financings can reflect repeat issuer activity or a propensity to report. Current amounts, amounts already sold and investor counts describe the transaction at the filing date. Issuer age, legal form, governance, sector and jurisdiction characterize capacity, registration context and cohort composition. Missing values can describe whether a financial measure is applicable or whether a detail was disclosed. Co-movement between these fields limits interpretation of any isolated importance.
+La différence entre Full et No-history dans la moyenne interne AP est +0.0797. La récurrence de financements antérieurs peut refléter une activité d'émetteur répétée ou une propension à déclarer. Les montants actuels, les montants déjà vendus et le compte de l'investisseur décrivent la transaction à la date de dépôt. L'âge, la forme juridique, la gouvernance, le secteur et la compétence des émetteurs caractérisent la capacité, le contexte d'enregistrement et la composition des cohortes. Les valeurs manquantes peuvent décrire si une mesure financière est applicable ou si un détail a été divulgué. Co-movement entre ces champs limite l'interprétation de toute importance isolée.
 
-## 16. Selected Feature Configurations
+## 16. Configurations des fonctionnalités sélectionnées
 
-The frozen recipes are **l1_selected, top_20**. The full-train Top-10, Top-15 and Top-20 unadjusted rankings are nested in the list below. Dependency-closed recipe membership is recorded separately.
+Les recettes figées sont **l1_selected, top_20**. Les classements sur l’entraînement complet Top-10, Top-15 et Top-20 non ajustés sont imbriqués dans la liste ci-dessous. L'adhésion à la recette Dependency-closed est enregistrée séparément.
 
-- Ranks 1–10 — entity_type, previous_reported_funding, previous_average_round_amount, industry, previous_round_count, days_since_first_observed_round, days_since_last_round, director_count, amount_sold, investor_count.
-- Ranks 11–15 — average_investment, offering_amount, minimum_investment, incorporation_jurisdiction, company_age.
-- Ranks 16–20 — state_or_country, days_from_first_sale_to_filing, funding_completion_rate, executive_count, amount_remaining.
+- Classements 1–10 — entity_type, previous_reported_funding, previous_average_round_amount, industrie, previous_round_count, days_since_first_observed_round, days_since_last_round, director_count, amount_sold, investor_count.
+- Classements 11–15 — average_investment, offering_amount, minimum_investment, incorporation_jurisdiction, company_age.
+- Classements 16–20 — state_or_country, days_from_first_sale_to_filing, funding_completion_rate, executive_count, amount_remaining.
 
 ### l1_selected
-- **Company Characteristics** — entity_type, incorporation_age_category, revenue_range, company_age.
-- **Financial Characteristics** — offering_amount, amount_sold, amount_remaining, minimum_investment, investor_count, nonaccredited_investor_count, sales_commission, finders_fee, has_nonaccredited_investors, funding_completion_rate, average_investment, nonaccredited_investor_share, commission_share.
-- **Funding History** — previous_round_count, previous_reported_funding, previous_average_round_amount, days_since_last_round, days_since_first_observed_round, previous_single_round_amount, funding_growth_rate.
-- **Geographic and Sector Characteristics** — industry, state_or_country, incorporation_jurisdiction.
-- **Governance** — proceeds_for_related_persons, related_person_count, executive_count, director_count, promoter_count, issuer_count.
-- **Offering Characteristics** — offering_over_one_year, includes_debt, includes_options, includes_acquirable_securities, includes_other_securities, filing_month.
-- **Missingness and Data Quality Indicators** — indicators depend on the retained source fields and the documented preprocessor.
-- **Excluded canonical groups** — days_from_first_sale_to_filing.
+- ** Caractéristiques de l'entreprise** — entity_type, incorporation_age_category, revenue_range, company_age.
+- **Caractéristiques financières** — offering_amount, amount_sold, amount_remaining, minimum_investment, investor_count, nonaccredited_investor_count, sales_commission, finders_fee, has_nonaccredited_investors, funding_completion_rate, average_investment, nonaccredited_investor_share, commission_share.
+- ** Historique du financement** — previous_round_count, previous_reported_funding, previous_average_round_amount, days_since_last_round, days_since_first_observed_round, previous_single_round_amount, funding_growth_rate.
+- **Caractéristiques géographiques et sectorielles** — industrie, state_or_country, incorporation_jurisdiction.
+- **Gouvernance** — proceeds_for_related_persons, related_person_count, executive_count, director_count, promoter_count, issuer_count.
+- **Caractéristiques d'offre** — offering_over_one_year, includes_debt, includes_options, includes_acquirable_securities, includes_other_securities, filing_month.
+- **Indicateurs de manque et de qualité des données** — Les indicateurs dépendent des champs sources retenus et du préprocesseur documenté.
+- ** Groupes canoniques exclus** — days_from_first_sale_to_filing.
 
 ### top_20
-- **Company Characteristics** — entity_type, company_age.
-- **Financial Characteristics** — offering_amount, amount_sold, amount_remaining, minimum_investment, investor_count, funding_completion_rate, average_investment.
-- **Funding History** — previous_round_count, previous_reported_funding, previous_average_round_amount, days_since_last_round, days_since_first_observed_round.
-- **Geographic and Sector Characteristics** — industry, state_or_country, incorporation_jurisdiction.
-- **Governance** — executive_count, director_count.
-- **Offering Characteristics** — days_from_first_sale_to_filing.
-- **Missingness and Data Quality Indicators** — indicators depend on the retained source fields and the documented preprocessor.
-- **Excluded canonical groups** — commission_share, filing_month, finders_fee, funding_growth_rate, has_nonaccredited_investors, includes_acquirable_securities, includes_debt, includes_options, includes_other_securities, incorporation_age_category, issuer_count, nonaccredited_investor_count, nonaccredited_investor_share, offering_over_one_year, previous_single_round_amount, proceeds_for_related_persons, promoter_count, related_person_count, revenue_range, sales_commission.
+- ** Caractéristiques de l'entreprise** — entity_type, company_age.
+- **Caractéristiques financières** — offering_amount, amount_sold, amount_remaining, minimum_investment, investor_count, funding_completion_rate, average_investment.
+- ** Historique du financement** — previous_round_count, previous_reported_funding, previous_average_round_amount, days_since_last_round, days_since_first_observed_round.
+- **Caractéristiques géographiques et sectorielles** — industrie, state_or_country, incorporation_jurisdiction.
+- **Gouvernance** — executive_count, director_count.
+- **Caractéristiques d'offre** — days_from_first_sale_to_filing.
+- **Indicateurs de manque et de qualité des données** — Les indicateurs dépendent des champs sources retenus et du préprocesseur documenté.
+- ** Groupes canoniques exclus** — commission_share, filing_month, finders_fee, funding_growth_rate, has_nonaccredited_investors, includes_acquirable_securities, includes_debt, includes_options, includes_other_securities, incorporation_age_category, issuer_count, nonaccredited_investor_count, nonaccredited_investor_share, offering_over_one_year, previous_single_round_amount, proceeds_for_related_persons, promoter_count, related_person_count, revenue_range, sales_commission.
 
 
-## 17. Limitations
+## 17. Limites
 
-Fold training sizes are modest and limited to the earliest years. The AP range is sensitive to base rates and temporal composition. Structural historical absence differs from a true first fundraising event. Hard group constraints can retain related fields jointly. Measured fit time depends on load and hardware. The SEC outcome and earlier validation comparisons limit claims about generalization.
+La taille de l'entraînement pliable est modeste et limitée aux premières années. La gamme AP est sensible aux taux de base et à la composition temporelle. L'absence historique structurelle diffère d'un véritable premier événement de collecte de fonds. Les contraintes de groupe dur peuvent conserver les domaines connexes conjointement. Le temps d'ajustement mesuré dépend de la charge et du matériel. Les résultats de la SEC et les comparaisons de validation antérieures limitent les allégations concernant la généralisation.
 
-## 18. Recommendations for Hyperparameter Tuning
+## 18. Recommandations pour le réglage de l'hyperparamètre
 
-Carry forward only the frozen recipes in section 16. Use purged forward validation to tune a limited parameter grid and evaluate probability quality on a later authorized window. Keep threshold choice separate from ranking. Revisit correlated attributions before any definitive removal.
+Reportez seulement les recettes figées dans la section 16. Utilisez la validation vers l'avant purgée pour régler une grille de paramètres limitée et évaluer la qualité de probabilité sur une fenêtre autorisée plus tard. Gardez le choix du seuil à l'écart du classement. Revisiter les attributions corrélées avant toute suppression définitive.
 
 ## 19. Conclusion
 
-The shortlisting rule chose **l1_selected, top_20** using internal temporal validation. The compact top_20 design retains 20 of 40 groups and
-205 of 247 encoded columns. On the main validation,
-its AP changes by -0.0038, Brier by +0.0005, and the AP gap
-moves from 0.1180 to 0.1112. The internal leader retains 39
-groups and yields validation AP 0.5314. The compact design is the useful complexity
-comparison, while the internal leader preserves a higher-capacity comparator. Final assessment remains reserved for 2024 after the specification is fixed.
+La validation temporelle interne présélectionne **l1_selected** et **top_20**. Top-20 conserve 20 groupes sur 40 et 205 colonnes sur 247. En validation principale, son AP varie de −0,0038 et son Brier de +0,0005. Son écart d’AP passe de 0,1180 à 0,1112. L1, en tête en interne, conserve 39 groupes et atteint 0,5314 d’AP en validation. Les deux configurations permettent de comparer compacité et capacité. Le test 2024 reste réservé jusqu’au gel.
 
-- [Internal fold results](tables/internal_cv_results.csv)
-- [Selected features](tables/selected_features.csv)
-- [Model comparison](tables/model_comparison.csv)
-- [Paired confidence intervals](tables/confidence_intervals.csv)
+- [Résultats du pli interne](tables/internal_cv_results.csv)
+- [Fonctions sélectionnées](tables/selected_features.csv)
+- [Comparaison de modèles](tables/model_comparison.csv)
+- [Intervalles de confiance séparés](tables/confidence_intervals.csv)
 - [Pareto frontier](figures/pareto_frontier.png)

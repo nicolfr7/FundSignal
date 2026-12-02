@@ -1,50 +1,50 @@
-\section{Dataset implementation and complete dictionary}
+\section{Construction du jeu et dictionnaire complet}
 \label{app:data}
-The acquisition script \code{prepare_sec_form_d.py} merges the filings and records an archive manifest. The dataset builder \code{build_ml_dataset.py} parses dates, normalizes CIKs, applies the eligibility and deduplication rules, aggregates strictly earlier CIK-days and builds the target in Equation~\ref{eq:target}. The raw archives support histories even when their filings are in a purge. Published ratios use valid positive denominators. Later preprocessing distinguishes structural absence from unknown inputs. Monetary fields are reported amounts. Supplementary preprocessing indicators are engineered downstream and therefore excluded from the 49-column dictionary.
+Le script \code{prepare_sec_form_d.py} fusionne les dépôts et enregistre le manifeste des archives. \code{build_ml_dataset.py} interprète les dates, normalise les CIK, applique les règles d'éligibilité et de dédoublonnage, agrège les jours strictement antérieurs et construit la cible de l'équation~\ref{eq:target}. Les archives alimentent l'historique, y compris pendant les purges. Les ratios publiés utilisent des dénominateurs positifs valides. Le prétraitement distingue l'absence structurelle d'une valeur inconnue. Les montants sont ceux déclarés. Le dictionnaire des 49 colonnes exclut les indicateurs construits en aval.
 
 \input{appendices/feature_dictionary}
 
-\section{Temporal folds and frozen model recipes}
+\section{Plis temporels et configurations figées}
 \label{app:models}
 \begin{table}[!htbp]\centering
-\caption{Internal chronological folds used for feature selection, tuning and out-of-fold calibration. Counts cover filing anchors.}
+\caption{Plis chronologiques pour la sélection, le réglage et la calibration hors pli. Effectifs au niveau du dépôt.}
 \label{tab:folds}
 \begin{tabular}{@{}lllll@{}}\toprule
-Fold & Fitting years & Purge years & Evaluation & Last fit label deadline\\\midrule
+Fold & Entraînement & Purge & Évaluation & Dernière échéance\\\midrule
 2016 & 2013 (8,661) & 2014--15 (19,362) & 2016 (9,588) & 2015-12-31\\
 2017 & 2013--14 (18,323) & 2015--16 (19,288) & 2017 (10,324) & 2016-12-31\\\bottomrule
 \end{tabular}
 \end{table}
 
 \begin{table}[!htbp]\centering
-\caption{Frozen tuning parameters and search bounds. The table rounds continuous values for display. The manifest contains the exact values.}
+\caption{Hyperparamètres figés et bornes de recherche. Les valeurs continues sont arrondies ici. Le manifeste donne les valeurs exactes.}
 \label{tab:params}
 \begin{tabular}{@{}lrrl@{}}\toprule
-Parameter & L1 & Top-20 & Search space\\\midrule
-Number of trees &179&160&100--800, integer\\
-Maximum depth &7&6&2--7, integer\\
-Learning rate &.088737&.028945&.01--.20, logarithmic\\
-Minimum child weight &11.192566&15.415834&1--30\\
-Row subsample &.853803&.690794&.50--1\\
-Column subsample &.899802&.907824&.50--1\\
-Split penalty &3.227809&3.825695&0--5\\
-L1 weight penalty &4.145996&3.447203&0--10\\
-L2 weight penalty &5.609503&.136101&.1--30, logarithmic\\\midrule
-Source groups &39&20&training-derived recipes\\
-Encoded columns &246&205&frozen preprocessing\\
-Leaves &2,514&3,651&observed fitted complexity\\
-Artifact bytes &95,149&127,099&saved bundle size\\\bottomrule
+Paramètre & L1 & Top-20 & Espace de recherche\\\midrule
+Nombre d’arbres &179&160&100--800, entier\\
+Profondeur maximale &7&6&2--7, entier\\
+Taux d’apprentissage &.088737&.028945&.01--.20, logarithmique\\
+Poids minimal des enfants &11.192566&15.415834&1--30\\
+Sous-échantillonnage des lignes &.853803&.690794&.50--1\\
+Sous-échantillonnage des colonnes &.899802&.907824&.50--1\\
+Pénalité de séparation &3.227809&3.825695&0--5\\
+Pénalité L1 &4.145996&3.447203&0--10\\
+Pénalité L2 &5.609503&.136101&.1--30, logarithmique\\\midrule
+Groupes sources &39&20&calculés sur l’entraînement\\
+Colonnes encodées &246&205&prétraitement figé\\
+Feuilles &2,514&3,651&complexité observée\\
+Taille en octets &95,149&127,099&taille du fichier modèle\\\bottomrule
 \end{tabular}
 \end{table}
-Both configurations use the binary logistic objective, histogram tree method, training log-loss evaluation, unit positive-class weight and original probabilities. The name L1 refers to the source-selection recipe. Both tuned boosted models separately have tree weight penalties. The manifest lists groups, parameters, model digests and exact thresholds. Top-20 has fewer inputs and trees while containing more leaves and a larger saved bundle.
+Les deux configurations utilisent l'objectif logistique binaire, les arbres par histogrammes, la perte logarithmique pour le suivi, un poids positif unitaire et les probabilités d'origine. Le nom L1 désigne ici la recette de sélection des variables sources. Les deux modèles appliquent par ailleurs des pénalités sur les poids des arbres. Le manifeste contient les groupes, les paramètres, les empreintes des modèles et les seuils exacts. Top-20 comporte moins de groupes et d'arbres, mais davantage de feuilles et un fichier plus volumineux.
 
-\section{Extended results and statistical intervals}
+\section{Résultats détaillés et intervalles}
 \label{app:results}
 \begin{table}[!htbp]\centering\small
-\caption{Frozen decision rules on 2024. The thresholds are rounded here. Precision for Dummy Prior is undefined because no positive predictions are issued.}
+\caption{Règles de décision figées sur 2024. Les seuils sont arrondis. Dummy Prior ne signale aucun positif, sa précision est indéfinie.}
 \label{tab:operating}
 \begin{tabular}{@{}llrrrrrrr@{}}\toprule
-Model & Cutoff & Precision & Recall & $F_1$ & TP & TN & FP & FN\\\midrule
+Modèle & Seuil & Précision & Rappel & $F_1$ & TP & TN & FP & FN\\\midrule
 L1 &.500000&.6631&.3217&.4332&433&5,440&220&913\\
 L1 &.302758&.3623&.7348&.4853&989&3,919&1,741&357\\
 L1 &.319889&.3768&.6917&.4878&931&4,120&1,540&415\\
@@ -52,60 +52,60 @@ Top-20 &.500000&.6787&.3076&.4233&414&5,464&196&932\\
 Top-20 &.291187&.3510&.7831&.4847&1,054&3,711&1,949&292\\
 Top-20 &.323235&.3780&.7058&.4924&950&4,097&1,563&396\\
 Full XGBoost &.500000&.6600&.3172&.4285&427&5,440&220&919\\
-Logistic &.500000&.7063&.2162&.3311&291&5,539&121&1,055\\
+Logistique &.500000&.7063&.2162&.3311&291&5,539&121&1,055\\
 Dummy &.500000&--&.0000&.0000&0&5,660&0&1,346\\
 \bottomrule\end{tabular}
 \end{table}
 
 \begin{table}[!htbp]\centering
-\caption{Primary L1 point estimates and 95\% issuer-cluster percentile intervals. Precision, recall and F1 use the primary cutoff.}
+\caption{Estimations L1 et intervalles percentiles à 95\% groupés par émetteur. La précision, le rappel et le F1 utilisent le seuil principal.}
 \label{tab:ci}
 \begin{tabular}{@{}lrrr@{}}\toprule
-Metric & Estimate & Lower & Upper\\\midrule
+Métrique & Estimation & Borne basse & Borne haute\\\midrule
 AP &.54212&.50578&.57535\\
 ROC-AUC &.81320&.79949&.82555\\
 Brier &.12339&.11933&.12778\\
-Log loss &.38547&.37450&.39728\\
-Precision &.36227&.34336&.38284\\
-Recall &.73477&.70839&.75844\\
+Perte logarithmique &.38547&.37450&.39728\\
+Précision &.36227&.34336&.38284\\
+Rappel &.73477&.70839&.75844\\
 F1 &.48528&.46414&.50572\\\bottomrule
 \end{tabular}
 \end{table}
 
 \begin{table}[!htbp]\centering
-\caption{Paired AP differences and 95\% issuer-cluster percentile intervals.}
+\caption{Écarts appariés d’AP et intervalles percentiles à 95\% groupés par émetteur.}
 \label{tab:contrasts}
 \begin{tabular}{@{}lrrr@{}}\toprule
-Contrast & Difference & Lower & Upper\\\midrule
-L1 less Dummy Prior &+.35000&+.31868&+.37930\\
-L1 less Logistic &+.02691&+.01313&+.04097\\
-L1 less Full XGBoost &+.00004&-.00719&+.00705\\
-L1 less Top-20 &-.00055&-.00573&+.00507\\
-Top-20 less Logistic &+.02745&+.01403&+.04156\\\bottomrule
+Comparaison & Écart & Borne basse & Borne haute\\\midrule
+L1 moins Dummy Prior &+.35000&+.31868&+.37930\\
+L1 moins Logistique &+.02691&+.01313&+.04097\\
+L1 moins Full XGBoost &+.00004&-.00719&+.00705\\
+L1 moins Top-20 &-.00055&-.00573&+.00507\\
+Top-20 moins Logistique &+.02745&+.01403&+.04156\\\bottomrule
 \end{tabular}
 \end{table}
 
-\fig{grouped_shap.png}{Leading grouped TreeSHAP importance on the 2020--2021 development validation cohort. Absolute contribution is measured in raw margin units.}{fig:groups}{0.83}
-\fig{subgroup.png}{L1 ranking by 2024 subgroup. The dot shows subgroup prevalence and the bar shows AP. Groups with insufficient support are excluded from the plot.}{fig:subgroup}{0.77}
+\fig{grouped_shap.png}{Principales contributions TreeSHAP groupées sur la validation 2020--2021. Les contributions absolues sont en unités de marge brute.}{fig:groups}{0.83}
+\fig{subgroup.png}{Classement L1 par sous-groupe en 2024. Le point indique la prévalence et la barre l’AP. Les effectifs insuffisants sont exclus.}{fig:subgroup}{0.77}
 
 \clearpage
-\section{Reproducibility and contributions}
+\section{Reproductibilité et contributions}
 \label{app:repro}
-The final evaluation was versioned in commit \code{a90959a}. Its lock records \code{ebba5b5} as the pre-evaluation reference. The L1 and Top-20 decision manifest dates to 1 December 2026. The lock binds the two manifests, review protocol, individual score file, archived source and fitted artifacts through SHA-256. It predates the individual outcome join. A replay in the original environment reproduced all 41 public evaluation outputs byte-for-byte. The existing suite reports 55 tests covering preprocessing, baselines, advanced models, selection, tuning, class imbalance, calibration, explainability and final evaluation. The final-evaluation tests include score alignment, temporal maturity, hash tampering, bootstrap determinism, confusion and review-cost arithmetic, and grouped attribution reconstruction.
+L'évaluation finale a été versionnée au commit \code{a90959a}. Son verrou enregistre \code{ebba5b5} comme référence antérieure. Le manifeste de L1 et Top-20 date du 1er décembre 2026. Le verrou lie par SHA-256 les manifestes, le protocole de revue, les scores individuels, la source archivée et les artefacts ajustés. Il a précédé la jointure aux labels individuels. Un rejeu dans l'environnement d'origine a reproduit à l'octet près les 41 sorties publiques de l'évaluation. La suite historique de 55 tests couvre le prétraitement, les références, les modèles avancés, la sélection, le réglage, le déséquilibre, la calibration, SHAP et l'évaluation finale. Les tests de cette dernière vérifient l'alignement, la maturité, le rejet des empreintes altérées, le déterminisme du bootstrap, les calculs de confusion et de coûts, ainsi que la reconstruction des attributions groupées.
 
-From a clone, aggregate CSVs and figures support auditing and the academic PDF can be rebuilt using the LaTeX sources alone. Full reevaluation requires the ignored SEC source, fitted model bundles and private prediction lock identified in the project README. In the archived environment run \code{python final_evaluation.py evaluate} to use the lock. The initial \code{prepare} phase is documented for provenance and is intentionally bound to its recorded reference commit. A fresh acquisition or refit is a separate reconstruction path that may require the original archive snapshot and software hashes. No clean-clone end-to-end rerun was performed during report preparation.
+Depuis un clone, les CSV agrégés et les figures permettent l'audit. Les sources LaTeX permettent de reconstruire le PDF. L'évaluation complète exige les archives SEC ignorées par Git, les modèles ajustés et le verrou privé. Dans l'environnement archivé, la commande \code{python final_evaluation.py evaluate} exploite ce verrou. La phase \code{prepare} est liée au commit de référence pour conserver la provenance. Une nouvelle acquisition ou un nouvel ajustement constitue une reconstruction distincte, qui peut nécessiter l'instantané original et les empreintes logicielles. Aucun rejeu complet depuis un clone vierge n'a été exécuté pendant la rédaction initiale du rapport.
 
-\textbf{Individual contributions.} [Team members to confirm names and contribution statements.] The repository does not establish an individual attribution of tasks suitable for assessment. Git author accounts alone do not establish authorship of research, writing or analysis.
+\textbf{Contributions individuelles.} [Noms et contributions à confirmer par l'équipe.] Les comptes d'auteurs Git ne suffisent pas à attribuer les travaux de recherche, de rédaction ou d'analyse.
 
 
 \begin{table}[!htbp]\centering
-\caption{Coverage of the four LAB 4 assessment milestones. Weights follow the course handout.}
+\caption{Couverture des quatre étapes du LAB 4. Les pondérations sont celles du support de cours.}
 \label{tab:milestones}
 \begin{tabularx}{\linewidth}{@{}p{0.31\linewidth}rX@{}}\toprule
-Milestone & Weight & Evidence in the project\\\midrule
-Project definition and dataset selection & 15\% & Financial question, inclusion rules, 24-month outcome and corpus documentation.\\
-Data preparation and baseline & 25\% & Source reconciliation, leakage audit, point-in-time encodings and statistical baselines.\\
-Model development and experiments & 30\% & Purged folds, tree comparisons, feature selection, tuning and robustness checks.\\
-Final report and presentation & 30\% & Frozen evaluation, clustered uncertainty, attribution, financial interpretation and limitations.\\
+Étape & Poids & Éléments du projet\\\midrule
+Définition et choix des données & 15\% & Question financière, règles d’inclusion, cible à 24 mois et documentation du corpus.\\
+Préparation et références & 25\% & Rapprochement des sources, audit des fuites, encodage à date et références statistiques.\\
+Développement et expériences & 30\% & Plis purgés, comparaison des arbres, sélection, réglage et contrôles de robustesse.\\
+Rapport et soutenance & 30\% & Évaluation figée, incertitude groupée, attributions, interprétation financière et limites.\\
 \bottomrule\end{tabularx}
 \end{table}

@@ -1,56 +1,56 @@
 \begingroup\small
 \begin{longtable}{@{}p{0.36\linewidth}p{0.12\linewidth}p{0.46\linewidth}@{}}
-\caption{Complete published dataset dictionary in source-column order.}\label{tab:dictionary}\\
-\toprule Field & Role & Definition\\\midrule\endfirsthead
-\toprule Field & Role & Definition\\\midrule\endhead
+\caption{Dictionnaire des 49 colonnes, dans l’ordre du fichier publié.}\label{tab:dictionary}\\
+\toprule Champ & Rôle & Définition\\\midrule\endfirsthead
+\toprule Champ & Rôle & Définition\\\midrule\endhead
 \bottomrule\endfoot
-\texttt{accession\_number} & reference & Accession identifier of the initial notice.\\
-\texttt{cik} & reference & Primary issuer Central Index Key.\\
-\texttt{file\_number} & reference & SEC offering file number.\\
-\texttt{filing\_date} & reference & Calendar date of the current notice.\\
-\texttt{industry} & candidate & Reported industry group.\\
-\texttt{entity\_type} & candidate & Reported legal entity type.\\
-\texttt{state\_or\_country} & candidate & Reported state or country of the primary issuer.\\
-\texttt{incorporation\_jurisdiction} & candidate & Reported jurisdiction of incorporation.\\
-\texttt{incorporation\_age\_category} & candidate & Reported incorporation time-span category.\\
-\texttt{revenue\_range} & candidate & Reported revenue range.\\
-\texttt{offering\_amount} & candidate & Reported total amount offered, if available.\\
-\texttt{amount\_sold} & candidate & Reported amount sold at filing.\\
-\texttt{amount\_remaining} & candidate & Reported amount remaining to sell.\\
-\texttt{minimum\_investment} & candidate & Minimum investment accepted.\\
-\texttt{investor\_count} & candidate & Number of investors already participating.\\
-\texttt{nonaccredited\_investor\_count} & candidate & Number of nonaccredited investors already participating.\\
-\texttt{sales\_commission} & candidate & Reported sales commission amount.\\
-\texttt{finders\_fee} & candidate & Reported finders' fee amount.\\
-\texttt{proceeds\_for\_related\_persons} & candidate & Reported proceeds for related persons.\\
-\texttt{related\_person\_count} & candidate & Count of listed related persons.\\
-\texttt{executive\_count} & candidate & Count of related persons marked as executive officers.\\
-\texttt{director\_count} & candidate & Count of related persons marked as directors.\\
-\texttt{promoter\_count} & candidate & Count of related persons marked as promoters.\\
-\texttt{issuer\_count} & candidate & Number of issuers listed.\\
-\texttt{offering\_over\_one\_year} & candidate & Indicator for offering expected to last more than one year.\\
-\texttt{has\_nonaccredited\_investors} & candidate & Reported nonaccredited-investor indicator, including intended sales.\\
-\texttt{includes\_debt} & candidate & Offering includes debt.\\
-\texttt{includes\_options} & candidate & Offering includes options or similar acquisition rights.\\
-\texttt{includes\_acquirable\_securities} & candidate & Offering includes securities to be acquired upon exercise.\\
-\texttt{includes\_other\_securities} & candidate & Offering includes another type of security.\\
-\texttt{filing\_year} & candidate & Year of current filing.\\
-\texttt{filing\_month} & candidate & Month of current filing.\\
-\texttt{company\_age} & candidate & Filing year less reported incorporation year for valid ages.\\
-\texttt{days\_from\_first\_sale\_to\_filing} & candidate & Days between first sale and filing.\\
-\texttt{offering\_amount\_unavailable} & candidate & Indicator of unavailable offering amount.\\
-\texttt{funding\_completion\_rate} & candidate & Amount sold divided by offering amount.\\
-\texttt{average\_investment} & candidate & Amount sold divided by investor count.\\
-\texttt{nonaccredited\_investor\_share} & candidate & Nonaccredited investor count divided by investor count.\\
-\texttt{commission\_share} & candidate & Sales commission divided by amount sold.\\
-\texttt{log\_amount\_sold} & candidate & Natural logarithm of one plus amount sold.\\
-\texttt{log\_offering\_amount} & candidate & Natural logarithm of one plus offering amount.\\
-\texttt{previous\_round\_count} & candidate & Number of eligible offerings filed on earlier issuer-days.\\
-\texttt{previous\_reported\_funding} & candidate & Total amount sold across eligible earlier offerings.\\
-\texttt{previous\_average\_round\_amount} & candidate & Earlier reported amounts divided by earlier offering count.\\
-\texttt{days\_since\_last\_round} & candidate & Days between the anchor and most recent eligible earlier day.\\
-\texttt{days\_since\_first\_observed\_round} & candidate & Days since the first observed eligible issuer-day.\\
-\texttt{previous\_single\_round\_amount} & candidate & Amount from the latest earlier issuer-day if exactly one event occurred.\\
-\texttt{funding\_growth\_rate} & candidate & Current amount sold divided by the last unambiguous single amount, minus one.\\
-\texttt{target\_24m} & target & Indicator of a subsequent eligible issuer-day within 24 calendar months.\\
+\texttt{accession\_number} & référence & Accession de la déclaration.\\
+\texttt{cik} & référence & Identifiant de l'émetteur principal.\\
+\texttt{file\_number} & référence & Numéro de dossier de l'opération.\\
+\texttt{filing\_date} & référence & Jour de dépôt de la déclaration.\\
+\texttt{industry} & candidate & Groupe d'activité déclaré.\\
+\texttt{entity\_type} & candidate & Forme juridique de l'émetteur.\\
+\texttt{state\_or\_country} & candidate & État américain ou code de pays déclaré.\\
+\texttt{incorporation\_jurisdiction} & candidate & Juridiction de constitution.\\
+\texttt{incorporation\_age\_category} & candidate & Tranche de temps depuis la constitution.\\
+\texttt{revenue\_range} & candidate & Tranche de revenus déclarée, refus de divulguer inclus.\\
+\texttt{offering\_amount} & candidate & Montant de l'offre en USD nominaux.\\
+\texttt{amount\_sold} & candidate & Montant vendu au dépôt en USD nominaux.\\
+\texttt{amount\_remaining} & candidate & Montant restant à vendre en USD nominaux.\\
+\texttt{minimum\_investment} & candidate & Minimum accepté par investisseur en USD.\\
+\texttt{investor\_count} & candidate & Nombre d'investisseurs déjà engagés.\\
+\texttt{nonaccredited\_investor\_count} & candidate & Nombre d'investisseurs non accrédités déclarés.\\
+\texttt{sales\_commission} & candidate & Commissions déclarées en USD.\\
+\texttt{finders\_fee} & candidate & Honoraires d'intermédiation déclarés en USD.\\
+\texttt{proceeds\_for\_related\_persons} & candidate & Produit déclaré utilisé pour des personnes liées en USD.\\
+\texttt{related\_person\_count} & candidate & Nombre de personnes liées déclarées.\\
+\texttt{executive\_count} & candidate & Nombre de dirigeants déclarés.\\
+\texttt{director\_count} & candidate & Nombre d'administrateurs déclarés.\\
+\texttt{promoter\_count} & candidate & Nombre de promoteurs déclarés.\\
+\texttt{issuer\_count} & candidate & Nombre d'émetteurs sur la déclaration.\\
+\texttt{offering\_over\_one\_year} & candidate & Offre prévue au-delà d'un an.\\
+\texttt{has\_nonaccredited\_investors} & candidate & Offre déclarant des investisseurs non accrédités.\\
+\texttt{includes\_debt} & candidate & Dette incluse dans l'offre.\\
+\texttt{includes\_options} & candidate & Options incluses dans l'offre.\\
+\texttt{includes\_acquirable\_securities} & candidate & Titres susceptibles d'être acquis inclus.\\
+\texttt{includes\_other\_securities} & candidate & Autres titres inclus.\\
+\texttt{filing\_year} & candidate & Année de dépôt.\\
+\texttt{filing\_month} & candidate & Mois civil de dépôt.\\
+\texttt{company\_age} & candidate & Âge approximatif en années au dépôt.\\
+\texttt{days\_from\_first\_sale\_to\_filing} & candidate & Jours entre première vente et dépôt.\\
+\texttt{offering\_amount\_unavailable} & candidate & Indicateur d'indisponibilité du montant offert.\\
+\texttt{funding\_completion\_rate} & candidate & Montant vendu divisé par montant offert.\\
+\texttt{average\_investment} & candidate & Montant vendu moyen par investisseur.\\
+\texttt{nonaccredited\_investor\_share} & candidate & Part d'investisseurs non accrédités.\\
+\texttt{commission\_share} & candidate & Part du montant vendu affectée aux commissions, définition exacte à vérifier.\\
+\texttt{log\_amount\_sold} & candidate & Transformation logarithmique du montant vendu.\\
+\texttt{log\_offering\_amount} & candidate & Transformation logarithmique du montant offert.\\
+\texttt{previous\_round\_count} & candidate & Nombre d'opérations antérieures observées.\\
+\texttt{previous\_reported\_funding} & candidate & Somme des montants historiques reportés en USD.\\
+\texttt{previous\_average\_round\_amount} & candidate & Montant moyen des opérations antérieures.\\
+\texttt{days\_since\_last\_round} & candidate & Jours écoulés depuis la dernière opération observée.\\
+\texttt{days\_since\_first\_observed\_round} & candidate & Jours écoulés depuis la première opération observée.\\
+\texttt{previous\_single\_round\_amount} & candidate & Montant de la dernière opération observée.\\
+\texttt{funding\_growth\_rate} & candidate & Croissance relative du montant vendu depuis l'opération précédente.\\
+\texttt{target\_24m} & cible & Indicateur d'une nouvelle déclaration éligible dans les 24 mois.\\
 \end{longtable}\endgroup

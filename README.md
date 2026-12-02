@@ -1,6 +1,26 @@
-﻿## Quick Start
+﻿# Prédiction des financements en fonds propres ultérieurs par apprentissage automatique à partir des données SEC Form D
 
-The published CSV and two fitted XGBoost bundles are sufficient for offline inference and candidate-only evaluation. The tracked frozen manifest pins the SHA-256 of all three binary files. The bundles include fitted cleaning, preprocessing, category encoding, source selection, classifier and thresholds. Both use original probabilities, so neither the standalone calibrators nor out-of-fold models are required.
+Projet de quatrième année à l’ESILV, majeure Informatique et Finance. **Les informations financières, structurelles et historiques connues au moment d’un dépôt permettent-elles de prévoir un nouveau dépôt éligible du même émetteur dans les 24 mois ?** Le score sert à prioriser des dossiers à examiner sur les marchés privés. La cible décrit un événement réglementaire observable.
+
+[Rapport académique](reports/final_report/Final_Report.pdf) · [Soutenance](reports/presentation/Presentation_Finale.pdf) · [Notebooks](notebooks/) · [Évaluation finale](reports/final_evaluation/final_evaluation_report.md)
+
+## Données et résultats
+
+Les archives trimestrielles SEC Form D sont fusionnées au niveau du dépôt. Le projet retient les dépôts initiaux éligibles, déduplique les offres et reconstitue l’historique de l’émetteur à partir des dates strictement antérieures. Le jeu contient **121 302 dépôts**, **86 137 émetteurs**, **44 variables candidates**, quatre colonnes de référence et une cible. L’entraînement couvre 2013–2017, la validation 2020–2021 et le test janvier–septembre 2024. Deux purges de 24 mois séparent les trois cohortes. Les décisions ont été figées en décembre 2026 avant la jointure des scores avec les labels individuels du test rétrospectif.
+
+| Modèle figé | Précision moyenne (AP) | ROC-AUC | Brier |
+|---|---:|---:|---:|
+| Dummy Prior | 0,19212 | 0,50000 | 0,16013 |
+| Régression logistique Full | 0,51522 | 0,79137 | 0,12422 |
+| XGBoost Full sans année | 0,54208 | 0,81318 | 0,12327 |
+| XGBoost L1 | 0,54212 | 0,81320 | 0,12339 |
+| XGBoost Top-20 | 0,54267 | 0,81420 | 0,12332 |
+
+Sur 7 006 dépôts de test, L1 gagne 0,02691 d’AP sur la logistique, avec un intervalle à 95 % de [0,01313 ; 0,04097]. Le premier décile retrouve 455 dépôts positifs sur 701 dossiers, avec un lift de 3,38. La probabilité moyenne de L1 dépasse la fréquence observée (24,19 % contre 19,21 %) et son rappel est plus faible sans historique observable. Ces résultats soutiennent la priorisation de dépôts dans la population étudiée. L’utilité prospective et les coûts financiers réels restent à mesurer.
+
+## Démarrage rapide
+
+Les deux bundles XGBoost embarquent le prétraitement ajusté, les encodeurs, la sélection de variables et le classifieur. Ils utilisent les probabilités d’origine et les seuils du manifeste figé. Le script vérifie les empreintes des trois fichiers binaires avant de charger les modèles.
 
 ```powershell
 git clone https://github.com/nicolfr7/ProjetML.git
@@ -13,15 +33,11 @@ python -m venv .venv
 .venv/Scripts/python -m unittest discover -s tests -p test_quick_start.py -v
 ```
 
-On macOS or Linux, use `.venv/bin/python` instead. The clean verification uses 64-bit Windows and Python 3.12.10. The full requirements file pins the inference stack (NumPy 2.5.4, pandas 3.0.6, SciPy 1.18.1, scikit-learn 1.9.1, joblib 1.6.0, XGBoost 3.4.1 and Matplotlib 3.11.2) and the notebook and experimental tooling. Install dependencies before going offline. Load serialized joblib models only from a trusted checkout. SHA-256 checks rely on the trusted tracked manifest.
+Sous macOS ou Linux, utiliser `.venv/bin/python`. La vérification en environnement propre a été réalisée sous Windows 64 bits avec Python 3.12.10. Le fichier `requirements.txt` fixe les versions, notamment NumPy 2.5.4, pandas 3.0.6, SciPy 1.18.1, scikit-learn 1.9.1, joblib 1.6.0, XGBoost 3.4.1 et Matplotlib 3.11.2. Installer les dépendances avant l’utilisation hors ligne. Charger les fichiers joblib depuis un dépôt de confiance.
 
-### Level 1 — Published models and predictions
+### Niveau 1 — Prédictions et métriques des modèles publiés
 
-`quick_start.py` checks the dataset and model digests before deserialization, validates metadata and partition counts, then scores a fixed-seed validation sample and applies each frozen F1 threshold. It verifies published inputs only. The original archival integrity checker still requires the separate private inputs it pins.
-
-Use `--evaluate` to compare AP, ROC-AUC, Brier, F1, precision, recall and confusion counts on the original 7,006-row January–September 2024 holdout against `reports/final_evaluation/tables/model_comparison.csv`. This path performs inference and aggregate evaluation for the two released candidates. Baselines, bootstrap draws, full-period SHAP and the original evaluation lock remain part of the full archival workflow.
-
-To use the fitted models programmatically:
+`quick_start.py` contrôle les empreintes, le schéma et les cohortes. Il affiche les scores d’un échantillon de validation reproductible. Avec `--evaluate`, il compare l’AP, la ROC-AUC, le Brier, le F1, la précision, le rappel et les matrices de confusion des deux candidats aux [résultats archivés](reports/final_evaluation/tables/model_comparison.csv).
 
 ```python
 from quick_start import load_release, predictors, validation_sample
@@ -32,17 +48,17 @@ score = pipeline.predict_proba(predictors(validation_sample(frame, size=1)))[0, 
 decision = int(score >= threshold)
 ```
 
-The portable presentation demo uses a different deterministic validation filing (L1 probability 0.553648, positive). The original probability 0.373381 can be replayed with `--archived` and the private aligned data and SHAP cache. Those files include row-level references and are excluded from publication.
+La démonstration portable donne le score L1 **0,553648** sur un dépôt de validation. Le cas original à **0,373381** nécessite l’option `--archived` et les données alignées et le cache SHAP privés. Les trois tests de publication sont autonomes.
 
-### Level 2 — Experimental workflow and full archived evaluation
+### Niveau 2 — Expériences de développement et audit complet
 
-The complete discovery command is `python -m unittest discover -s tests -v` (55 existing tests and 3 release tests). In the clean publication snapshot, 42 tests passed. Four historical tests and five historical class setups errored because the private preprocessing and archive artifacts were absent. The tests that exercise the original hash chain and preprocessed split metadata require ignored local artifacts. The standalone release tests above require only the published files. The original experiments are documented in the stage reports and notebooks. To rerun them, the existing preprocessing entry point requires the merged SEC data and archive manifest for its reconstruction audit, along with the pinned dataset. Obtain matching files from the original archive or regenerate them at Level 3.
+Les [rapports intermédiaires](reports/) et les [notebooks](notebooks/) détaillent le prétraitement, les modèles de référence, la sélection de variables, le réglage Optuna, le rééquilibrage, la calibration et SHAP. Les scripts sont listés dans l’ordre au niveau suivant. Le prétraitement historique exige les données SEC fusionnées et le manifeste des archives. La commande `python final_evaluation.py evaluate` exige aussi les artefacts d’origine, notamment les métadonnées, les modèles de référence, les checkpoints, les scores individuels et le verrou.
 
-The original full evaluation command `python final_evaluation.py evaluate` requires the original ignored preprocessing outputs, raw-data provenance assets, intermediate checkpoints and manifests, baseline bundles, validation scores and locked final scores plus `artifacts/final_evaluation/evaluation_lock.json`. Restore the original tree and compatible versions, since a refit or a reserialization may produce different hashes. Use `quick_start.py --evaluate` for the published candidate-only path.
+La commande complète de tests est `python -m unittest discover -s tests -v`. Dans le projet équipé des artefacts historiques, les **58 tests** passent. Dans un clone propre, la suite complète compte 42 réussites. Quatre tests historiques et cinq initialisations de classes rencontrent une erreur liée aux artefacts privés absents.
 
-### Level 3 — Rebuild from SEC archives
+### Niveau 3 — Reconstruire les données depuis les archives SEC
 
-To reconstruct inputs, place the 67 quarterly ZIPs from 2010 Q1 through 2026 Q3 in `sec_form_d/raw/`, then run the following. Preserve any original frozen assets separately when undertaking reconstruction.
+Placer les 67 archives trimestrielles, du T1 2010 au T3 2026, dans `sec_form_d/raw/`. Sauvegarder les artefacts figés avant toute reconstruction.
 
 ```powershell
 python prepare_sec_form_d.py --local-only --first 2010q1 --last 2026q3
@@ -58,8 +74,8 @@ python calibration_threshold.py
 python model_explainability.py
 ```
 
-For acquisition from the SEC, the collector accepts `--email` with a real contact address instead of `--local-only`. Live archives may differ from the original snapshot. Reconstruction is a separate workflow and may fail original frozen hash checks.
+Pour télécharger les archives, le collecteur accepte `--email` avec une adresse de contact valide à la place de `--local-only`. Des archives mises à jour ou des artefacts recréés peuvent avoir des empreintes différentes. L’évaluation portable du niveau 1 doit utiliser les fichiers figés fournis.
 
-### Data provenance and redistribution
+### Provenance et redistribution
 
-The [SEC Form D datasets](https://www.sec.gov/data-research/sec-markets-data/form-d-data-sets) are derived from public filings. The [SEC reuse FAQ](https://www.sec.gov/about/webmaster-frequently-asked-questions) permits reuse of EDGAR public filing content. This project publishes a derived research extract. It retains public accession, issuer CIK, offering file number and filing date for provenance and temporal grouping. It omits person or issuer name fields, street addresses, email and phone fields, raw notices and individual model prediction files. Public identifiers can still link back to EDGAR filings. The SEC notes that compiled data can contain inaccuracies and does not replace the original filings.
+Les [données SEC Form D](https://www.sec.gov/data-research/sec-markets-data/form-d-data-sets) proviennent de dépôts publics. La [SEC autorise leur réutilisation](https://www.sec.gov/about/webmaster-frequently-asked-questions). Le CSV dérivé conserve l’accession, le CIK, le numéro d’offre et la date pour la traçabilité et le regroupement. Ces références publiques peuvent être rapprochées des dépôts EDGAR. Les champs de noms et coordonnées, les notices brutes et les fichiers individuels de prédiction sont exclus du jeu publié. En cas de divergence, consulter le dépôt original.

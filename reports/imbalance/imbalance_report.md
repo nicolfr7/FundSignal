@@ -1,13 +1,12 @@
-# Class imbalance in subsequent SEC Form D funding
+# Déséquilibre de classe dans le financement ultérieur de SEC Form D
 
 ## 1. Introduction
 
-The positive outcome is a subsequent eligible SEC financing declaration within 24 calendar months.
-This records observable filings and does not capture all economic fundraising.
+La classe positive correspond à un nouveau dépôt éligible auprès de la SEC dans les 24 mois calendaires. Le jeu recense des déclarations observables et couvre une partie des financements économiques.
 
-## 2. Class Imbalance Assessment
+## 2. Évaluation de l'équilibre de la catégorie
 
-| scope | rows | positives | negatives | positive_rate | negative_to_positive |
+| Périmètre | lignes | Positifs | Négatifs | Prévalence | Négatifs / positifs |
 | --- | --- | --- | --- | --- | --- |
 | fold_2016_train | 8661 | 2555 | 6106 | 0.2950 | 2.3898 |
 | fold_2016_purge | 19362 | 5004 | 14358 | 0.2584 | 2.8693 |
@@ -25,29 +24,29 @@ This records observable filings and does not capture all economic fundraising.
 | validation_2020 | 9824 | 2583 | 7241 | 0.2629 | 2.8033 |
 | validation_2021 | 12987 | 2810 | 10177 | 0.2164 | 3.6217 |
 
-## 3. Temporal Validation Methodology
+## 3. Méthode de validation temporelle
 
-The train is 2013–2017 and the main validation is 2020–2021. The 2018–2019 and 2022–2023 outer
-purges are preserved. The internal validations use the previously verified 2016 and 2017 windows.
-Fold-local feature lists come from the signed tuning artifacts and preprocessing is refit on the
-original fold train. The evaluation cohorts retain their original prevalence. The 2024 outcomes
-stay sealed. The standard fits reproduce the saved tuned internal AP. Explicit numeric zeros are
-preserved in dense float32 matrices.
+Le train est 2013–2017 et la validation principale est 2020–2021. L'extérieur de 2018–2019 et 2022–2023
+Les purges sont conservées. Les validations internes utilisent les fenêtres 2016 et 2017 précédemment vérifiées.
+Les listes de fonctionnalités Fold-local proviennent des artefacts d'accord signés et le prétraitement est réaménagé sur le
+train pliant d'origine. Les cohortes d'évaluation conservent leur prévalence initiale. Les résultats 2024
+Restez scellés. Les réglages standard reproduisent la AP interne sauvegardée. Les zéros numériques explicites sont
+conservé dans des matrices de flotteurs denses32.
 
-| recipe | fold | ap | prior_ap | explicit_train_zeros |
+| Recette | Pli | AP | AP de référence | Zéros explicites en entraînement |
 | --- | --- | --- | --- | --- |
 | top_20 | 2016 | 0.5415 | 0.5415 | 1112251 |
 | top_20 | 2017 | 0.5463 | 0.5463 | 2895759 |
 | l1_selected | 2016 | 0.5409 | 0.5409 | 1267081 |
 | l1_selected | 2017 | 0.5453 | 0.5453 | 3464698 |
 
-## 4. Class Weighting
+## 4. Pondération des classes
 
-Weights are 1, 1.25, 1.5, 2, 2.5, 3, 4 and the train-only negative-to-positive ratio.
-Duplicate realized weights are skipped. Weighting changes split and leaf optimization while
-keeping each original training row.
+Les poids sont 1, 1.25, 1.5, 2, 2.5, 3, 4 et le rapport train-only negative-to-positive.
+Les poids réalisés en double sont ignorés. La pondération change la division et l'optimisation des feuilles tout en
+garder chaque ligne d'entraînement originale.
 
-| recipe | experiment | average_precision | recall | precision | fpr | brier |
+| Recette | Expérience | AP | Rappel | Précision | Taux de faux positifs | Brier |
 | --- | --- | --- | --- | --- | --- | --- |
 | l1_selected | standard | 0.5431 | 0.3114 | 0.5919 | 0.0734 | 0.1515 |
 | l1_selected | weight_1.25 | 0.5411 | 0.4305 | 0.5273 | 0.1310 | 0.1552 |
@@ -66,61 +65,61 @@ keeping each original training row.
 | top_20 | weight_4 | 0.5421 | 0.8864 | 0.3887 | 0.4694 | 0.2226 |
 | top_20 | weight_train_ratio | 0.5430 | 0.7746 | 0.4193 | 0.3614 | 0.1850 |
 
-## 5. Random Oversampling
+## 5. Suréchantillonnage aléatoire
 
-The random oversampler duplicates original positive rows at target positive-to-negative ratios
-0.5, 0.75 and 1. Data transformations are already fitted on the natural training distribution.
-Training AP is always measured on the original rows. The duplicate counts and timings are shown
-with undersampling below. The most promising ratios for each method are additionally evaluated
-with two fixed alternate seeds. Sampling is isolated from class weighting.
+Le suréchantillonneur aléatoire duplique des lignes positives originales aux rapports positive-to-negative cibles
+0.5, 0.75 et 1. Les transformations des données sont déjà adaptées à la distribution de la formation naturelle.
+La formation AP est toujours mesurée sur les lignes originales. Les doubles comptages et les chronométrages sont montrés
+avec sous-échantillonnage ci-dessous. Les rapports les plus prometteurs pour chaque méthode sont en outre évalués.
+avec deux graines alternées fixes. L'échantillonnage est isolé de la pondération de classe.
 
-## 6. Random Undersampling
+## 6. Sous-échantillonnage aléatoire
 
-Random undersampling removes original negative rows without replacement. Issuers are counted once
-per sector after sampling. The sector audit reports both unique issuers and filings, including the
-negative cohort separately. The rows below show the lowest retention among negative sectors with
-at least 50 original filings. Means in the sampling table are over both recipes and both folds.
+Un sous-échantillonnage aléatoire supprime les lignes négatives originales sans remplacement. Les émetteurs sont comptés une fois
+par secteur après échantillonnage. L'audit sectoriel fait état à la fois des émetteurs et des dépôts uniques, y compris les
+cohorte négative séparément. Les lignes ci-dessous montrent la plus faible rétention parmi les secteurs négatifs avec
+au moins les dépôts originaux de 50. Les moyens dans la table d'échantillonnage sont sur les deux recettes et les deux plis.
 
-| method | setting | train_before | train_after | duplicated | removed | fit_seconds |
+| Méthode | Configuration | Entraînement avant | Entraînement après | Dupliqués | Retirés | Ajustement (s) |
 | --- | --- | --- | --- | --- | --- | --- |
-| over | 0.5000 | 13492.0000 | 14451.0000 | 959.0000 | 0.0000 | 1.0936 |
-| over | 0.7500 | 13492.0000 | 16859.0000 | 3367.0000 | 0.0000 | 1.1941 |
-| over | 1.0000 | 13492.0000 | 19268.0000 | 5776.0000 | 0.0000 | 1.3201 |
-| under | 0.5000 | 13492.0000 | 11574.0000 | 0.0000 | 1918.0000 | 0.9508 |
-| under | 0.7500 | 13492.0000 | 9001.5000 | 0.0000 | 4490.5000 | 0.8276 |
-| under | 1.0000 | 13492.0000 | 7716.0000 | 0.0000 | 5776.0000 | 0.7505 |
+| au-delà | 0.5000 | 13492.0000 | 14451.0000 | 959.0000 | 0.0000 | 1.0936 |
+| au-delà | 0.7500 | 13492.0000 | 16859.0000 | 3367.0000 | 0.0000 | 1.1941 |
+| au-delà | 1.0000 | 13492.0000 | 19268.0000 | 5776.0000 | 0.0000 | 1.3201 |
+| sous | 0.5000 | 13492.0000 | 11574.0000 | 0.0000 | 1918.0000 | 0.9508 |
+| sous | 0.7500 | 13492.0000 | 9001.5000 | 0.0000 | 4490.5000 | 0.8276 |
+| sous | 1.0000 | 13492.0000 | 7716.0000 | 0.0000 | 5776.0000 | 0.7505 |
 
-| recipe | fold | experiment | industry | rows_before | rows_after | issuers_before | issuers_after |
+| Recette | Pli | Expérience | Secteur | Lignes avant | Lignes après | Émetteurs avant | Émetteurs après |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| top_20 | 2016 | under_1 | Business Services | 88 | 28 | 88 | 28 |
-| l1_selected | 2016 | under_1 | Business Services | 88 | 28 | 88 | 28 |
-| top_20 | 2017 | under_1 | Telecommunications | 124 | 40 | 124 | 40 |
-| l1_selected | 2017 | under_1 | Telecommunications | 124 | 40 | 124 | 40 |
-| top_20 | 2016 | under_1 | Retailing | 132 | 47 | 132 | 47 |
-| l1_selected | 2016 | under_1 | Retailing | 132 | 47 | 132 | 47 |
+| top_20 | 2016 | under_1 | Services aux entreprises | 88 | 28 | 88 | 28 |
+| l1_selected | 2016 | under_1 | Services aux entreprises | 88 | 28 | 88 | 28 |
+| top_20 | 2017 | under_1 | Télécommunications | 124 | 40 | 124 | 40 |
+| l1_selected | 2017 | under_1 | Télécommunications | 124 | 40 | 124 | 40 |
+| top_20 | 2016 | under_1 | Commerce de détail | 132 | 47 | 132 | 47 |
+| l1_selected | 2016 | under_1 | Commerce de détail | 132 | 47 | 132 | 47 |
 
-- [Seed sensitivity](tables/seed_sensitivity.csv)
-- [Full sector and issuer retention audit](tables/undersampling_coverage.csv)
+- [Sensibilité des yeux](tables/seed_sensitivity.csv)
+- [Vérification complète de la rétention par secteur et par émetteur](tables/undersampling_coverage.csv)
 
-## 7. Synthetic Minority Oversampling Assessment
+## 7. Évaluation synthétique du suréchantillonnage des minorités
 
-The one-hot matrix contains binary indicators, integer investor and round counts, and related
-financial values. Ordinary interpolation can create fractional indicators or counts.
-SMOTENC handles nominal categories before encoding but does not enforce chronological consistency,
-structural missingness, integer accounting or matching monetary ratios with their source amounts.
-The historical inputs are aggregates of prior issuer filings. Reconstructing a coherent synthetic
-issuer trajectory would require a separately validated generative model. No synthetic rows were
-generated. Minority counts are sufficient for five neighbors, so data integrity is the constraint.
+La matrice one-hot contient des indicateurs binaires, des nombres entiers d'investisseurs et de ronds, et des données connexes.
+valeurs financières. L'interpolation ordinaire peut créer des indicateurs ou des comptages fractionnels.
+SMOTENC gère les catégories nominales avant l'encodage mais n'applique pas la cohérence chronologique,
+l'absence structurelle, la comptabilisation intégrale ou la comparaison des ratios monétaires avec leurs montants de source.
+Les entrées historiques sont des agrégats des dépôts antérieurs des émetteurs. Reconstruire une synthèse cohérente
+La trajectoire de l'émetteur nécessiterait un modèle générique validé séparément. Aucune rangée synthétique n'était
+généré. Les dénombrements minoritaires sont suffisants pour cinq voisins, de sorte que l'intégrité des données est la contrainte.
 [SMOTENC documentation](https://imbalanced-learn.org/stable/references/generated/imblearn.over_sampling.SMOTENC.html)
 
-## 8. Experimental Results
+## 8. Résultats expérimentaux
 
-There are 56 primary internal fits,
-16 seed-sensitivity fits and
-two new full-train fits. AP is the primary ranking metric. F2 gives recall four times the weight
-of precision in their weighted harmonic mean. Confusion and threshold metrics use 0.5.
+Il y a des ajustements internes primaires 56,
+16 seed-sensitivity s'adapte et
+deux nouvelles combinaisons sur l’entraînement complet. AP est la métrique de classement primaire. F2 donne le rappel quatre fois le poids
+de précision dans leur moyenne harmonique pondérée. Les paramètres de confusion et de seuil utilisent 0.5.
 
-| model | experiment | average_precision | roc_auc | precision | recall | f1 | f2 | brier | fp | fn |
+| Modèle | Expérience | AP | ROC-AUC | Précision | Rappel | F1 | F2 | Brier | FP | FN |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | xgboost_full_standard_no_year | standard | 0.5326 | 0.7911 | 0.6198 | 0.2590 | 0.3654 | 0.2932 | 0.1445 | 857 | 3996 |
 | l1_selected_tuned | standard | 0.5321 | 0.7918 | 0.6094 | 0.2577 | 0.3623 | 0.2914 | 0.1445 | 891 | 4003 |
@@ -130,19 +129,19 @@ of precision in their weighted harmonic mean. Confusion and threshold metrics us
 | full_standard | standard | 0.5060 | 0.7775 | 0.6104 | 0.2092 | 0.3116 | 0.2408 | 0.1484 | 720 | 4265 |
 | dummy_prior | standard | 0.2364 | 0.5000 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 0.1812 | 0 | 5393 |
 
-## 9. Precision-Recall Trade-off
+## 9. Compromis entre précision et rappel
 
-top_20_rebalanced changes validation AP by -0.0002, Brier by +0.0029, and false positives by +620. l1_selected_rebalanced changes validation AP by -0.0024, Brier by +0.0253, and false positives by +4,303. Changes at a fixed threshold combine movement of the score scale and changes in
-ranking. A higher recall from weighting or resampling alone does not establish a useful ranking gain.
+top_20_rebalanced modifie la validation AP par -0.0002, Brier par +0.0029, et faux positifs par +620. l1_selected_rebalanced modifie la validation AP par -0.0024, Brier par +0.0253, et faux positifs par +4,303. Les changements à un seuil fixe combinent le mouvement de l'échelle de notation et les changements de
+classement. Un rappel plus élevé de la pondération ou du rééchantillonnage ne permet pas d'établir un gain de classement utile.
 
-## 10. Matched Operating Point Analysis
+## 10. Comparaison à points de décision appariés
 
-For each recall floor, the cutoff is the highest observed score threshold attaining it. Ties remain
-intact. Precision matching minimizes the absolute discrepancy, then favors higher recall and
-higher cutoff. There is no interpolation between attainable decisions. Actual achieved levels and
-departures from targets are reported. These points are exploratory on the main validation.
+Pour chaque étage de rappel, la limite est le seuil de score le plus élevé qui l'atteint. Les liens demeurent
+intact. L'appariement de précision minimise l'écart absolu, puis favorise un rappel plus élevé et
+une seuil plus élevée. Il n'y a pas d'interpolation entre les décisions réalisables. Niveaux atteints et
+les écarts par rapport aux cibles sont signalés. Ces points sont exploratoires sur la validation principale.
 
-| model | target | threshold | recall | precision | fpr | fp | fn |
+| Modèle | Cible | Seuil | Rappel | Précision | Taux de faux positifs | FP | FN |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | top_20_tuned | 0.3000 | 0.4626 | 0.3000 | 0.5856 | 0.0657 | 1145.0000 | 3775.0000 |
 | top_20_tuned | 0.5000 | 0.3741 | 0.5001 | 0.4772 | 0.1697 | 2955.0000 | 2696.0000 |
@@ -165,7 +164,7 @@ departures from targets are reported. These points are exploratory on the main v
 | top_20_rebalanced | 0.8000 | 0.3285 | 0.8001 | 0.3975 | 0.3754 | 6539.0000 | 1078.0000 |
 | top_20_rebalanced | 0.9000 | 0.2476 | 0.9001 | 0.3670 | 0.4806 | 8371.0000 | 539.0000 |
 
-| model | target | delta_precision | delta_fpr | delta_fp | delta_fn |
+| Modèle | Cible | Δ Précision | Δ Taux de faux positifs | Δ FP | Δ FN |
 | --- | --- | --- | --- | --- | --- |
 | top_20_rebalanced | 0.3000 | -0.0015 | 0.0004 | 7.0000 | 0.0000 |
 | top_20_rebalanced | 0.5000 | 0.0032 | -0.0022 | -38.0000 | 0.0000 |
@@ -178,14 +177,14 @@ departures from targets are reported. These points are exploratory on the main v
 | l1_selected_rebalanced | 0.8000 | -0.0025 | 0.0039 | 68.0000 | 0.0000 |
 | l1_selected_rebalanced | 0.9000 | -0.0006 | 0.0013 | 22.0000 | 0.0000 |
 
-top_20_tuned reaches the intervention's recall at cutoff 0.4461, with 1,351 false positives versus 1,362. l1_selected_tuned reaches the intervention's recall at cutoff 0.3188, with 5,113 false positives versus 5,194. The full internal operating points cover each primary intervention.
+top_20_tuned atteint le rappel de l'intervention à le seuil 0.4461, avec 1,351 faux positifs versus 1,362. l1_selected_tuned atteint le rappel de l'intervention à le seuil 0.3188, avec 5,113 faux positifs versus 5,194. Les points de fonctionnement internes complets couvrent chaque intervention primaire.
 
-- [Internal matched operating points](tables/internal_matched_points.csv)
-- [Standard scores at the intervention's 0.5 recall](tables/fixed_recall_comparison.csv)
+- [Points d'exploitation correspondants internes](tables/internal_matched_points.csv)
+- [Scores standard au rappel 0.5 de l'intervention](tables/fixed_recall_comparison.csv)
 
-## 11. Probability Calibration
+## 11. Étalonnage de probabilité
 
-| model | positive_rate | mean_probability | brier | log_loss |
+| Modèle | Prévalence | Probabilité moyenne | Brier | Perte logarithmique |
 | --- | --- | --- | --- | --- |
 | xgboost_full_standard_no_year | 0.2364 | 0.2486 | 0.1445 | 0.4350 |
 | l1_selected_tuned | 0.2364 | 0.2517 | 0.1445 | 0.4350 |
@@ -195,29 +194,29 @@ top_20_tuned reaches the intervention's recall at cutoff 0.4461, with 1,351 fals
 | full_standard | 0.2364 | 0.2252 | 0.1484 | 0.4508 |
 | dummy_prior | 0.2364 | 0.2623 | 0.1812 | 0.5487 |
 
-Reliability diagrams and approximate quantile bins compare predicted and observed filing rates.
-Sampling changes the training prior and weighting changes the loss, so raw candidate scores require
-calibration assessment. No calibration mapping was fitted.
+Les diagrammes de fiabilité et les bacs quantiles approximatifs comparent les taux de production prévus et observés.
+L'échantillonnage modifie la formation préalable et la pondération change la perte, donc les scores bruts des candidats exigent
+Évaluation de l'calibration. Aucune cartographie de calibration n'a été mise en place.
 
-## 12. Financial Decision Cost Analysis
+## 12. Analyse des coûts des décisions financières
 
-A false positive is a flagged issuer without an observed eligible filing. A false negative is
-an observed eligible filing that the decision rule missed. Each illustrative loss is
-(FP + r × FN) divided by validation filings, where r is the assumed FN-to-FP cost ratio.
-Costs are hypothetical and do not represent measured investment losses. Each entry below is
-the best observed cost on this validation across attainable thresholds. The threshold optimizer
-uses the same validation and the minima are descriptive.
+Un faux positif est un émetteur signalé sans dépôt admissible observé. Un faux négatif est
+un dépôt admissible observé que la règle de décision a été omise. Chaque perte illustrative
+(FP + r × FN) divisé par des dépôts de validation, où r est le ratio de coût supposé FN-to-FP.
+Les coûts sont hypothétiques et ne représentent pas des pertes d'investissement mesurées. Chaque entrée ci-dessous est
+le meilleur coût observé pour cette validation sur les seuils réalisables. L'optimiseur de seuil
+utilise la même validation et les minima sont descriptifs.
 
-| model | 1 | 2 | 5 | 10 |
+| Modèle | 1 | 2 | 5 | 10 |
 | --- | --- | --- | --- | --- |
 | l1_selected_rebalanced | 0.2110 | 0.3602 | 0.4724 | 0.5269 |
 | l1_selected_tuned | 0.2123 | 0.3565 | 0.4737 | 0.5242 |
 | top_20_rebalanced | 0.2122 | 0.3613 | 0.4741 | 0.5274 |
 | top_20_tuned | 0.2120 | 0.3608 | 0.4753 | 0.5266 |
 
-## 13. Temporal Generalization
+## 13. Généralisation temporelle
 
-| model | group | n | positive_rate | average_precision | recall | precision | brier |
+| Modèle | Groupe | Effectif | Prévalence | AP | Rappel | Précision | Brier |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | top_20_tuned | 2020 | 9824 | 0.2629 | 0.5763 | 0.2482 | 0.6848 | 0.1507 |
 | l1_selected_tuned | 2020 | 9824 | 0.2629 | 0.5809 | 0.2787 | 0.6660 | 0.1498 |
@@ -228,88 +227,87 @@ uses the same validation and the minima are descriptive.
 | l1_selected_rebalanced | 2021 | 12987 | 0.2164 | 0.4898 | 0.6808 | 0.3834 | 0.1702 |
 | top_20_rebalanced | 2021 | 12987 | 0.2164 | 0.4896 | 0.3139 | 0.5207 | 0.1445 |
 
-The complete subgroup table reports issuer overlap, prior observable history and sectors with
-sufficient class counts. Year-to-year AP reflects prevalence and ranking changes jointly.
+Le tableau complet du sous-groupe indique les chevauchements entre les émetteurs, les antécédents observables et les secteurs
+nombre suffisant de classes. Year-to-year AP reflète la prévalence et les changements de classement conjointement.
 
-## 14. Statistical Uncertainty
+## 14. Incertitude statistique
 
-300 paired CIK bootstrap draws retain all observations of a sampled issuer.
-Matched-recall thresholds are recomputed inside each draw. The intervals condition on the fixed
-models and on a validation set already used in development. They omit refitting and time-wide
-shocks. Zero-crossing does not establish equivalence.
+Les dessins de bootstrap 300 appariés CIK conservent toutes les observations d'un émetteur échantillonné.
+Les seuils Matched-recall sont recalculés à l'intérieur de chaque tirage. La condition des intervalles sur le fixe
+les modèles et sur un ensemble de validation déjà utilisé dans le développement. Ils omettent de réaménager et time-wide
+les chocs. Zero-crossing n'établit pas d'équivalence.
 
-| model_or_contrast | metric | ci_lower | ci_upper |
+| Modèle ou contraste | Métrique | Borne basse | Borne haute |
 | --- | --- | --- | --- |
-| top_20_rebalanced minus top_20_tuned | roc_auc | -0.0003 | 0.0004 |
-| top_20_rebalanced minus top_20_tuned | average_precision | -0.0010 | 0.0006 |
-| top_20_rebalanced minus top_20_tuned | f1 | 0.0655 | 0.0843 |
-| top_20_rebalanced minus top_20_tuned | brier | 0.0025 | 0.0034 |
-| l1_selected_rebalanced minus l1_selected_tuned | roc_auc | -0.0035 | -0.0008 |
-| l1_selected_rebalanced minus l1_selected_tuned | average_precision | -0.0053 | 0.0003 |
-| l1_selected_rebalanced minus l1_selected_tuned | f1 | 0.1471 | 0.1800 |
-| l1_selected_rebalanced minus l1_selected_tuned | brier | 0.0236 | 0.0271 |
-| top_20_rebalanced minus top_20_tuned | precision_at_recall_0.3 | -0.0060 | 0.0067 |
-| top_20_rebalanced minus top_20_tuned | precision_at_recall_0.5 | -0.0016 | 0.0072 |
-| top_20_rebalanced minus top_20_tuned | precision_at_recall_0.7 | -0.0031 | 0.0019 |
-| top_20_rebalanced minus top_20_tuned | precision_at_recall_0.8 | -0.0010 | 0.0034 |
-| top_20_rebalanced minus top_20_tuned | precision_at_recall_0.9 | -0.0023 | 0.0011 |
-| l1_selected_rebalanced minus l1_selected_tuned | precision_at_recall_0.3 | -0.0134 | 0.0155 |
-| l1_selected_rebalanced minus l1_selected_tuned | precision_at_recall_0.5 | -0.0181 | 0.0015 |
-| l1_selected_rebalanced minus l1_selected_tuned | precision_at_recall_0.7 | -0.0093 | 0.0018 |
-| l1_selected_rebalanced minus l1_selected_tuned | precision_at_recall_0.8 | -0.0071 | 0.0017 |
-| l1_selected_rebalanced minus l1_selected_tuned | precision_at_recall_0.9 | -0.0032 | 0.0020 |
+| top_20_rebalanced moins top_20_tuned | roc_auc | -0.0003 | 0.0004 |
+| top_20_rebalanced moins top_20_tuned | average_precision | -0.0010 | 0.0006 |
+| top_20_rebalanced moins top_20_tuned | f1 | 0.0655 | 0.0843 |
+| top_20_rebalanced moins top_20_tuned | Brier | 0.0025 | 0.0034 |
+| l1_selected_rebalanced moins l1_selected_tuned | roc_auc | -0.0035 | -0.0008 |
+| l1_selected_rebalanced moins l1_selected_tuned | average_precision | -0.0053 | 0.0003 |
+| l1_selected_rebalanced moins l1_selected_tuned | f1 | 0.1471 | 0.1800 |
+| l1_selected_rebalanced moins l1_selected_tuned | Brier | 0.0236 | 0.0271 |
+| top_20_rebalanced moins top_20_tuned | precision_at_recall_0.3 | -0.0060 | 0.0067 |
+| top_20_rebalanced moins top_20_tuned | precision_at_recall_0.5 | -0.0016 | 0.0072 |
+| top_20_rebalanced moins top_20_tuned | precision_at_recall_0.7 | -0.0031 | 0.0019 |
+| top_20_rebalanced moins top_20_tuned | precision_at_recall_0.8 | -0.0010 | 0.0034 |
+| top_20_rebalanced moins top_20_tuned | precision_at_recall_0.9 | -0.0023 | 0.0011 |
+| l1_selected_rebalanced moins l1_selected_tuned | precision_at_recall_0.3 | -0.0134 | 0.0155 |
+| l1_selected_rebalanced moins l1_selected_tuned | precision_at_recall_0.5 | -0.0181 | 0.0015 |
+| l1_selected_rebalanced moins l1_selected_tuned | precision_at_recall_0.7 | -0.0093 | 0.0018 |
+| l1_selected_rebalanced moins l1_selected_tuned | precision_at_recall_0.8 | -0.0071 | 0.0017 |
+| l1_selected_rebalanced moins l1_selected_tuned | precision_at_recall_0.9 | -0.0032 | 0.0020 |
 
-## 15. Computational Efficiency
+## 15. Efficacité informatique
 
-| model | fit_seconds | prediction_seconds | leaves |
+| Modèle | Ajustement (s) | Prédiction (s) | Feuilles |
 | --- | --- | --- | --- |
 | xgboost_full_standard_no_year | 6.4287 | 0.0727 | 8443.0000 |
 | l1_selected_tuned | 2.5670 | 0.0415 | 2514.0000 |
 | l1_selected_rebalanced | 1.8974 | 0.0325 | 2207.0000 |
 | top_20_tuned | 2.5796 | 0.0337 | 3651.0000 |
 | top_20_rebalanced | 2.5705 | 0.0395 | 4022.0000 |
-| full_standard | NA | NA | NA |
-| dummy_prior | 0.0027 | 0.0012 | NA |
+| full_standard | N.A. | N.A. | N.A. |
+| dummy_prior | 0.0027 | 0.0012 | N.A. |
 
-Training times concern the estimator on encoded data. Resampling time is reported separately.
-Oversampling adds duplicates and undersampling trades computation for reduced coverage.
+Les temps de formation concernent l'estimateur sur les données codées. Le temps de rééchantillonnage est indiqué séparément.
+Le suréchantillonnage ajoute des duplicata et un sous-échantillonnage pour réduire la couverture.
 
-## 16. Selected Models
+## 16. Modèles sélectionnés
 
-The selected intervention for each recipe maximizes internal mean AP within a predeclared
-0.001 tolerance. Within the band, lower Brier, lower fold AP variability,
-fewer leaves, shorter training time and name order resolve ties. The standard remains a fixed
-reference. Candidate recipes were frozen before evaluating the main validation.
+L'intervention sélectionnée pour chaque recette maximise la moyenne interne AP dans un prédéclaré
+Tolérance 0.001. Dans la bande, plus faible variabilité Brier, plus faible variabilité AP,
+moins de feuilles, un temps d'entraînement plus court et l'ordre des noms résolvent les liens. La norme reste fixe
+Référence. Les recettes des candidats ont été figées avant d'évaluer la validation principale.
 
-| recipe | method | experiment | average_precision | brier | recall | precision |
+| Recette | Méthode | Expérience | AP | Brier | Rappel | Précision |
 | --- | --- | --- | --- | --- | --- | --- |
-| l1_selected | over | over_0.5 | 0.5412 | 0.1551 | 0.4246 | 0.5309 |
-| l1_selected | under | under_0.75 | 0.5444 | 0.1696 | 0.6486 | 0.4536 |
-| l1_selected | weight | weight_1.25 | 0.5411 | 0.1552 | 0.4305 | 0.5273 |
-| top_20 | over | over_0.5 | 0.5418 | 0.1550 | 0.4023 | 0.5368 |
-| top_20 | under | under_0.5 | 0.5436 | 0.1548 | 0.4056 | 0.5401 |
-| top_20 | weight | weight_1.25 | 0.5441 | 0.1548 | 0.4147 | 0.5400 |
+| l1_selected | au-delà | over_0.5 | 0.5412 | 0.1551 | 0.4246 | 0.5309 |
+| l1_selected | sous | under_0.75 | 0.5444 | 0.1696 | 0.6486 | 0.4536 |
+| l1_selected | Poids | weight_1.25 | 0.5411 | 0.1552 | 0.4305 | 0.5273 |
+| top_20 | au-delà | over_0.5 | 0.5418 | 0.1550 | 0.4023 | 0.5368 |
+| top_20 | sous | under_0.5 | 0.5436 | 0.1548 | 0.4056 | 0.5401 |
+| top_20 | Poids | weight_1.25 | 0.5441 | 0.1548 | 0.4147 | 0.5400 |
 
-## 17. Limitations
+## 17. Limites
 
-Only two internal windows and two main validation years are available. Sector and firm mix vary
-with time. Matched thresholds and hypothetical costs were assessed on the reused main validation.
-Point differences around score ties and finite-support boundaries can be noisy.
+Seulement deux fenêtres internes et deux années principales de validation sont disponibles. Les secteurs et les entreprises varient
+Avec le temps. Des seuils assortis et des coûts hypothétiques ont été évalués sur la validation principale réutilisée.
+Les différences de points autour des liens de score et des limites finite-support peuvent être bruyantes.
 
-## 18. Recommendations for Calibration and Threshold Optimization
+## 18. Recommandations pour l'calibration et l'optimisation des seuils
 
-Use the standard tuned L1 and compact Top-20 as the primary probability candidates unless the
-paired matched-recall results show a consistent advantage for an intervention. Estimate any
-calibration mapping or operational threshold with a purged chronological design. Keep the
-2024 reserve untouched until the full decision rule is fixed.
+Utilisez le L1 standard et le Top-20 compact comme candidats de probabilité primaire, sauf
+Les résultats matched-recall appariés montrent un avantage constant pour une intervention. Estimations éventuelles
+la cartographie de calibration ou le seuil d'exploitation avec un modèle chronologique purgé. Gardez la
+2024 réserve intacte jusqu'à ce que la règle de décision complète soit fixée.
 
 ## 19. Conclusion
 
-The point estimates do not show an AP gain from the selected interventions. top_20_rebalanced changes validation AP by -0.0002, Brier by +0.0029, and false positives by +620. l1_selected_rebalanced changes validation AP by -0.0024, Brier by +0.0253, and false positives by +4,303. Matched operating points determine whether a different threshold on the
-standard scorer can reproduce the practical precision–recall trade-off.
+Les interventions retenues ne montrent pas de gain d’AP dans les estimations ponctuelles. `top_20_rebalanced` modifie l’AP de −0,0002 et le Brier de +0,0029, avec 620 faux positifs de plus. Pour `l1_selected_rebalanced`, les variations sont −0,0024, +0,0253 et +4 303 faux positifs. Les comparaisons appariées vérifient si un seuil différent sur le modèle standard retrouve le même compromis entre précision et rappel.
 
-- [Internal experiments](tables/internal_cv_results.csv)
-- [Model comparison](tables/model_comparison.csv)
-- [Matched operating points](tables/matched_operating_points.csv)
-- [Cost scenarios](tables/cost_scenarios.csv)
-- [Grouped confidence intervals](tables/confidence_intervals.csv)
+- [Expériences internes](tables/internal_cv_results.csv)
+- [Comparaison de modèles](tables/model_comparison.csv)
+- [Points d'exploitation correspondants](tables/matched_operating_points.csv)
+- [Scénarios de coût](tables/cost_scenarios.csv)
+- [Intervalles de confiance groupés](tables/confidence_intervals.csv)
