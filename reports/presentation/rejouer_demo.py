@@ -1,4 +1,5 @@
-﻿"""Rejouer hors ligne une prédiction déjà expliquée sur la validation 2020–2021."""
+"""Présenter un dépôt de validation avec le modèle figé, hors ligne."""
+import argparse
 from pathlib import Path
 import math
 import sys
@@ -10,11 +11,12 @@ from scipy.special import expit
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT))
 
-from baseline_models import raw_development, split_contract
-from model_explainability import FROZEN, PREP, SOURCE, read_frozen
 
 
-def main():
+def archived_demo():
+    from baseline_models import raw_development, split_contract
+    from model_explainability import FROZEN, PREP, SOURCE, read_frozen
+
     recipe = "l1_selected"
     manifest = read_frozen()
     entry = manifest["candidates"][recipe]
@@ -60,6 +62,41 @@ def main():
     print("Usage : examiner le dossier. Le score ne certifie pas une nouvelle levée.")
 
 
+def portable_demo():
+    from xgboost import DMatrix
+
+    from explainability_methods import encoded_mapping
+    from quick_start import load_release, predictors, validation_sample
+
+    frame, models = load_release(ROOT)
+    pipeline, cut = models["l1_selected"]
+    row = predictors(validation_sample(frame, size=1))
+    matrix = pipeline[:-1].transform(row)
+    model = pipeline[-1]
+    score = float(model.predict_proba(matrix)[0, 1])
+    contributions = model.get_booster().predict(DMatrix(matrix), pred_contribs=True)[0]
+    margin = contributions.sum(dtype=float)
+    np.testing.assert_allclose(expit(margin), score, rtol=0, atol=2e-6)
+    mapping = encoded_mapping(pipeline, pipeline.named_steps["source_mask"].groups)
+    group_contributions = mapping.assign(contribution=contributions[:-1]).groupby("group").contribution.sum()
+    top_groups = group_contributions.abs().nlargest(4).index
+    print("CAS DE VALIDATION REPRODUCTIBLE — graine 42, sans identifiant ni date")
+    print(f"Financements antérieurs observés : {int(row.previous_round_count.iloc[0])}")
+    print(f"Format du pipeline figé : {matrix.shape[1]} colonnes, {matrix.dtype}")
+    print(f"Score L1 : {score:.6f} | seuil F1 : {cut!r} | classe : {int(score >= cut)}")
+    print(f"Marge de référence SHAP : {contributions[-1]:+.5f}")
+    for group in top_groups:
+        print(f"  {group} : {group_contributions[group]:+.5f} log-odds")
+    print(f"Marge reconstruite, tous groupes : {margin:+.5f}")
+    print("Usage : prioriser la revue. Les contributions expliquent le score du modèle.")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--archived", action="store_true", help="Rejouer le cas original avec les artefacts privés.")
+    args = parser.parse_args()
+    (archived_demo if args.archived else portable_demo)()
+
+
 if __name__ == "__main__":
     main()
-

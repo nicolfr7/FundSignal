@@ -9,16 +9,25 @@ __pycache__/
 .ipynb_checkpoints/
 
 # Raw and processed datasets
-sec_form_d/
+/sec_form_d/*
+!/sec_form_d/ml/
+/sec_form_d/ml/*
 dataset_final.csv
 *.csv.gz
 *.zip
 *.parquet
 
 # Generated preprocessing artifacts and trained models
-artifacts/
+/artifacts/*
+!/artifacts/calibration/
+/artifacts/calibration/*
 *.joblib
 *.pkl
+
+# Public inference release (after global extension rules)
+!/sec_form_d/ml/funding_ml_dataset.csv.gz
+!/artifacts/calibration/l1_selected_frozen.joblib
+!/artifacts/calibration/top_20_frozen.joblib
 
 # Environment and credentials
 .env

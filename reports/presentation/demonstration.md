@@ -1,11 +1,17 @@
 ﻿# Démonstration hors ligne · 90 à 120 secondes
 
+## Depuis un clone GitHub
+
+Lancer `python -X utf8 reports/presentation/rejouer_demo.py` après installation des dépendances. Le cas portable est un autre dépôt de validation sélectionné avec la graine 42. Il présente deux financements antérieurs, un score L1 de **0,553648** et une classe **positive** au même seuil figé **0,3027580380439758**. Le script calcule les contributions SHAP avec le booster fourni et vérifie que la marge reconstruite correspond au score. La commande portable n’affiche ni identifiant ni date.
+
+## Cas original, avec les artefacts privés
+
 La démonstration rejoue le premier cas déjà expliqué de la validation 2020–2021. Il s’agit d’un dépôt réel présenté sans identifiant, date exacte, nom ni montant. Le cas a été choisi pour montrer le mécanisme de prédiction. Il ne sert pas à estimer la performance.
 
 Depuis la racine du projet, avec l’environnement Python du projet et les artefacts locaux vérifiés :
 
 ```powershell
-python -X utf8 reports/presentation/rejouer_demo.py
+python -X utf8 reports/presentation/rejouer_demo.py --archived
 ```
 
 | Temps indicatif | Action | À dire |
