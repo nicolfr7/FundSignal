@@ -35,6 +35,23 @@ python -m venv .venv
 
 Sous macOS ou Linux, utiliser `.venv/bin/python`. La vérification en environnement propre a été réalisée sous Windows 64 bits avec Python 3.12.10. Le fichier `requirements.txt` fixe les versions, notamment NumPy 2.5.4, pandas 3.0.6, SciPy 1.18.1, scikit-learn 1.9.1, joblib 1.6.0, XGBoost 3.4.1 et Matplotlib 3.11.2. Installer les dépendances avant l’utilisation hors ligne. Charger les fichiers joblib depuis un dépôt de confiance.
 
+### Tableau de bord interactif
+
+Depuis la racine du dépôt, après avoir installé les dépendances ci-dessus :
+
+```powershell
+.venv/Scripts/python -m streamlit run app.py
+```
+
+Ouvrir [le tableau de bord local](http://127.0.0.1:8501). Sous macOS ou Linux, utiliser `.venv/bin/python`. L’application fonctionne hors ligne après installation. Streamlit 1.66.1 et Plotly 7.1.0 sont fixés dans les dépendances.
+
+- **Exploration** donne accès aux 15 sections, aux filtres, aux graphiques et au rejeu du test 2024.
+- **Soutenance** suit les 15 sections du support académique. Les boutons Précédent et Suivant et le menu Accès direct permettent de naviguer. Activer **Annexes** pour afficher les 13 sections techniques et **Projection** pour masquer le menu latéral. Le plein écran du navigateur s’active avec F11 sous Windows.
+- **Prédiction en direct** calcule les scores des deux modèles figés à partir d’un dépôt réel de validation. Le cas par défaut est reproductible. La sélection par rang ou par tirage permet de changer de dépôt. La saisie financière libre est omise car plusieurs variables dépendent d’un historique vérifié. **Explicabilité SHAP** permet de vérifier la reconstruction du dernier score ou du cas par défaut.
+- **Calibration et seuils** simule les décisions sur des points archivés de validation. **Résultats finaux** rejoue le test réservé avec les seuils figés.
+
+Le tableau de bord vérifie le SHA-256 du dataset et des deux modèles avant leur chargement. Les visualisations historiques lisent les tables et figures publiées dans `reports/`. Les filtres et prédictions n’écrivent pas dans les données. Les tests autonomes du tableau de bord se lancent avec `python -m unittest discover -s tests -p test_dashboard.py -v`.
+
 ### Niveau 1 — Prédictions et métriques des modèles publiés
 
 `quick_start.py` contrôle les empreintes, le schéma et les cohortes. Il affiche les scores d’un échantillon de validation reproductible. Avec `--evaluate`, il compare l’AP, la ROC-AUC, le Brier, le F1, la précision, le rappel et les matrices de confusion des deux candidats aux [résultats archivés](reports/final_evaluation/tables/model_comparison.csv).
