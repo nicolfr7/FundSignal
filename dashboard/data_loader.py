@@ -1,6 +1,4 @@
 ﻿"""Load published evidence and prepare display-safe cohorts."""
-import json
-
 import pandas as pd
 import streamlit as st
 
@@ -21,11 +19,6 @@ def table(stage, name):
     folder = REPORTS / stage
     path = folder / "tables" / f"{name}.csv"
     return pd.read_csv(path if path.is_file() else folder / f"{name}.csv")
-
-
-@st.cache_data(show_spinner=False)
-def slides():
-    return json.loads((REPORTS / "presentation/contenu_slides.json").read_text(encoding="utf-8-sig"))
 
 
 def filter_filings(frame, years, industries, types, history):

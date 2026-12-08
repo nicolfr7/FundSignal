@@ -5,9 +5,8 @@ import streamlit as st
 
 from dashboard import pages
 from dashboard.components import CSS, hero
-from dashboard.presentation_mode import navigation, presentation
 
-EXPLORE = [
+PAGES = [
     ("Accueil", "Prédiction des financements futurs à partir des données SEC Form D", pages.home),
     ("Contexte financier", "Financement privé et cible réglementaire", pages.finance),
     ("Jeu de données", "Filtres, distributions et aperçu sans identifiants", pages.dataset),
@@ -24,35 +23,30 @@ EXPLORE = [
     ("Explicabilité SHAP", "Reconstruction de la marge et des contributions", pages.shap_page),
     ("Application financière", "Capacité de revue, précision, rappel et lift", pages.funding),
 ]
+GROUPS = (
+    ("Données et méthodologie", range(1, 7)),
+    ("Machine Learning", range(7, 13)),
+    ("Analyse financière", range(13, 16)),
+)
 log = logging.getLogger(__name__)
 
 
-def position(key, maximum):
+def initial_page():
     try:
-        return max(1,min(maximum,int(st.query_params.get(key,1))))
+        return max(1, min(len(PAGES), int(st.query_params.get("page", "1"))))
     except ValueError:
         return 1
 
 
 def main():
     st.set_page_config(page_title="Equity Funding Analytics", layout="wide", initial_sidebar_state="expanded")
-    st.markdown(CSS,unsafe_allow_html=True)
-    st.session_state.setdefault("mode","Soutenance" if st.query_params.get("mode")=="soutenance" else "Exploration")
-    st.session_state.setdefault("step",position("section",28))
-    st.session_state.setdefault("annexes",st.session_state.step>15)
-    st.session_state.setdefault("explore",position("page",len(EXPLORE)))
-    st.session_state.setdefault("projection",st.query_params.get("projection")=="1")
+    st.markdown(CSS, unsafe_allow_html=True)
+    st.session_state.setdefault("active_page", initial_page())
+    st.session_state.setdefault("projection", st.query_params.get("projection") == "1")
 
-    top=st.columns([2,1.35,1.35,1.2],vertical_alignment="center")
-    top[0].markdown("**Equity Funding Analytics**")
-    mode=top[1].radio("Mode",["Exploration","Soutenance"],key="mode",horizontal=True,label_visibility="collapsed")
-    projecting=top[2].toggle("Projection",key="projection")
-    if mode=="Soutenance":
-        st.session_state["show_annexes"]=st.session_state["annexes"]
-        show=top[3].toggle("Annexes",key="show_annexes",
-                           on_change=lambda:st.session_state.update(annexes=st.session_state.show_annexes))
-        if not show and st.session_state.step>15:
-            st.session_state["step"]=15
+    brand, controls = st.columns([3, 1], vertical_alignment="center")
+    brand.markdown("**Equity Funding Analytics**")
+    projecting = controls.toggle("Projection", key="projection")
     if projecting:
         st.markdown("""<style>[data-testid="stSidebar"],[data-testid="stSidebarCollapsedControl"]{display:none!important}
                        .block-container{padding-top:1.25rem;padding-bottom:1.25rem;max-width:1450px}
@@ -64,47 +58,44 @@ def main():
                            max-height:48vh;width:auto!important;max-width:100%;object-fit:contain;
                        }
                        </style>""",unsafe_allow_html=True)
-    with st.sidebar:
-        st.markdown("**Equity Funding Analytics**")
-        st.caption("ESILV · Informatique et Finance")
-        if mode=="Exploration" and not projecting:
-            for title,start,end in [("Données et protocole",1,7),("Modèles et résultats",7,13),("Démonstration",13,16)]:
-                st.markdown(f"**{title}**")
-                for i in range(start,end):
-                    st.button(EXPLORE[i-1][0],key=f"page-{i}",width="stretch",
-                              type="primary" if st.session_state.explore==i else "secondary",
-                              on_click=lambda j=i:st.session_state.update(explore=j))
-        elif mode=="Soutenance":
-            st.caption("Parcours guidé · 15 sections, plus 13 annexes facultatives.")
-        st.caption("Données et modèles publiés · calcul local")
+        st.session_state["page_selector"] = st.session_state.active_page
+        st.selectbox(
+            "Page", range(1, len(PAGES) + 1), key="page_selector",
+            format_func=lambda index: PAGES[index - 1][0],
+            on_change=lambda: st.session_state.update(active_page=st.session_state.page_selector),
+        )
+    else:
+        with st.sidebar:
+            st.markdown("**Equity Funding Analytics**")
+            for category, indices in GROUPS:
+                st.markdown(f"**{category}**")
+                for index in indices:
+                    st.button(
+                        PAGES[index - 1][0], key=f"page-{index}", width="stretch",
+                        type="primary" if st.session_state.active_page == index else "secondary",
+                        on_click=lambda page=index: st.session_state.update(active_page=page),
+                    )
+            st.caption("Données et modèles publiés · calcul local")
+
+    index = st.session_state.active_page
+    params = {"page": str(index)}
+    if projecting:
+        params["projection"] = "1"
+    if st.query_params.to_dict() != params:
+        st.query_params.from_dict(params)
+
+    title, description, render = PAGES[index - 1]
+    category = next(category for category, indices in GROUPS if index in indices)
+    hero("Equity Funding Analytics" if index == 1 else title, category.upper(), description)
 
     try:
-        if mode=="Soutenance":
-            navigation()
-            st.query_params.from_dict({"mode":"soutenance","section":str(st.session_state.step),
-                                       **({"projection":"1"} if projecting else {})})
-            presentation(st.session_state.step)
-        else:
-            if projecting:
-                st.session_state["explore_selector"]=st.session_state.explore
-                st.selectbox("Section",list(range(1,16)),key="explore_selector",
-                             format_func=lambda i:EXPLORE[i-1][0],
-                             on_change=lambda:st.session_state.update(explore=st.session_state.explore_selector))
-            elif st.session_state.explore==1:
-                st.caption("Ouvrir le menu latéral pour naviguer, ou activer le mode Soutenance.")
-            i=st.session_state.explore
-            st.query_params.from_dict({"mode":"exploration","page":str(i),
-                                       **({"projection":"1"} if projecting else {})})
-            title,desc,render=EXPLORE[i-1]
-            hero("Equity Funding Analytics" if i==1 else title,f"{i:02d} / 15 · EXPLORATION",desc)
-            render()
-    except (OSError,ValueError,AssertionError) as error:
+        render()
+    except (OSError, ValueError, AssertionError) as error:
         log.exception("Dashboard evidence or inference error")
-        st.error("Impossible de charger ou de vérifier les ressources de cette section. "
+        st.error("Impossible de charger ou de vérifier les ressources de cette page. "
                  "Vérifiez que le dépôt est complet et que les dépendances sont installées.")
         st.caption(str(error))
 
 
-if __name__=="__main__":
+if __name__ == "__main__":
     main()
-

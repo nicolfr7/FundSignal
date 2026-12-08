@@ -5,7 +5,6 @@ from streamlit.testing.v1 import AppTest
 
 from dashboard.data_loader import display_sample, filter_filings, validation_cohort, validation_row
 from dashboard.model_loader import explain, probabilities, reproduce
-from dashboard.presentation_mode import outline
 from quick_start import ROOT, load_release
 
 
@@ -61,31 +60,32 @@ class DashboardTests(unittest.TestCase):
         self.assertFalse(app.error)
         self.assertEqual({metric.label for metric in app.metric}, {"XGBoost L1", "XGBoost Top-20"})
 
-    def test_all_exploration_routes_render(self):
-        from app import EXPLORE
+    def test_all_pages_render(self):
+        from app import PAGES
 
         app = AppTest.from_file(str(ROOT / "app.py"), default_timeout=60).run()
-        for i, (title, _, _) in enumerate(EXPLORE, 1):
+        for i, (title, _, _) in enumerate(PAGES, 1):
             with self.subTest(page=title):
                 app.button(key=f"page-{i}").click().run()
                 self.assertFalse(app.exception)
                 self.assertFalse(app.error)
 
-    def test_guided_navigation_and_projection(self):
-        self.assertEqual(len(outline()), 28)
-        app = AppTest.from_file(str(ROOT / "app.py"), default_timeout=60)
-        app.query_params.update({"mode": "soutenance", "section": "14", "projection": "1"})
-        app.run()
-        next(button for button in app.button if button.label == "Suivant").click().run()
-        self.assertFalse(app.exception)
-        self.assertEqual(app.query_params["section"], "15")
+    def test_projection_navigation_preserves_current_page(self):
+        app = AppTest.from_file(str(ROOT / "app.py"), default_timeout=60).run()
+        self.assertEqual(app.query_params["page"], "1")
+        self.assertEqual(app.button(key="page-1").label, "Accueil")
+        self.assertFalse(app.radio)
+        app.button(key="page-2").click().run()
+        app.toggle(key="projection").set_value(True).run()
         self.assertEqual(app.query_params["projection"], "1")
-        next(toggle for toggle in app.toggle if toggle.label == "Annexes").set_value(True).run()
-        next(select for select in app.selectbox if select.label == "Accès direct").set_value(28).run()
+        self.assertEqual(app.selectbox(key="page_selector").value, 2)
+        self.assertEqual(len(app.selectbox(key="page_selector").options), 15)
+        self.assertFalse(app.sidebar.button)
+        app.selectbox(key="page_selector").set_value(6).run()
+        self.assertEqual(app.query_params["page"], "6")
+        app.toggle(key="projection").set_value(False).run()
+        self.assertEqual(app.query_params["page"], "6")
+        self.assertNotIn("projection", app.query_params)
+        self.assertEqual(len(app.sidebar.button), 15)
         self.assertFalse(app.exception)
         self.assertFalse(app.error)
-        self.assertEqual(app.query_params["section"], "28")
-        app.radio[0].set_value("Exploration").run()
-        app.radio[0].set_value("Soutenance").run()
-        self.assertFalse(app.exception)
-        self.assertEqual(app.query_params["section"], "28")

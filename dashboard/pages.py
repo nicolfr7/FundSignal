@@ -56,7 +56,7 @@ def archived(stage, sections):
             image(stage, image_name, caption)
 
 
-def home(projected=False):
+def home():
     values = [
         ("Dépôts", "121 302"), ("Émetteurs", "86 137"), ("Colonnes", "49"), ("Horizon", "24 mois"),
         ("AP sur le test · L1", "0,54212"), ("ROC-AUC sur le test · L1", "0,81320"),
@@ -65,8 +65,7 @@ def home(projected=False):
     for columns, entries in [(4, values[:4]), (3, values[4:])]:
         for col, (label, value) in zip(st.columns(columns), entries):
             col.metric(label, value)
-    if not projected:
-        st.subheader("Question de recherche")
+    st.subheader("Question de recherche")
     st.write("Les informations financières, structurelles et historiques connues au moment d’un dépôt "
              "permettent-elles de prévoir un nouveau dépôt éligible du même émetteur dans les 24 mois ?")
     pipeline("Archives SEC", "Construction de la cible", "Prétraitement", "Validation purgée", "Modèles figés", "Test 2024")
@@ -187,7 +186,7 @@ def prep():
         data_grid(table("preprocessing","cleaning_summary").assign(split=lambda f:f.split.replace(PARTITIONS)))
 
 
-def protocol(compact=False):
+def protocol():
     split = table("final_evaluation","temporal_split").assign(
         Partition=lambda f:f.split.map(PARTITIONS),
         Effectif=lambda f:f.rows,
@@ -197,9 +196,8 @@ def protocol(compact=False):
                       labels={"last_deadline":"Dernière échéance"}, color_discrete_sequence=charts.PALETTE)
     fig.update_yaxes(autorange="reversed")
     fig.update_layout(showlegend=False)
-    charts.draw(fig,"protocol",height=280 if compact else 322)
-    if not compact:
-        data_grid(split[["Partition","first_date","last_date","last_deadline","rows"]])
+    charts.draw(fig,"protocol",height=322)
+    data_grid(split[["Partition","first_date","last_date","last_deadline","rows"]])
     st.info("Les purges empêchent qu’un label d’entraînement ou de validation dépende de la période suivante. "
             "Les plis internes valident en 2016 et 2017 après entraînement sur des fenêtres antérieures purgées.")
     st.caption("Test rétrospectif. Les décisions ont été figées en décembre 2026 avant la jointure aux labels individuels du test.")

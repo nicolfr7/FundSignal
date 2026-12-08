@@ -45,8 +45,8 @@ Depuis la racine du dépôt, après avoir installé les dépendances ci-dessus�
 
 Ouvrir [le tableau de bord local](http://127.0.0.1:8501). Sous macOS ou Linux, utiliser `.venv/bin/python`. L’application fonctionne hors ligne après installation. Streamlit 1.66.1 et Plotly 7.1.0 sont fixés dans les dépendances.
 
-- **Exploration** donne accès aux 15 sections, aux filtres, aux graphiques et au rejeu du test 2024.
-- **Soutenance** suit les 15 sections du support académique. Les boutons Précédent et Suivant et le menu Accès direct permettent de naviguer. Activer **Annexes** pour afficher les 13 sections techniques et **Projection** pour masquer le menu latéral. Le plein écran du navigateur s’active avec F11 sous Windows.
+- L’application s’ouvre sur **Accueil**. Le menu latéral regroupe les 15 pages sous **Données et méthodologie**, **Machine Learning** et **Analyse financière**.
+- Activez **Projection** pour masquer le menu latéral et choisir une page dans le sélecteur. Sous Windows, F11 active le plein écran du navigateur.
 - **Prédiction en direct** calcule les scores des deux modèles figés à partir d’un dépôt réel de validation. Le cas par défaut est reproductible. La sélection par rang ou par tirage permet de changer de dépôt. La saisie financière libre est omise car plusieurs variables dépendent d’un historique vérifié. **Explicabilité SHAP** permet de vérifier la reconstruction du dernier score ou du cas par défaut.
 - **Calibration et seuils** simule les décisions sur des points archivés de validation. **Résultats finaux** rejoue le test réservé avec les seuils figés.
 
