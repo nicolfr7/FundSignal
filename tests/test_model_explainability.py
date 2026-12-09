@@ -1,6 +1,8 @@
 ﻿"""Integrity, grouping and frozen explanation artifact tests."""
 import unittest
 from unittest.mock import patch
+
+from scientific_artifacts import FROZEN_MANIFEST, requires_scientific_artifacts
 import joblib
 import numpy as np
 import pandas as pd
@@ -27,6 +29,7 @@ class TestExplanationMethods(unittest.TestCase):
 
 
 class TestFrozenExplainability(unittest.TestCase):
+    @requires_scientific_artifacts(FROZEN_MANIFEST)
     def test_pins_and_cached_probability_additivity_without_training(self):
         original=pd.read_csv
 

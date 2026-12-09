@@ -3,6 +3,8 @@ import json
 import unittest
 from unittest.mock import patch
 
+from scientific_artifacts import PREPROCESSING, requires_scientific_artifacts
+
 import joblib
 import numpy as np
 import pandas as pd
@@ -70,6 +72,7 @@ class TestFeatureSelectionLogic(unittest.TestCase):
         self.assertTrue(moved.investor_count.equals(data.investor_count))
 
 
+@requires_scientific_artifacts(PREPROCESSING)
 class TestFrozenSelectionArtifacts(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

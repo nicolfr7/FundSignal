@@ -4,6 +4,8 @@ import json
 import unittest
 from unittest.mock import patch
 
+from scientific_artifacts import PREPROCESSING, requires_scientific_artifacts
+
 import joblib
 import numpy as np
 import pandas as pd
@@ -73,6 +75,7 @@ class TestBaselineMath(unittest.TestCase):
         np.testing.assert_array_equal(a.predict_proba(X), b.predict_proba(X))
 
 
+@requires_scientific_artifacts(PREPROCESSING)
 class TestBaselineArtifacts(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

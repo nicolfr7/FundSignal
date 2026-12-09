@@ -3,6 +3,8 @@
 import unittest
 from unittest.mock import patch
 
+from scientific_artifacts import PREPROCESSING, requires_scientific_artifacts
+
 import joblib
 import numpy as np
 import pandas as pd
@@ -50,6 +52,7 @@ class TestAdvancedEstimators(unittest.TestCase):
             self.assertTrue(np.isfinite(p).all() and np.all((p >= 0) & (p <= 1)))
 
 
+@requires_scientific_artifacts(PREPROCESSING)
 class TestAdvancedArtifacts(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

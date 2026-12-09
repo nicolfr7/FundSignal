@@ -1,6 +1,8 @@
 ﻿"""Check temporal provenance, monotonic mappings and frozen decision artifacts."""
 import unittest
 from unittest.mock import patch
+
+from scientific_artifacts import PREPROCESSING, requires_scientific_artifacts
 import joblib
 import numpy as np
 import pandas as pd
@@ -50,6 +52,7 @@ class TestCalibrators(unittest.TestCase):
 
 
 class TestFrozenCalibration(unittest.TestCase):
+    @requires_scientific_artifacts(PREPROCESSING)
     def test_aligned_oof_and_frozen_pipeline(self):
         base=pd.read_csv
 

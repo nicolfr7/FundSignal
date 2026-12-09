@@ -44,3 +44,6 @@ Thumbs.db
 *.sqlite
 *.sqlite-wal
 *.sqlite-shm
+
+# FundSignal local analysis history
+/.fundsignal/

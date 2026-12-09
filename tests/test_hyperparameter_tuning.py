@@ -6,6 +6,8 @@ from tempfile import TemporaryDirectory
 from pathlib import Path
 from unittest.mock import patch
 
+from scientific_artifacts import PREPROCESSING, requires_scientific_artifacts
+
 import joblib
 import numpy as np
 import optuna
@@ -88,6 +90,7 @@ class TestTuningMethods(unittest.TestCase):
                 storage.engine.dispose()
 
 
+@requires_scientific_artifacts(PREPROCESSING)
 class TestTuningArtifacts(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

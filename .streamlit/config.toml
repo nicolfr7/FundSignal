@@ -1,13 +1,20 @@
 [theme]
-base = "dark"
-primaryColor = "#65B6FF"
-backgroundColor = "#0B1522"
-secondaryBackgroundColor = "#132235"
-textColor = "#E8F0FB"
+base = "light"
+primaryColor = "#009D80"
+backgroundColor = "#F5F7FA"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#212C33"
 font = "sans serif"
+
+[theme.sidebar]
+primaryColor = "#009D80"
+backgroundColor = "#082B43"
+secondaryBackgroundColor = "#123A53"
+textColor = "#FFFFFF"
 
 [server]
 address = "127.0.0.1"
+maxUploadSize = 10
 
 [browser]
 gatherUsageStats = false
@@ -15,4 +22,3 @@ gatherUsageStats = false
 [client]
 toolbarMode = "minimal"
 showErrorDetails = "none"
-

@@ -2,6 +2,8 @@
 import unittest
 from unittest.mock import patch
 
+from scientific_artifacts import PREPROCESSING, requires_scientific_artifacts
+
 import joblib
 import numpy as np
 import pandas as pd
@@ -46,6 +48,7 @@ class TestImbalanceMethods(unittest.TestCase):
         self.assertEqual(weighted,expanded)
 
 
+@requires_scientific_artifacts(PREPROCESSING)
 class TestImbalanceArtifacts(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

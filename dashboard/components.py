@@ -1,10 +1,5 @@
-﻿"""Shared projection layout and display formatting."""
-from html import escape
-
+"""Shared formatting for FundSignal."""
 import streamlit as st
-
-from dashboard.data_loader import REPORTS
-from dashboard.model_loader import NAMES
 
 LABELS = {
     "average_precision": "AP", "roc_auc": "ROC-AUC", "brier": "Brier", "f1": "F1",
@@ -41,42 +36,6 @@ LABELS = {
     "gamma": "Gamma", "reg_alpha": "Régularisation L1", "reg_lambda": "Régularisation L2",
 }
 
-CSS = """
-<style>
-.block-container {max-width: 1440px; padding: 2rem 3.2rem 3rem}
-[data-testid="stSidebar"] {background: #101f30; border-right: 1px solid #26384e}
-[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] strong {color:#81c7ff}
-[data-testid="stSkillsNudge"], [data-testid="stSkillsNudgeAnchor"] {display:none!important}
-h1,h2,h3 {letter-spacing:-.025em}
-.hero {padding: 25px 30px 21px; border: 1px solid #304762;
-  border-radius: 16px; background: linear-gradient(118deg,#142c48,#132235 68%);
-  margin: 0 0 18px}
-.hero .section {color:#8acbff; font-size:.8rem; letter-spacing:.13em; font-weight:700}
-.hero h1 {font-size:clamp(2rem,4vw,3.8rem); margin:.28rem 0 .45rem; line-height:1.04}
-.hero p {color:#becde0; max-width:76ch; font-size:1.05rem; margin:.5em 0}
-[data-testid="stMetric"] {background:#132438; border:1px solid #2a4057;
-  border-radius:13px; padding:13px 15px; min-height:82px}
-[data-testid="stMetricValue"] {color:#eaf5ff; font-weight:700; font-size:1.85rem}
-[data-testid="stMetricLabel"] {color:#b4c6da}
-[data-testid="stCaptionContainer"] {color:#b4c6da}
-.pipeline {display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:7px;margin:12px 0}
-.pipeline span {border:1px solid #304962;border-radius:8px;padding:12px;background:#142639;text-align:center}
-@media (max-width:710px) {.block-container {padding:1.25rem 1rem}}
-</style>
-"""
-
-
-def hero(title, section, description=""):
-    st.markdown(f'<section class="hero"><div class="section">{escape(section)}</div>'
-                f'<h1>{escape(title)}</h1><p>{escape(description)}</p></section>',
-                unsafe_allow_html=True)
-
-
-def pipeline(*steps):
-    st.markdown('<div class="pipeline">' + ''.join(f'<span>{escape(s)}</span>' for s in steps)
-                + '</div>', unsafe_allow_html=True)
-
-
 def fr(value, digits=0):
     return f"{value:,.{digits}f}".replace(",", " ").replace(".", ",")
 
@@ -85,15 +44,7 @@ def measure(value, percent=False, digits=5):
     return fr(value * (100 if percent else 1), digits) + (" %" if percent else "")
 
 
-def name(code):
-    return NAMES.get(code, code)
-
-
 def data_grid(frame, **kwargs):
-    st.dataframe(frame.rename(columns=LABELS), hide_index=True, width="stretch", **kwargs)
+    from dashboard.presentation import display_frame
 
-
-def image(stage, filename, caption=None):
-    st.image(str(REPORTS / stage / "figures" / f"{filename}.png"), caption=caption,
-             width="stretch")
-
+    st.dataframe(display_frame(frame.rename(columns=LABELS)), hide_index=True, width="stretch", **kwargs)

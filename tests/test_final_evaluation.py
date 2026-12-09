@@ -4,6 +4,8 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
+from scientific_artifacts import FROZEN_MANIFEST, PREPROCESSING, requires_scientific_artifacts
+
 import numpy as np
 import pandas as pd
 
@@ -70,6 +72,7 @@ class FinalEvaluationTests(unittest.TestCase):
                 final.evaluate()
             read.assert_not_called()
 
+    @requires_scientific_artifacts(FROZEN_MANIFEST)
     def test_model_and_threshold_settings_are_read_only(self):
         self.assertNotIn(".fit(",inspect.getsource(final.prepare))
         self.assertNotIn(".fit(",inspect.getsource(final.load_pipelines))
@@ -79,6 +82,7 @@ class FinalEvaluationTests(unittest.TestCase):
             self.assertEqual(candidate["thresholds"]["default"],.5)
             self.assertEqual(candidate["method"],"original")
 
+    @requires_scientific_artifacts(PREPROCESSING)
     def test_maturity_and_temporal_contract(self):
         _,_,_,split,preceding = final.development()
         self.assertEqual(preceding,114296)
