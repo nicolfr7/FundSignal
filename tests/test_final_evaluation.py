@@ -9,11 +9,11 @@ from scientific_artifacts import FROZEN_MANIFEST, PREPROCESSING, requires_scient
 import numpy as np
 import pandas as pd
 
-import final_evaluation as final
-from explainability_methods import aggregate, verify_hashes
-from final_evaluation_methods import NAMES, clustered_ci, expect_alignment, score
-from final_evaluation_report import cost_rows
-from threshold_methods import lift
+import research.evaluation.final_evaluation as final
+from research.explainability.explainability_methods import aggregate, verify_hashes
+from research.evaluation.final_evaluation_methods import NAMES, clustered_ci, expect_alignment, score
+from research.evaluation.final_evaluation_report import cost_rows
+from research.calibration.threshold_methods import lift
 
 
 class FinalEvaluationTests(unittest.TestCase):

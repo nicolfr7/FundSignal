@@ -5,7 +5,7 @@ from dashboard.features import KNOWN, NO_HISTORY, build
 from dashboard.labels import categories
 from dashboard.sec_client import SecError
 from dashboard.sec_forms import INITIAL, REVIEW
-from preprocessing import CATEGORICAL
+from research.data_preparation.preprocessing import CATEGORICAL
 
 
 def reconstruct(record, records, frame, history_end, sync, changes=None):

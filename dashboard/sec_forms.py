@@ -5,7 +5,7 @@ import xml.etree.ElementTree as ET
 
 import pandas as pd
 
-from build_ml_dataset import CAT, FLAGS, NUM
+from research.data_preparation.build_ml_dataset import CAT, FLAGS, NUM
 from dashboard.sec_client import ARCHIVES, SecError, accession, cik, utc
 
 INITIAL = "Nouvelle offre éligible"

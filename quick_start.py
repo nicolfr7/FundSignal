@@ -7,9 +7,9 @@ import joblib
 import numpy as np
 import pandas as pd
 
-from advanced_models import sha256
-from model_evaluation import metrics
-from preprocessing import CANDIDATES, CATEGORICAL, ID, TARGET
+from research.advanced_models.advanced_models import sha256
+from research.evaluation.model_evaluation import metrics
+from research.data_preparation.preprocessing import CANDIDATES, CATEGORICAL, ID, TARGET
 
 ROOT = Path(__file__).resolve().parent
 DATA = Path("sec_form_d/ml/funding_ml_dataset.csv.gz")

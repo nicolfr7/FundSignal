@@ -10,13 +10,13 @@ import numpy as np
 import pandas as pd
 from scipy import sparse
 
-from advanced_models import (
+from research.advanced_models.advanced_models import (
     ARTIFACTS, BASELINE_CONFIG, CONFIG, PREP, REPORTS, SOURCE, baseline_predictions, dense_float32,
     experiment_plan, feature_groups, make_classifier, sha256,
 )
-from baseline_models import raw_development, split_contract, validate_design
-from model_evaluation import metrics
-from prepare_training_data import load_config
+from research.baseline.baseline_models import raw_development, split_contract, validate_design
+from research.evaluation.model_evaluation import metrics
+from research.data_preparation.prepare_training_data import load_config
 
 
 class TestAdvancedEstimators(unittest.TestCase):

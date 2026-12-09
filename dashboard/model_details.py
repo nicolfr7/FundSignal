@@ -3,9 +3,9 @@ import pandas as pd
 
 from dashboard.labels import display, field
 from dashboard.presentation import INDEFINITE, MISSING, NOT_APPLICABLE, cell, money
-from explainability_methods import encoded_mapping
-from feature_selection_methods import ALIASES
-from preprocessing import CANDIDATES, CATEGORICAL
+from research.explainability.explainability_methods import encoded_mapping
+from research.feature_selection.feature_selection_methods import ALIASES
+from research.data_preparation.preprocessing import CANDIDATES, CATEGORICAL
 from quick_start import predictors
 
 AMOUNTS = {"offering_amount", "amount_sold", "amount_remaining", "minimum_investment",

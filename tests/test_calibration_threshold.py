@@ -6,15 +6,15 @@ from scientific_artifacts import PREPROCESSING, requires_scientific_artifacts
 import joblib
 import numpy as np
 import pandas as pd
-from advanced_models import PREP,SOURCE,sha256
-from baseline_models import split_contract,raw_development
-from calibration_methods import apply_mapping,fit_mapping
-from calibration_threshold import ARTIFACTS,REPORTS,assert_mature
-from imbalance_methods import operating_curve
-from model_evaluation import metrics
-from prepare_training_data import load_config
-from preprocessing import ID,TARGET
-from threshold_methods import at_threshold,cost_rules,enrich,policies
+from research.advanced_models.advanced_models import PREP,SOURCE,sha256
+from research.baseline.baseline_models import split_contract,raw_development
+from research.calibration.calibration_methods import apply_mapping,fit_mapping
+from research.calibration.calibration_threshold import ARTIFACTS,REPORTS,assert_mature
+from research.class_imbalance.imbalance_methods import operating_curve
+from research.evaluation.model_evaluation import metrics
+from research.data_preparation.prepare_training_data import load_config
+from research.data_preparation.preprocessing import ID,TARGET
+from research.calibration.threshold_methods import at_threshold,cost_rules,enrich,policies
 
 
 class TestCalibrators(unittest.TestCase):

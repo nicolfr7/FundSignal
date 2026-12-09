@@ -133,7 +133,7 @@ def local_search(query, path=DATABASE, limit=20):
 
 
 def import_archives(folder, path=DATABASE, progress=lambda *_: None):
-    from prepare_sec_form_d import merge_quarter
+    from research.data_preparation.prepare_sec_form_d import merge_quarter
 
     files = sorted(file for file in Path(folder).glob("*.zip") if re.fullmatch(r"\d{4}q[1-4]", file.stem))
     if not files:

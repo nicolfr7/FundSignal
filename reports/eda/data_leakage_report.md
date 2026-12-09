@@ -2,7 +2,7 @@
 
 ## Constat confirmé sur le code
 
-`build_ml_dataset.py` lit le CSV compressé, l’exporte avec séparateur point-virgule et imprime les dimensions. Le producteur de ce CSV manque dans le projet examiné. `prepare_sec_form_d.py` montre la fusion à l’accession, le choix de l’émetteur principal, le comptage des personnes liées et un filtrage provisoire, avant la construction des features ML et de la cible. La logique de production ne peut donc pas être certifiée par inspection.
+`research/data_preparation/build_ml_dataset.py` lit le CSV compressé, l’exporte avec séparateur point-virgule et imprime les dimensions. Le producteur de ce CSV manque dans le projet examiné. `research/data_preparation/prepare_sec_form_d.py` montre la fusion à l’accession, le choix de l’émetteur principal, le comptage des personnes liées et un filtrage provisoire, avant la construction des features ML et de la cible. La logique de production ne peut donc pas être certifiée par inspection.
 
 ## Contrôles empiriques
 

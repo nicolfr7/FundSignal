@@ -6,7 +6,7 @@ from dashboard import charts
 from dashboard.components import data_grid, fr, measure
 from dashboard.data_loader import display_sample, filter_filings, release, table
 from dashboard.labels import ENTITIES, INDUSTRIES, field
-from preprocessing import CANDIDATES
+from research.data_preparation.preprocessing import CANDIDATES
 
 HISTORY = {"Tous": None, "Avec historique observable": True, "Sans historique observable": False}
 def dataset():

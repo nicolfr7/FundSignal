@@ -5,7 +5,7 @@ import pandas as pd
 
 from dashboard.analyses import record
 from dashboard.features import MANUAL_FIELDS, NO_HISTORY, build, validate_prepared
-from preprocessing import CANDIDATES
+from research.data_preparation.preprocessing import CANDIDATES
 from quick_start import predictors
 
 LIMIT = 5000

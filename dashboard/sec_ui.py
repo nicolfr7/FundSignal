@@ -20,7 +20,7 @@ from dashboard.sec_forms import AMENDMENT, DUPLICATE, EXCLUDED, INITIAL, REVIEW,
 from dashboard.sec_names import index_names, name_coverage, names_schema
 from dashboard.sec_store import (history_coverage, import_archives, last_sync, local_search,
                                  rank, read, schema, synchronize)
-from preprocessing import CATEGORICAL, CANDIDATES
+from research.data_preparation.preprocessing import CATEGORICAL, CANDIDATES
 from quick_start import ROOT
 
 STATUS_OPTIONS = ["Tous", "Offres éligibles", AMENDMENT, EXCLUDED, REVIEW, DUPLICATE]

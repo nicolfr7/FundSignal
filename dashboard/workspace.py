@@ -6,7 +6,7 @@ import pandas as pd
 import plotly.express as px
 import streamlit as st
 
-from build_ml_dataset import NUM
+from research.data_preparation.build_ml_dataset import NUM
 from dashboard import batch, charts
 from dashboard.analyses import PRIMARY, COMPARISON, contributions, csv_bytes, delete, record, save, saved, summary
 from dashboard.components import fr, measure
@@ -17,7 +17,7 @@ from dashboard.labels import categories, display, field
 from dashboard.model_loader import BLOCK_LABELS
 from dashboard.model_details import factors as shap_factors, quality
 from dashboard.presentation import THRESHOLD, date_fr, display_frame, money, percentage
-from preprocessing import CATEGORICAL
+from research.data_preparation.preprocessing import CATEGORICAL
 from quick_start import WINDOWS
 
 NAV = ("Tableau de bord", "Nouvelle analyse", "Recherche de financements",

@@ -10,7 +10,7 @@ from uuid import uuid4
 import pandas as pd
 
 from dashboard.model_loader import explain, probabilities
-from preprocessing import CANDIDATES
+from research.data_preparation.preprocessing import CANDIDATES
 from quick_start import ROOT
 
 PRIMARY = "l1_selected"

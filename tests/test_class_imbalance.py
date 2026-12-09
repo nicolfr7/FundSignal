@@ -8,13 +8,13 @@ import joblib
 import numpy as np
 import pandas as pd
 
-from advanced_models import PREP, SOURCE, sha256
-from baseline_models import raw_development, split_contract
-from class_imbalance import ARTIFACTS, REPORTS
-from feature_selection_methods import fold_windows
-from imbalance_methods import augmented, class_ratio, match_point, operating_curve, sample_indices
-from prepare_training_data import load_config
-from preprocessing import ID, TARGET
+from research.advanced_models.advanced_models import PREP, SOURCE, sha256
+from research.baseline.baseline_models import raw_development, split_contract
+from research.class_imbalance.class_imbalance import ARTIFACTS, REPORTS
+from research.feature_selection.feature_selection_methods import fold_windows
+from research.class_imbalance.imbalance_methods import augmented, class_ratio, match_point, operating_curve, sample_indices
+from research.data_preparation.prepare_training_data import load_config
+from research.data_preparation.preprocessing import ID, TARGET
 
 
 class TestImbalanceMethods(unittest.TestCase):

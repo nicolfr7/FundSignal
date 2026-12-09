@@ -14,13 +14,13 @@ import optuna
 import pandas as pd
 from optuna.trial import TrialState
 
-from advanced_models import PREP, SOURCE, sha256
-from baseline_models import raw_development, split_contract
-from feature_selection_methods import fold_windows
-from hyperparameter_tuning import ARTIFACTS, CONFIG, REPORTS
-from prepare_training_data import load_config
-from preprocessing import ID, TARGET
-from tuning_methods import choose_trial, design_fold, objective, run_study
+from research.advanced_models.advanced_models import PREP, SOURCE, sha256
+from research.baseline.baseline_models import raw_development, split_contract
+from research.feature_selection.feature_selection_methods import fold_windows
+from research.hyperparameter_tuning.hyperparameter_tuning import ARTIFACTS, CONFIG, REPORTS
+from research.data_preparation.prepare_training_data import load_config
+from research.data_preparation.preprocessing import ID, TARGET
+from research.hyperparameter_tuning.tuning_methods import choose_trial, design_fold, objective, run_study
 from test_preprocessing import sample_features
 
 
@@ -48,8 +48,8 @@ class TestTuningMethods(unittest.TestCase):
         trial = optuna.trial.FixedTrial(params)
         a = {"average_precision":.3}
         b = {"average_precision":.7}
-        with patch("tuning_methods.fitted_classifier",return_value=(None,.1)), patch(
-                "tuning_methods.evaluate",side_effect=[(a,None),(b,None)]):
+        with patch("research.hyperparameter_tuning.tuning_methods.fitted_classifier",return_value=(None,.1)), patch(
+                "research.hyperparameter_tuning.tuning_methods.evaluate",side_effect=[(a,None),(b,None)]):
             value = objective(trial,[fold,fold],cfg,advancing)
         self.assertEqual(value,.5)
         self.assertAlmostEqual(trial.user_attrs["ap_std"],.2)
@@ -70,7 +70,7 @@ class TestTuningMethods(unittest.TestCase):
             value=trial.suggest_int("max_depth",2,7)
             return (value-4)**2
 
-        with TemporaryDirectory() as folder, patch("tuning_methods.objective",side_effect=fast):
+        with TemporaryDirectory() as folder, patch("research.hyperparameter_tuning.tuning_methods.objective",side_effect=fast):
             file=Path(folder)/"partial.sqlite"
             study=run_study(file,"test",[],cfg,advancing,"signature",budget=2)
             initial=[trial.params for trial in study.trials]

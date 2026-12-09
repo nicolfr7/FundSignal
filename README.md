@@ -18,6 +18,30 @@ Les archives trimestrielles SEC Form D sont fusionnées au niveau du dépôt. Le
 
 Sur 7 006 dépôts de test, L1 gagne 0,02691 d’AP sur la logistique, avec un intervalle à 95 % de [0,01313 ; 0,04097]. Le premier décile retrouve 455 dépôts positifs sur 701 dossiers, avec un lift de 3,38. La probabilité moyenne de L1 dépasse la fréquence observée (24,19 % contre 19,21 %) et son rappel est plus faible sans historique observable. Ces résultats soutiennent la priorisation de dépôts dans la population étudiée. L’utilité prospective et les coûts financiers réels restent à mesurer.
 
+## Organisation du dépôt
+
+```text
+app.py, quick_start.py       Interface et rejeu des modèles figés
+dashboard/                   Pages Streamlit, analyses, rapports PDF et SEC EDGAR
+research/
+  data_preparation/          Collecte, construction du dataset et prétraitement
+  exploration/               Analyse exploratoire
+  baseline/                   Modèles de référence
+  advanced_models/            Modèles avancés
+  feature_selection/          Sélection des variables
+  hyperparameter_tuning/      Recherche d’hyperparamètres
+  class_imbalance/            Rééquilibrage des classes
+  calibration/                Calibration et seuils
+  evaluation/                 Métriques et évaluation finale
+  explainability/             Explications et rapports SHAP
+artifacts/, sec_form_d/       Modèles, dataset et sorties locales ignorées
+configs/                     Protocoles et manifeste
+notebooks/, reports/         Étapes interactives, résultats et rapport
+tests/, .streamlit/          Tests et configuration de l’interface
+```
+
+`preprocessing.py`, `advanced_models.py` et `feature_selection_methods.py` restent à la racine pour que joblib retrouve les noms d’origine inscrits dans les modèles figés. Leurs implémentations se trouvent dans [`research/`](research/).
+
 ## Démarrage rapide
 
 Les deux bundles XGBoost embarquent le prétraitement ajusté, les encodeurs, la sélection de variables et le classifieur. Ils utilisent les probabilités d’origine et les seuils du manifeste figé. Le script vérifie les empreintes des trois fichiers binaires avant de charger les modèles.
@@ -110,7 +134,16 @@ La démonstration portable donne le score L1 **0,553648** sur un dépôt de vali
 
 ### Niveau 2 — Expériences de développement et audit complet
 
-Les [rapports intermédiaires](reports/) et les [notebooks](notebooks/) détaillent le prétraitement, les modèles de référence, la sélection de variables, le réglage Optuna, le rééquilibrage, la calibration et SHAP. Les scripts sont listés dans l’ordre au niveau suivant. Le prétraitement historique exige les données SEC fusionnées et le manifeste des archives. La commande `python final_evaluation.py evaluate` exige aussi les artefacts d’origine, notamment les métadonnées, les modèles de référence, les checkpoints, les scores individuels et le verrou.
+Les [rapports intermédiaires](reports/) et les [notebooks](notebooks/) détaillent le prétraitement, les modèles de référence, la sélection de variables, le réglage Optuna, le rééquilibrage, la calibration et SHAP. Les commandes de recherche se lancent depuis la racine.
+
+| Vérification | Périmètre et état |
+|---|---|
+| Reproduction des performances figées | `python quick_start.py --evaluate` recalcule les métriques des deux modèles sur les 7 006 dépôts de test et les compare aux résultats archivés. |
+| Intégrité des artefacts | Le démarrage vérifie les empreintes du dataset et des deux modèles publiés. L’audit local confirme les 19 empreintes du manifeste scientifique, puis séparément les 25 entrées hors scripts et le fichier de scores du verrou privé. |
+| Intégrité des scripts historiques | Le verrou du 1er décembre 2026 exige les octets exacts de neuf scripts. Huit empreintes divergeaient déjà dans le clone Windows de v1.0.0. Trois sources exactes ont été retrouvées ou reconstituées. Six restent introuvables dans les copies auditées. |
+| Reproduction intégrale du protocole historique | Le notebook 10 et `python -m research.evaluation.final_evaluation evaluate` vérifient le verrou avant d’ouvrir les résultats individuels. Le rejeu complet reste bloqué tant que l’instantané exact des sources n’est pas disponible. |
+
+L’[audit du verrou scientifique](reports/final_evaluation/historical_lock_audit.md) détaille les empreintes, la provenance et les conditions de reprise.
 
 Depuis un clone public, exécuter `.venv/Scripts/python -m unittest discover -s tests -v`. La suite compte **63 réussites, 0 échec et 16 tests ignorés**. Les tests ignorés nécessitent la configuration du prétraitement d’origine ou la copie privée du manifeste de calibration et les artefacts associés.
 
@@ -127,17 +160,17 @@ Remove-Item Env:FUNDSIGNAL_REQUIRE_SCIENTIFIC_ARTIFACTS
 Placer les 67 archives trimestrielles, du T1 2010 au T3 2026, dans `sec_form_d/raw/`. Sauvegarder les artefacts figés avant toute reconstruction.
 
 ```powershell
-python prepare_sec_form_d.py --local-only --first 2010q1 --last 2026q3
-python build_ml_dataset.py
-python exploratory_data_analysis.py
-python prepare_training_data.py
-python baseline_models.py
-python advanced_models.py
-python feature_selection.py
-python hyperparameter_tuning.py
-python class_imbalance.py
-python calibration_threshold.py
-python model_explainability.py
+python -m research.data_preparation.prepare_sec_form_d --local-only --first 2010q1 --last 2026q3
+python -m research.data_preparation.build_ml_dataset
+python -m research.exploration.exploratory_data_analysis
+python -m research.data_preparation.prepare_training_data
+python -m research.baseline.baseline_models
+python -m research.advanced_models.advanced_models
+python -m research.feature_selection.feature_selection
+python -m research.hyperparameter_tuning.hyperparameter_tuning
+python -m research.class_imbalance.class_imbalance
+python -m research.calibration.calibration_threshold
+python -m research.explainability.model_explainability
 ```
 
 Pour télécharger les archives, le collecteur accepte `--email` avec une adresse de contact valide à la place de `--local-only`. Des archives mises à jour ou des artefacts recréés peuvent avoir des empreintes différentes. L’évaluation portable du niveau 1 doit utiliser les fichiers figés fournis.

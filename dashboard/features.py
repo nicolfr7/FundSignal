@@ -5,8 +5,8 @@ import re
 import numpy as np
 import pandas as pd
 
-from build_ml_dataset import FLAGS, NUM, ratio
-from preprocessing import BINARY, CANDIDATES, CATEGORICAL, HISTORY
+from research.data_preparation.build_ml_dataset import FLAGS, NUM, ratio
+from research.data_preparation.preprocessing import BINARY, CANDIDATES, CATEGORICAL, HISTORY
 
 NO_HISTORY = "Aucun financement antérieur observé"
 KNOWN = "Financements antérieurs connus"

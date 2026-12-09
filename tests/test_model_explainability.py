@@ -7,11 +7,11 @@ import joblib
 import numpy as np
 import pandas as pd
 from scipy.special import expit
-from advanced_models import PREP,SOURCE,sha256
-from baseline_models import raw_development,split_contract
-from explainability_methods import aggregate,draw,encoded_mapping
-from model_explainability import ARTIFACTS,FROZEN,FROZEN_CONFIG,REPORTS,read_frozen
-from preprocessing import ID,TARGET
+from research.advanced_models.advanced_models import PREP,SOURCE,sha256
+from research.baseline.baseline_models import raw_development,split_contract
+from research.explainability.explainability_methods import aggregate,draw,encoded_mapping
+from research.explainability.model_explainability import ARTIFACTS,FROZEN,FROZEN_CONFIG,REPORTS,read_frozen
+from research.data_preparation.preprocessing import ID,TARGET
 
 
 class TestExplanationMethods(unittest.TestCase):

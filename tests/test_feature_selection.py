@@ -9,11 +9,11 @@ import joblib
 import numpy as np
 import pandas as pd
 
-from advanced_models import PREP, SOURCE, sha256
-from baseline_models import raw_development, split_contract
-from feature_selection import ARTIFACTS, REPORTS, prepare
-from feature_selection_methods import GROUPS, choose_groups, closure, fold_windows, permute_source
-from preprocessing import CANDIDATES, CATEGORICAL, HISTORY, ID, TARGET
+from research.advanced_models.advanced_models import PREP, SOURCE, sha256
+from research.baseline.baseline_models import raw_development, split_contract
+from research.feature_selection.feature_selection import ARTIFACTS, REPORTS, prepare
+from research.feature_selection.feature_selection_methods import GROUPS, choose_groups, closure, fold_windows, permute_source
+from research.data_preparation.preprocessing import CANDIDATES, CATEGORICAL, HISTORY, ID, TARGET
 from test_preprocessing import sample_features
 
 

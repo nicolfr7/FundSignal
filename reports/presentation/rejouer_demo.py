@@ -14,8 +14,8 @@ sys.path.insert(0,str(ROOT))
 
 
 def archived_demo():
-    from baseline_models import raw_development, split_contract
-    from model_explainability import FROZEN, PREP, SOURCE, read_frozen
+    from research.baseline.baseline_models import raw_development, split_contract
+    from research.explainability.model_explainability import FROZEN, PREP, SOURCE, read_frozen
 
     recipe = "l1_selected"
     manifest = read_frozen()
@@ -65,7 +65,7 @@ def archived_demo():
 def portable_demo():
     from xgboost import DMatrix
 
-    from explainability_methods import encoded_mapping
+    from research.explainability.explainability_methods import encoded_mapping
     from quick_start import load_release, predictors, validation_sample
 
     frame, models = load_release(ROOT)

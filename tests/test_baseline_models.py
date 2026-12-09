@@ -12,12 +12,12 @@ import pandas as pd
 from scipy import sparse
 from sklearn import metrics as sklearn_metrics
 
-from baseline_models import (
+from research.baseline.baseline_models import (
     ARTIFACTS, CONFIG, REPORTS, PREPROCESSING_ARTIFACTS, fit_logistic, raw_development,
     split_contract, validate_design,
 )
-from model_evaluation import calibration, grouped_bootstrap, metrics
-from prepare_training_data import SEC
+from research.evaluation.model_evaluation import calibration, grouped_bootstrap, metrics
+from research.data_preparation.prepare_training_data import SEC
 
 
 class TestBaselineMath(unittest.TestCase):

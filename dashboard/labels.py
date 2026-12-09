@@ -4,7 +4,7 @@ from functools import lru_cache
 import pandas as pd
 
 from dashboard.data_loader import table
-from preprocessing import CATEGORICAL
+from research.data_preparation.preprocessing import CATEGORICAL
 
 INDUSTRIES = {
     "Other": "Autre", "Other Technology": "Autres technologies", "Biotechnology": "Biotechnologies",

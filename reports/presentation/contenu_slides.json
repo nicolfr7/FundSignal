@@ -244,9 +244,9 @@
   [
     "Annexe",
     "Reproductibilité du projet",
-    "Données et préparation|prepare_sec_form_d.py → build_ml_dataset.py → prepare_training_data.py",
+    "Données et préparation|research/data_preparation/prepare_sec_form_d.py → research/data_preparation/build_ml_dataset.py → research/data_preparation/prepare_training_data.py",
     "Expériences et décision|notebooks/ • rapports d’étape • configs/frozen_decisions.json",
-    "Évaluation figée|final_evaluation.py evaluate • scores et verrou locaux ignorés par Git",
+    "Évaluation figée|research/evaluation/final_evaluation.py evaluate • scores et verrou locaux ignorés par Git",
     "Contrôles|Commit de référence 043aabd • 55 tests dans la suite archivée",
     "L’archive locale est requise pour rejouer l’évaluation. Les tableaux publics et le rapport restent lisibles depuis le dépôt."
   ]

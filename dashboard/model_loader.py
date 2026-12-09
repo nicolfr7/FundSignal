@@ -3,7 +3,7 @@ import numpy as np
 from scipy.special import expit
 from xgboost import DMatrix
 
-from explainability_methods import encoded_mapping
+from research.explainability.explainability_methods import encoded_mapping
 from quick_start import evaluate_holdout, predictors
 
 NAMES = {
