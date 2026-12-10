@@ -15,6 +15,7 @@ from quick_start import ROOT
 
 PRIMARY = "l1_selected"
 COMPARISON = "top_20"
+APPLICATION_VERSION = "1.0.1+discovery"
 DATABASE = Path(os.environ["FUNDSIGNAL_STATE_FILE"]) if "FUNDSIGNAL_STATE_FILE" in os.environ else ROOT / ".fundsignal" / "history.sqlite"
 LOGO = ROOT / "dashboard/assets/fundsignal_logo.png"
 
@@ -25,13 +26,17 @@ def versions():
 
 
 def record(row, reference, filing_date, source, models, *, scores=None, inputs=None, warnings=()):
+    values = probabilities(models, row) if scores is None else scores
+    end = (pd.Timestamp(filing_date) + pd.DateOffset(months=24)).date().isoformat()
     return {
         "id": uuid4().hex, "reference": reference.strip() or "Financement sans référence",
         "created": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "filing_date": str(filing_date)[:10], "source": source,
         "features": row[list(CANDIDATES)].astype(object).where(row.notna(), None).iloc[0].to_dict(),
-        "scores": probabilities(models, row) if scores is None else scores,
+        "scores": values, "decisions": {key: bool(score >= cut) for key, (score, cut) in values.items()},
+        "horizon_end": end,
         "versions": versions(), "inputs": inputs, "warnings": list(warnings),
+        "application_version": APPLICATION_VERSION,
     }
 
 
@@ -48,14 +53,19 @@ def contributions(item, models, model=PRIMARY):
 def database(path=DATABASE):
     path.parent.mkdir(parents=True, exist_ok=True)
     with closing(sqlite3.connect(path)) as connection, connection:
+        connection.execute("PRAGMA foreign_keys = ON")
         connection.execute("CREATE TABLE IF NOT EXISTS analyses (id TEXT PRIMARY KEY, created TEXT NOT NULL, payload TEXT NOT NULL)")
+        connection.execute("""CREATE TABLE IF NOT EXISTS prediction_checks
+            (id TEXT PRIMARY KEY REFERENCES analyses(id) ON DELETE CASCADE, payload TEXT NOT NULL)""")
         yield connection
 
 
 def save(items, path=DATABASE):
+    saved_at = datetime.now(timezone.utc).isoformat(timespec="seconds")
     with database(path) as connection:
         connection.executemany("INSERT OR IGNORE INTO analyses VALUES (?, ?, ?)",
-                               [(item["id"], item["created"], json.dumps(item, ensure_ascii=False, allow_nan=False))
+                               [(item["id"], item["created"],
+                                 json.dumps({**item, "saved_at": saved_at}, ensure_ascii=False, allow_nan=False))
                                 for item in items])
 
 

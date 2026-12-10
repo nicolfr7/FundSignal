@@ -18,6 +18,7 @@ def schema(conn):
         CREATE TABLE IF NOT EXISTS sec_filings
             (accession TEXT PRIMARY KEY, cik TEXT NOT NULL, date TEXT NOT NULL, payload TEXT NOT NULL);
         CREATE INDEX IF NOT EXISTS sec_filings_cik ON sec_filings(cik, date);
+        CREATE INDEX IF NOT EXISTS sec_filings_date ON sec_filings(date);
         CREATE TABLE IF NOT EXISTS sec_names
             (cik TEXT NOT NULL, name TEXT NOT NULL, PRIMARY KEY(cik, name));
         CREATE TABLE IF NOT EXISTS sec_quarters (quarter TEXT PRIMARY KEY, signature TEXT NOT NULL, fetched TEXT NOT NULL);

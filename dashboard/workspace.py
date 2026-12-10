@@ -36,7 +36,8 @@ def open_item(item):
 
 def new_item():
     for key in ("analysis", "manual_draft", "archived_preview", "analysis_mode", "sec_lookup",
-                "sec_lookup_requested", "sec_selected", "sec_candidates", "sec_anchor", "sec_searched", "sec_messages"):
+                "sec_lookup_requested", "sec_selected", "sec_candidates", "sec_anchor", "sec_searched", "sec_messages",
+                "discovery-detail"):
         st.session_state.pop(key, None)
     st.session_state["form_version"] = secrets.token_hex(4)
     navigate(NAV[1])
@@ -96,11 +97,15 @@ def overview():
 
 
 def result(item, models):
+    from dashboard.tracking_ui import display_horizon
+
     values = item["features"]
     st.subheader(item["reference"])
     source = "Jeu de données" if item["source"] == "Dataset" else item["source"]
     st.caption(f"{display(values['industry'], 'industry')} · Dépôt du {date_fr(item['filing_date'])} · "
                f"{money(values['amount_sold'])} vendus · {source}")
+    if accession := (item.get("inputs") or {}).get("accession_number"):
+        st.caption(f"Accession du dépôt de référence · {accession}")
     st.write("Estimation d’un nouveau dépôt éligible observable dans SEC Form D à 24 mois.")
     a, b, c = st.columns(3)
     for col, key in zip((a, b), MODELS, strict=True):
@@ -112,10 +117,17 @@ def result(item, models):
     st.caption("Un score inférieur à 50 % peut donner une décision positive si le seuil du modèle, choisi sur validation pour maximiser le F1, est inférieur au score.")
     st.caption("La décision utilise les valeurs avant arrondi.")
     st.caption("Scores non recalibrés. Les résultats historiques ne garantissent pas la qualité d’une estimation récente.")
-    deadline = pd.Timestamp(item["filing_date"]) + pd.DateOffset(months=24)
-    st.caption(f"Référence : {date_fr(item['filing_date'])} · Fin de l’horizon : {date_fr(deadline)}")
+    display_horizon(item)
     if item["source"] == "Dataset":
         st.info("Analyse rétrospective · " + cohort(item["filing_date"]))
+        if cik := (item.get("inputs") or {}).get("cik"):
+            frame, _ = release()
+            history = frame.loc[frame.cik.eq(cik) & frame.filing_date.le(pd.Timestamp(item["filing_date"])),
+                                ["filing_date", "file_number", "amount_sold"]]
+            with st.expander("Historique des financements de l’émetteur"):
+                grid(history.sort_values("filing_date").rename(columns={"filing_date": "Date", "file_number": "Dossier",
+                                                                        "amount_sold": "Vendu (USD)"}))
+                st.caption("Dépôts disponibles dans le jeu publié jusqu’à la date de référence.")
     if item["source"] == "SEC":
         from dashboard.sec_ui import company_timeline
 
@@ -158,6 +170,10 @@ def result(item, models):
     actions = st.columns(4)
     if actions[0].button("Enregistrer l’analyse", type="primary"):
         save([item])
+        if checked := st.session_state.get(f"outcome-{item['id']}"):
+            from dashboard.tracking import save_checks
+
+            save_checks({item["id"]: checked})
         st.success("Analyse enregistrée localement.")
     pdf_key = f"pdf-{item['id']}"
     if st.session_state.get("pdf_id") != pdf_key:
@@ -173,8 +189,16 @@ def result(item, models):
 
 
 def analysis_page():
+    from_discovery = st.session_state.get("discovery-detail")
+    if from_discovery:
+        st.button("Retour aux résultats de recherche", on_click=navigate, args=(NAV[2],))
     if st.session_state.get("analysis"):
-        manual()
+        try:
+            manual()
+        except (LookupError, TypeError, ValueError, OSError) as error:
+            if not from_discovery:
+                raise
+            st.error(f"Impossible d’afficher l’analyse du dépôt sélectionné. {error}")
         return
     mode = st.radio("Mode d’analyse", ("Analyse manuelle", "Analyse automatique"),
                     horizontal=True, key="analysis_mode")
@@ -305,10 +329,16 @@ def cohort(filing_date):
 
 
 def archived_preview(frame, models, accession):
+    from dashboard.tracking_ui import horizon_caption
+
     row = frame.loc[frame.accession_number.eq(accession)]
+    if row.empty:
+        st.error("Impossible d’ouvrir la fiche. Le dépôt sélectionné est absent du jeu de données publié.")
+        return
     source = row.iloc[0]
     st.subheader(f"Dépôt {source.file_number}")
     st.caption(f"CIK {source.cik} · {date_fr(source.filing_date)} · {cohort(str(source.filing_date))}")
+    horizon_caption(source.filing_date)
     columns = ["industry", "entity_type", "offering_amount", "amount_sold", "investor_count", "previous_round_count"]
     details = row[columns].copy()
     for key in ("industry", "entity_type"):
@@ -325,6 +355,13 @@ def archived_preview(frame, models, accession):
 
 def search():
     frame, _ = release()
+    from dashboard.discovery_ui import recent_page, restore_search
+
+    restore_search()
+    mode = st.radio("Mode de recherche", ("Recherche par dépôt", "Financements récents"), horizontal=True, key="discovery-mode")
+    if mode == "Financements récents":
+        recent_page(frame, release()[1])
+        return
     options = categories(frame)
     first, second, third = st.columns(3)
     id_filters = {key: col.text_input(label).strip() for key, label, col in
@@ -462,11 +499,15 @@ def grouped():
 
 
 def history_page():
+    from dashboard.tracking_ui import history_controls
+
     items = saved()
     if not items:
         st.info("Aucune analyse enregistrée. Les analyses sauvegardées sont conservées sur cet appareil.")
         st.button("Nouvelle analyse", on_click=new_item)
         return
+    with st.expander("Suivi des prédictions"):
+        history_controls(items)
     controls = st.columns(3)
     query = controls[0].text_input("Rechercher par référence").strip().casefold()
     sources = controls[1].multiselect("Sources", sorted({"Jeu de données" if item["source"] == "Dataset" else item["source"] for item in items}))

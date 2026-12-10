@@ -117,6 +117,30 @@ Les anciens noms récupérés dans les archives et les métadonnées EDGAR facil
 
 Tests ciblés : `python -m unittest discover -s tests -p test_sec.py -v`. Suite complète : `python -m unittest discover -s tests -v`.
 
+### Découvrir des financements et suivre les prédictions
+
+Dans **Recherche de financements**, ouvrez **Financements récents**, puis sélectionnez **SEC EDGAR** ou **Données locales**. Le mode EDGAR consulte les index maîtres journaliers officiels, sélectionne les Form D et D/A de tous les émetteurs, puis récupère les déclarations et leurs documents XML. Le mode local recherche dans les documents déjà stockés et dans le dataset publié. La recherche utilise la date du dépôt et affiche la date de première vente lorsqu’elle est disponible. Les [index officiels EDGAR](https://www.sec.gov/search-filings/edgar-search-assistance/accessing-edgar-data) sont publiés à cadence quotidienne, après les heures de traitement.
+
+Les valeurs initiales couvrent les 30 derniers jours, tous secteurs, avec un minimum de 1 million USD **vendus**, les offres éligibles et absentes du dataset original. Choisissez aussi 7 ou 90 jours, 6 ou 12 mois, une période personnalisée, un autre minimum, un ou plusieurs secteurs ou des filtres d’origine, de formulaire, de statut, d’émetteur et de montant. Les montants inconnus restent manquants et sont exclus lorsqu’un minimum est appliqué. Le tableau est triable par date ou montant vendu et exportable en CSV.
+
+Choisissez une profondeur de **100 documents par défaut**, 500, 1 000, 2 000, tous les documents recensés ou une limite personnalisée. L’estimation de durée dépend du réseau et du cache. Les documents les plus récents passent en premier. Les filtres portant sur le montant, le secteur ou l’éligibilité sont appliqués aux documents examinés sans écarter des dépôts dont les métadonnées sont encore inconnues.
+
+**Continuer avec les index déjà récupérés** applique la limite sélectionnée aux documents restants en donnant la priorité au cache. En cas de refus HTTP 403, de limitation HTTP 429 ou d’interruption réseau, l’indexation conserve le catalogue partiel et le traitement local reste disponible. **Reprendre les téléchargements EDGAR** autorise une nouvelle tentative sur les documents sans redemander les index. Un nouveau refus interrompt la passe.
+
+**Interrompre la recherche** arrête le traitement entre deux petits lots. La période, le catalogue, les documents récupérés et les erreurs sont conservés dans SQLite. Après redémarrage, sélectionnez la même période ou reprenez la dernière période enregistrée. **Réessayer les documents en échec** traite les erreurs persistantes. **Actualiser avec les derniers dépôts** revalide les index récents, vérifie les dates manquantes et met à jour la liste des documents restant à examiner.
+
+L’application indique la couverture documentaire, les documents déjà disponibles localement, les erreurs et la couverture par date. Un jour est couvert après la lecture effective de son index, y compris si aucun Form D/D/A n’y figure. Un jour non ouvré sans index, une publication encore à confirmer, une réponse HTTP 404 et une erreur réseau ont des statuts distincts. La couverture documentaire porte sur les dépôts recensés dans les index disponibles. Les documents déjà traités ou importés depuis les archives locales sont réutilisés par accession. Les offres distinctes utilisent le couple CIK et numéro de dossier. La qualification d’une offre découverte reste préliminaire jusqu’à la vérification de l’historique de l’émetteur. Les nouveaux documents apparaissent également dans **Jeu de données**.
+
+Sélectionnez un dépôt pour vérifier le formulaire prérempli et lancer les deux modèles à la date du dépôt. Le traitement groupé réutilise l’historique synchronisé par CIK, affiche les erreurs par dossier et peut être annulé entre deux dossiers. Le classement initial utilise L1. Les scores Top-20, la date, le montant, la complétude et la concordance sont aussi proposés. Le CSV et les fiches individuelles restent disponibles. Les scores servent à prioriser une revue et ne sont pas recalibrés.
+
+La fiche affiche le caractère historique ou prospectif de l’horizon de 24 mois et un seuil informatif d’ancienneté. **Vérifier le résultat réel** recherche une nouvelle offre éligible sur une date strictement postérieure au dépôt et jusqu’à la date de fin incluse. Une cible positive peut être constatée pendant l’horizon. Une cible négative exige l’échéance et une couverture suffisante. Les dépôts ambigus et les historiques incomplets sont signalés. La cible archivée est affichée séparément quand elle existe et reste intacte.
+
+Dans **Historique des analyses**, la vérification peut viser une prédiction, les prédictions en attente ou toutes les prédictions. Les résultats, dates et sources de vérification sont stockés séparément des scores. Les métriques locales historiques et prospectives sont distinctes des performances scientifiques archivées. La cohorte prospective exige une date d’enregistrement vérifiée, une prédiction antérieure à tout événement observé et un horizon entièrement couvert. Une seule prédiction par dépôt et cohorte est prise en compte. Les analyses anciennes sans date d’enregistrement fiable restent consultables. Les métriques de classement sont omises pour les cohortes à classe unique et les petits effectifs sont signalés.
+
+```powershell
+.venv/Scripts/python -m unittest discover -s tests -p test_discovery_tracking.py -v
+```
+
 ### Niveau 1 — Prédictions et métriques des modèles publiés
 
 `quick_start.py` contrôle les empreintes, le schéma et les cohortes. Il affiche les scores d’un échantillon de validation reproductible. Avec `--evaluate`, il compare l’AP, la ROC-AUC, le Brier, le F1, la précision, le rappel et les matrices de confusion des deux candidats aux [résultats archivés](reports/final_evaluation/tables/model_comparison.csv).
@@ -145,9 +169,9 @@ Les [rapports intermédiaires](reports/) et les [notebooks](notebooks/) détaill
 
 L’[audit du verrou scientifique](reports/final_evaluation/historical_lock_audit.md) détaille les empreintes, la provenance et les conditions de reprise.
 
-Depuis un clone public, exécuter `.venv/Scripts/python -m unittest discover -s tests -v`. La suite compte **63 réussites, 0 échec et 16 tests ignorés**. Les tests ignorés nécessitent la configuration du prétraitement d’origine ou la copie privée du manifeste de calibration et les artefacts associés.
+Depuis un clone propre, exécuter `.venv/Scripts/python -m unittest discover -s tests -v`. Les 16 tests scientifiques ignorés nécessitent la configuration du prétraitement d’origine ou la copie privée du manifeste de calibration et les artefacts associés.
 
-Pour exécuter la suite complète, restaurer les artefacts d’origine dans leurs sous-dossiers de `artifacts/`, dont `preprocessing/`, `baseline/`, `advanced_models/`, `feature_selection/`, `tuning/`, `imbalance/`, `calibration/` et `explainability/`. Les métadonnées et labels alignés, les checkpoints, les prédictions historiques et le cache SHAP restent privés. Activer le mode strict pour que l’absence d’un prérequis soit signalée comme une erreur. La suite équipée de ces artefacts totalise **79 réussites, 0 échec et 0 test ignoré**.
+Pour exécuter la suite complète, restaurer les artefacts d’origine dans leurs sous-dossiers de `artifacts/`, dont `preprocessing/`, `baseline/`, `advanced_models/`, `feature_selection/`, `tuning/`, `imbalance/`, `calibration/` et `explainability/`. Les métadonnées et labels alignés, les checkpoints, les prédictions historiques et le cache SHAP restent privés. Activer le mode strict pour que l’absence d’un prérequis soit signalée comme une erreur.
 
 ```powershell
 $env:FUNDSIGNAL_REQUIRE_SCIENTIFIC_ARTIFACTS = "1"

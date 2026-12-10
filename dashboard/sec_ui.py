@@ -180,6 +180,7 @@ def company_header(identifier, records, original):
 
 def automatic():
     from dashboard.workspace import result
+    from dashboard.tracking_ui import horizon_caption
 
     frame, models = release()
     archives_control()
@@ -245,6 +246,13 @@ def automatic():
         name = synced["name"]
         heading.subheader(name)
     eligible = {row["id"]: row for row in reversed(rowset) if row["status"] == INITIAL and row["date"] >= "2013-01-01"}
+    requested = st.session_state.get("sec_anchor")
+    if requested and requested not in eligible:
+        st.warning("Le dépôt sélectionné ne peut pas servir de référence à une prédiction.")
+        if st.button("Afficher les autres offres de l’émetteur"):
+            st.session_state.pop("sec_anchor", None)
+            st.rerun()
+        return
     if not eligible:
         st.info("Aucune offre éligible disponible pour cette entreprise. Actualisez ses dépôts ou choisissez un autre CIK.")
         return
@@ -256,8 +264,7 @@ def automatic():
                           format_func=lambda key: f"{date_fr(eligible[key]['date'])} · {eligible[key]['file']}",
                           key=f"sec-offer-{chosen}-{prior}")
     filing = eligible[anchor]
-    deadline = (pd.Timestamp(filing["date"]) + pd.DateOffset(months=24)).date()
-    st.write(f"Date de référence : **{date_fr(filing['date'])}** · Fin de l’horizon : **{date_fr(deadline)}**")
+    horizon_caption(filing["date"])
     st.caption(f"Première vente : {date_fr(filing['values']['sale_date'])} · Les modifications ultérieures sont exclues de la prédiction.")
     try:
         baseline, _, _ = reconstruct(filing, rowset, frame, history_coverage(), synced)

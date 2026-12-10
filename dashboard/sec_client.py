@@ -1,5 +1,6 @@
 """Bounded public EDGAR client with a persistent HTTP cache."""
 from datetime import datetime, timezone
+from email.utils import parsedate_to_datetime
 import os
 import re
 import threading
@@ -24,6 +25,10 @@ MAX_BYTES = 16 * 1024 * 1024
 
 class SecError(ValueError):
     pass
+
+
+class CacheMiss(SecError):
+    """A cache-only lookup requires a resource that is unavailable locally."""
 
 
 def cik(value):
@@ -59,23 +64,28 @@ def configured_agent():
 
 
 class Client:
-    def __init__(self, path=DATABASE, user_agent=None, session=None):
+    def __init__(self, path=DATABASE, user_agent=None, session=None, *, offline=False):
         self.path = path
         self.user_agent = (user_agent if user_agent is not None else configured_agent()).strip()
         self.session = session if session is not None else requests.Session()
+        self.offline = offline
 
     def get(self, url, *, params=None, ttl=3600, force=False):
         parsed = urlparse(url)
         if parsed.scheme != "https" or parsed.netloc not in HOSTS:
             raise SecError("Adresse SEC hors périmètre.")
-        if not re.search(r"[^\s@]+@[^\s@]+\.[^\s@]+", self.user_agent) or "\n" in self.user_agent or "\r" in self.user_agent:
-            raise SecError("Configurez FUNDSIGNAL_SEC_USER_AGENT avec un nom d’organisation et une adresse de contact.")
         key = requests.Request("GET", url, params=params).prepare().url
         with database(self.path) as conn:
             conn.execute("CREATE TABLE IF NOT EXISTS sec_http (url TEXT PRIMARY KEY, body BLOB, fetched REAL, etag TEXT, modified TEXT)")
             cached = conn.execute("SELECT body, fetched, etag, modified FROM sec_http WHERE url=?", (key,)).fetchone()
+        if self.offline:
+            if cached:
+                return cached[0]
+            raise CacheMiss("Document absent du cache SEC.")
         if cached and not force and time.time() - cached[1] < ttl:
             return cached[0]
+        if not re.search(r"[^\s@]+@[^\s@]+\.[^\s@]+", self.user_agent) or "\n" in self.user_agent or "\r" in self.user_agent:
+            raise SecError("Configurez FUNDSIGNAL_SEC_USER_AGENT avec un nom d’organisation et une adresse de contact.")
         headers = {"User-Agent": self.user_agent, "Accept-Encoding": "gzip, deflate"}
         if cached and not force:
             if cached[2]:
@@ -86,13 +96,17 @@ class Client:
         try:
             with LOCK:
                 if time.monotonic() < PAUSE_UNTIL:
-                    raise SecError("Limite de requêtes SEC atteinte. Réessayez ultérieurement.")
+                    raise SecError("Limite de requêtes SEC atteinte (HTTP 429). Réessayez ultérieurement.")
                 time.sleep(max(0, .50 - (time.monotonic() - LAST_REQUEST)))
                 LAST_REQUEST = time.monotonic()
                 response = self.session.get(key, headers=headers, timeout=(5, 15), stream=True, allow_redirects=False)
                 if response.status_code == 429:
-                    retry = str(response.headers.get("Retry-After", ""))
-                    PAUSE_UNTIL = time.monotonic() + (max(1, int(retry)) if retry.isdecimal() else 60)
+                    retry = str(response.headers.get("Retry-After", "")).strip()
+                    try:
+                        delay = int(retry) if retry.isdecimal() else parsedate_to_datetime(retry).timestamp() - time.time()
+                    except (ValueError, TypeError, OverflowError):
+                        delay = 60
+                    PAUSE_UNTIL = time.monotonic() + max(1, delay)
             with response:
                 if response.status_code == 304 and cached:
                     body, etag, modified = cached[0], cached[2], cached[3]
@@ -106,7 +120,7 @@ class Client:
                     body = b"".join(parts)
                     etag, modified = response.headers.get("ETag"), response.headers.get("Last-Modified")
                 elif response.status_code == 429:
-                    raise SecError("Limite de requêtes SEC atteinte. Réessayez ultérieurement.")
+                    raise SecError("Limite de requêtes SEC atteinte (HTTP 429). Réessayez ultérieurement.")
                 else:
                     raise SecError(f"EDGAR indisponible pour cette requête (HTTP {response.status_code}).")
         except requests.RequestException as exc:
