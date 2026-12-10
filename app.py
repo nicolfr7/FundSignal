@@ -12,6 +12,8 @@ VIEWS = (workspace.overview, workspace.analysis_page, workspace.search, sec_ui.d
          workspace.grouped, workspace.history_page)
 LOG = logging.getLogger(__name__)
 
+# Application version displayed in the user interface.
+APP_VERSION = "1.0.1"
 
 def model_information():
     with st.expander("Informations sur les modèles et limites"):
@@ -42,13 +44,15 @@ def main():
             st.image(str(LOGO), width="stretch")
         else:
             st.markdown("**FundSignal**")
-        st.caption("Analyse prédictive des financements")
+        # FundSignal product identity and positioning.
+        st.caption("Intelligence prédictive des marchés privés")
+        st.caption("SEC Form D · Machine Learning · Horizon 24 mois")
         st.divider()
         for index, title in enumerate(workspace.NAV):
             st.button(title, key=f"page-{index + 1}", width="stretch",
                       type="primary" if active == title else "secondary",
                       on_click=workspace.navigate, args=(title,))
-        st.caption("FundSignal 1.0 · Espace local")
+        st.caption(f"FundSignal {APP_VERSION} · Espace local")
     st.title(active)
     try:
         VIEWS[workspace.NAV.index(active)]()
